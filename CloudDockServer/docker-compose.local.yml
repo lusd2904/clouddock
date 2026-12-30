@@ -1,0 +1,56 @@
+# 电脑本地联调专用配置（自带 MySQL 8.0 + CloudDockServer，仅绑定本机回环地址）
+services:
+  clouddock-mysql:
+    image: mysql:8.0
+    container_name: clouddock-local-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: "${MYSQL_PASSWORD:-clouddock_local_2026}"
+      MYSQL_DATABASE: "${MYSQL_DATABASE:-clouddock}"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "127.0.0.1:18306:3306"
+    volumes:
+      - clouddock_local_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${MYSQL_PASSWORD:-clouddock_local_2026}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  clouddock-server:
+    build: .
+    image: clouddock-server:3.0
+    container_name: clouddock-local-server
+    restart: unless-stopped
+    depends_on:
+      clouddock-mysql:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:18180:18180"
+    environment:
+      PORT: "18180"
+      DATA_DIR: "/data"
+      ANISETTE_NAME: "${ANISETTE_NAME:-CloudDock Anisette}"
+      DEFAULT_BUNDLE_ID: "${DEFAULT_BUNDLE_ID:-io.clouddock.app}"
+      MYSQL_HOST: "clouddock-mysql"
+      MYSQL_PORT: "3306"
+      MYSQL_USER: "root"
+      MYSQL_PASSWORD: "${MYSQL_PASSWORD:-clouddock_local_2026}"
+      MYSQL_DATABASE: "${MYSQL_DATABASE:-clouddock}"
+      PUBLIC_BASE_URL: "${PUBLIC_BASE_URL:-http://127.0.0.1:18180}"
+      JWT_SECRET: "${JWT_SECRET:-clouddock-local-dev-jwt-secret}"
+      VAULT_MASTER_KEY: "${VAULT_MASTER_KEY:-clouddock-local-dev-vault-key}"
+      ADMIN_USERNAME: "${ADMIN_USERNAME:-admin}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-clouddock-local-admin}"
+      ALLOW_REGISTER: "false"
+      AI_API_BASE: "${AI_API_BASE:-}"
+      AI_API_KEY: "${AI_API_KEY:-}"
+      AI_MODEL: "${AI_MODEL:-}"
+      INTERNAL_WEBHOOK_ALLOWLIST: "${INTERNAL_WEBHOOK_ALLOWLIST:-}"
+    volumes:
+      - clouddock_local_data:/data
+
+volumes:
+  clouddock_local_mysql:
+  clouddock_local_data:

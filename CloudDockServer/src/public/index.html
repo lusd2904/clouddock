@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="glass-dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>云壳 · NEXUS v3.0 Meta-App OS 控制中心</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+    min-height: 100vh; transition: background .25s ease, color .25s ease;
+  }
+  html[data-theme='glass-dark'] body {
+    background:
+      radial-gradient(circle at 10% 20%, rgba(59,130,246,0.38) 0%, transparent 45%),
+      radial-gradient(circle at 90% 80%, rgba(147,51,234,0.36) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(16,185,129,0.20) 0%, transparent 60%),
+      #020617;
+    color: #e2e8f0;
+  }
+  html[data-theme='glass-light'] body {
+    background:
+      radial-gradient(circle at 10% 20%, rgba(96,165,250,0.48) 0%, transparent 45%),
+      radial-gradient(circle at 90% 80%, rgba(192,132,252,0.44) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(52,211,153,0.28) 0%, transparent 60%),
+      #e2e8f0;
+    color: #0f172a;
+  }
+  .glass {
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-radius: 18px; border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(15,23,42,0.62); box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+  }
+  html[data-theme='glass-light'] .glass {
+    background: rgba(255,255,255,0.78); border-color: rgba(15,23,42,0.08);
+    box-shadow: 0 10px 28px rgba(31,38,135,0.08);
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+  .brand-title {
+    font-size: 22px; font-weight: 800; letter-spacing: 1.4px;
+    background: linear-gradient(90deg, #38bdf8, #a78bfa, #34d399);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .btn {
+    border: none; border-radius: 11px; padding: 9px 14px; font-size: 13px; font-weight: 700;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+  .btn-primary { background: linear-gradient(135deg, #00c3ff, #6366f1); color: #fff; }
+  .btn-mint { background: rgba(52,211,153,0.2); color: #34d399; border: 1px solid rgba(52,211,153,0.34); }
+  .btn-warn { background: rgba(245,158,11,0.18); color: #f59e0b; border: 1px solid rgba(245,158,11,0.32); }
+  .btn-soft { background: rgba(148,163,184,0.18); color: inherit; }
+  .btn-danger { background: rgba(244,63,94,0.18); color: #f43f5e; }
+  input, select, textarea {
+    width: 100%; padding: 10px 12px; border-radius: 11px; font-size: 13px; color: inherit;
+    background: rgba(15,23,42,0.45); border: 1px solid rgba(148,163,184,0.28); outline: none;
+    font-family: inherit;
+  }
+  textarea.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.5; }
+  html[data-theme='glass-light'] input, html[data-theme='glass-light'] select, html[data-theme='glass-light'] textarea {
+    background: rgba(255,255,255,0.9); border-color: rgba(15,23,42,0.14);
+  }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .stat { padding: 15px; }
+  .stat-val { font-size: 22px; font-weight: 800; margin-top: 6px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab { padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; background: rgba(148,163,184,0.16); border: none; color: inherit; }
+  .tab.active { background: linear-gradient(135deg, #00c3ff, #6366f1); color: #fff; }
+  .panel { padding: 18px; margin-bottom: 16px; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .app-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .card {
+    padding: 14px; border-radius: 15px; border: 1px solid rgba(148,163,184,0.2);
+    background: rgba(148,163,184,0.08); display: flex; flex-direction: column; gap: 8px;
+  }
+  .pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .pill-ok { background: rgba(52,211,153,0.18); color: #34d399; }
+  .pill-warn { background: rgba(245,158,11,0.18); color: #f59e0b; }
+  .pill-err { background: rgba(244,63,94,0.18); color: #f43f5e; }
+  .pill-sky { background: rgba(56,189,248,0.18); color: #38bdf8; }
+  .login-box { max-width: 400px; margin: 10vh auto; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .toast {
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+    background: rgba(2,6,23,0.92); color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; z-index: 999; display: none;
+  }
+  .pre-box {
+    background: rgba(2,6,23,0.65); border: 1px solid rgba(148,163,184,0.22);
+    border-radius: 10px; padding: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px; white-space: pre-wrap; word-break: break-all; max-height: 180px; overflow: auto;
+  }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+  .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .row-gap { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<div class="container">
+  <div class="topbar">
+    <div>
+      <div class="brand-title">云壳 · NEXUS v3.0 Meta-App OS 控制中心</div>
+      <div style="font-size:12px;opacity:.72;">MySQL 控制面 · SDUI 原生微应用 · CloudFlow 7×24 自动化 · Circle Store 私有市场 · AES-256-GCM 开放平台</div>
+    </div>
+    <div class="row-gap">
+      <a class="btn btn-mint" href="/docs" target="_blank" rel="noopener">📘 开放接口文档</a>
+      <button class="btn btn-soft" type="button" data-action="toggle-theme">☀️ / 🌙</button>
+      <span id="userBadge" style="font-size:12px;font-weight:700;display:none;"></span>
+      <button id="logoutBtn" class="btn btn-danger" type="button" style="display:none;" data-action="logout">退出</button>
+    </div>
+  </div>
+
+  <div id="loginView" class="glass login-box">
+    <h2 style="font-size:20px;">登录云壳控制面</h2>
+    <p style="font-size:12.5px;opacity:.72;">请使用管理员为您分配的账号与密码登录。</p>
+    <input id="loginUser" placeholder="用户名" autocomplete="username" />
+    <input id="loginPass" type="password" placeholder="密码" autocomplete="current-password" />
+    <button class="btn btn-primary" type="button" data-action="login">登 录</button>
+  </div>
+
+  <div id="mainView" style="display:none;">
+    <div class="grid-4">
+      <div class="glass stat">
+        <div style="font-size:12px;opacity:.7;">云应用 / 小组件</div>
+        <div class="stat-val" id="statApps">0 / 0</div>
+      </div>
+      <div class="glass stat">
+        <div style="font-size:12px;opacity:.7;">我的未读消息</div>
+        <div class="stat-val" id="statMessages">0</div>
+      </div>
+      <div class="glass stat">
+        <div style="font-size:12px;opacity:.7;">自动化流 / 市场包 / 工具</div>
+        <div class="stat-val" id="statTools">0 / 0 / 0</div>
+      </div>
+      <div class="glass stat">
+        <div style="font-size:12px;opacity:.7;">安装包 / 在线设备</div>
+        <div class="stat-val" id="statReleases">0</div>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabBar">
+      <button class="tab active" type="button" data-tab="apps">📱 应用管理</button>
+      <button class="tab" type="button" data-tab="sdui">📱 原生微应用</button>
+      <button class="tab" type="button" data-tab="flows">🔄 自动化流</button>
+      <button class="tab" type="button" data-tab="store">🏪 私有市场</button>
+      <button class="tab" type="button" data-tab="widgets">🧩 小组件</button>
+      <button class="tab" type="button" data-tab="scripts">⚡ 脚本工坊</button>
+      <button class="tab" type="button" data-tab="clips">📋 云剪贴板</button>
+      <button class="tab" type="button" data-tab="actions">🚀 快捷指令</button>
+      <button class="tab" type="button" data-tab="messages">🔔 消息中心</button>
+      <button class="tab" type="button" data-tab="releases">📦 安装包 &amp; UDID</button>
+      <button class="tab" id="adminTabBtn" type="button" data-tab="admin" style="display:none;">🛡️ 管理员</button>
+    </div>
+
+    <!-- Tab 1: 应用管理 -->
+    <div id="tab-apps">
+      <div class="glass panel">
+        <div class="row-between" style="margin-bottom:10px;">
+          <h3>🔑 我的唯一密钥（userKey，仅本人生成）</h3>
+          <div class="row-gap">
+            <a class="btn btn-mint" href="/docs" target="_blank" rel="noopener">查看加密接入规范文档</a>
+            <button class="btn btn-warn" type="button" data-action="rotate-my-key">重置我的 Key</button>
+          </div>
+        </div>
+        <p style="font-size:12.5px;opacity:.76;margin-bottom:10px;">
+          外部应用推送新网站、自定义小组件或消息时，<strong>严禁明文传输此 Key</strong>，需结合服务端固定 <code>server_code</code> 按 AES-256-GCM 加密后通过 <code>X-CloudDock-Auth</code> 请求头提交。
+        </p>
+        <div style="display:flex;gap:8px;">
+          <input id="myPushKey" readonly />
+          <button class="btn btn-soft" type="button" data-copy-field="myPushKey">复制 userKey</button>
+        </div>
+      </div>
+
+      <div class="glass panel">
+        <h3 style="margin-bottom:12px;">➕ 新增并推送应用</h3>
+        <div class="form-grid">
+          <input id="fName" placeholder="应用名称（如：新项目看板）" />
+          <input id="fEntry" placeholder="网站地址（https://...）" />
+          <input id="fLan" placeholder="局域网备用地址（可选）" />
+          <input id="fCategory" placeholder="分类（默认：自有平台）" value="自有平台" />
+          <input id="fSymbol" placeholder="图标名或汉字（如 sparkles / text:云）" value="cloud.fill" />
+          <input id="fColor" placeholder="主题色（如 #0284C7）" value="#0284C7" />
+        </div>
+        <div class="row-gap">
+          <select id="fTargetUser" style="width:230px;display:none;">
+            <option value="">推送给全部用户（全局）</option>
+          </select>
+          <label style="font-size:12.5px;display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="fRequireLock" style="width:auto;" /> 面容锁保护
+          </label>
+          <button class="btn btn-primary" type="button" data-action="create-app">保存并推送（默认不固定 Dock）</button>
+        </div>
+      </div>
+
+      <div class="glass panel">
+        <div class="row-between" style="margin-bottom:12px;">
+          <h3>已配置云应用</h3>
+          <button class="btn btn-soft" type="button" data-action="reload-all">刷新</button>
+        </div>
+        <div class="app-list" id="appList"></div>
+      </div>
+    </div>
+
+    <!-- Tab v3-1: 原生微应用 (SDUI) -->
+    <div id="tab-sdui" style="display:none;">
+      <div class="glass panel">
+        <div class="row-between" style="margin-bottom:10px;">
+          <h3>📱 新建 / 热更新零前端原生微应用（SDUI）</h3>
+          <div class="row-gap">
+            <button class="btn btn-soft btn-sm" type="button" data-action="fill-sdui-tpl" data-tpl="ops">填充运维面板模板</button>
+            <button class="btn btn-soft btn-sm" type="button" data-action="fill-sdui-tpl" data-tpl="brief">填充 AI 简报模板</button>
+          </div>
+        </div>
+        <p style="font-size:12.5px;opacity:.76;margin-bottom:10px;">
+          支持 12 种原生 SwiftUI 组件（<code>header</code>/<code>metricGrid</code>/<code>chart</code>/<code>list</code>/<code>text</code>/<code>markdown</code>/<code>divider</code>/<code>input</code>/<code>toggle</code>/<code>picker</code>/<code>button</code>/<code>spacer</code>），保存即通过 SSE <code>app_upsert</code> 毫秒级热更新至手机。
+        </p>
+        <div class="form-grid">
+          <input id="sduiId" placeholder="微应用 ID（留空自动生成，同 ID 热更新）" />
+          <input id="sduiName" placeholder="微应用名称（如：集群速控台）" />
+          <input id="sduiSubtitle" placeholder="副标题（可选）" />
+          <input id="sduiCategory" placeholder="分类（默认：原生微应用）" value="原生微应用" />
+          <input id="sduiSymbol" placeholder="SF Symbol 图标" value="square.grid.2x2.fill" />
+          <input id="sduiColor" placeholder="主题色 Hex" value="#0284C7" />
+        </div>
+        <textarea id="sduiSchemaInput" class="mono" rows="10" placeholder='SDUI Schema JSON，例如 {"version":"1.0","title":"我的微应用","components":[{"type":"header","title":"Hello SDUI"}]}'></textarea>
+        <div class="row-gap" style="margin-top:10px;">
+          <button class="btn btn-primary" type="button" data-action="save-sdui">保存并热更新至手机</button>
+          <button class="btn btn-soft" type="button" data-action="reset-sdui-form">清空表单</button>
+        </div>
+      </div>
+
+      <div class="glass panel">
+        <div class="row-between" style="margin-bottom:12px;">
+          <h3>已配置原生微应用（SDUI）</h3>
+          <button class="btn btn-soft" type="button" data-action="reload-all">刷新</button>
+        </div>
+        <div class="app-list" id="sduiList"></div>
+      </div>
+    </div>
+
+    <!-- Tab v3-2: 自动化流 (CloudFlow) -->
+    <div id="tab-flows" style="display:none;">
+      <div class="glass panel">
+        <div class="row-between" style="margin-bottom:10px;">
+          <h3>🔄 新建 / 编辑 CloudFlow 7×24 端云自动化流</h3>
+          <div class="row-gap">
+            <button class="btn btn-soft btn-sm" type="button" data-action="fill-flow-tpl" data-tpl="alert_tts">填充告警播报模板</button>
+            <button class="btn btn-soft btn-sm" type="button" data-action="fill-flow-tpl" data-tpl="cron_widget">填充定时巡检模板</button>
+            <button class="btn btn-soft btn-sm" type="button" data-action="fill-flow-tpl" data-tpl="webhook_notify">填充 Webhook 转发模板</button>
+          </div>
+        </div>
+        <div class="form-grid">
+          <input id="flId" placeholder="自动化流 ID（留空自动生成）" />
+          <input id="flName" placeholder="名称（如：高危告警语音播报）" />
+          <input id="flDesc" placeholder="描述说明（可选）" />
+          <select id="flTriggerType">
+            <option value="on_message">入站消息匹配 (on_message)</option>
+            <option value="cron">定时任务 (cron)</option>
+            <option value="webhook">外部 Webhook (webhook)</option>
+            <option value="manual">仅手动触发 (manual)</option>
+          </select>
+          <input id="flCooldown" type="number" placeholder="冷却期秒数（默认 15）" value="15" />
+          <label style="font-size:12.5px;display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="flEnabled" checked style="width:auto;" /> 启用该自动化流
+          </label>
+        </div>
+        <div class="form-grid">
+          <textarea id="flTriggerConfig" class="mono" rows="6" placeholder='触发器配置 JSON，如 {"level":"critical","keyword":"超时"} 或 {"cron":"*/5 * * * *"}'></textarea>
+          <textarea id="flActions" class="mono" rows="6" placeholder='动作步骤数组 JSON，支持 call_webhook / ai_summarize / push_widget / send_notify / tts_speak / add_calendar / open_app'></textarea>
+        </div>
+        <div class="row-gap">
+          <button class="btn btn-primary" type="button" data-action="save-flow">保存自动化流</button>
+          <button class="btn btn-soft" type="button" data-action="reset-flow-form">清空表单</button>
+        </div>
+      </div>
+
+      <div class="glass panel">
+        <div class="row-between" style="margin-bottom:12px;">
+          <h3>我的自动化流（防死循环熔断 depth≤3 · 执行历史自动保留最近 500 条）</h3>
+          <button class="btn btn-soft" type="button" data-action="reload-all">刷新</button>
+        </div>
+        <div class="app-list" id="flowList"></div>
+        <div id="flowOutputBox" class="pre-box" style="display:none;margin-top:12px;"></div>
+      </div>
+    </div>
+
+    <!-- Tab v3-3: 私有市场 (Circle Store) -->
+    <div id="tab-store" style="display:none;">
+      <div class="glass panel">
+        <div class="row-between" style="margin-bottom:10px;">
+          <h3>🏪 发布 / 更新 Circle Store 复合包（支持私有小程序 OTA 静默升级）</h3>
+          <div class="row-gap">
+            <button class="btn btn-soft btn-sm" type="button" data-action="fill-store-tpl" data-tpl="sdui">填充 SDUI 复合包</button>
+            <button class="btn btn-soft btn-sm" type="button" data-action="fill-store-tpl" data-tpl="miniapp">填充小程序包</button>
+          </div>
+        </div>
+        <div class="form-grid">
+          <input id="stId" placeholder="包 ID（留空自动生成，同 ID 发新版触发 OTA）" />
+          <input id="stName" placeholder="包名称（如：外勤巡检小程序）" />
+          <input id="stSubtitle" placeholder="一句话简介" />
+          <input id="stCategory" placeholder="分类（默认：工具）" value="工具" />
+          <select id="stKind">
+            <option value="miniapp">私有小程序 (miniapp)</option>
+            <option value="sdui">原生微应用 (sdui)</option>
+            <option value="web">Web 应用 (web)</option>
+            <option value="plugin">插件脚本集 (plugin)</option>
+            <option value="widget">小组件包 (widget)</option>
+          </select>
+          <select id="stVisibility">
+            <option value="circle">圈子可见 (circle)</option>
+            <option value="public">公开可见 (public)</option>
+            <option value="private">仅自己可见 (private)</option>
+          </select>
+          <input id="stVersion" placeholder="版本号（如 1.0.0）" value="1.0.0" />
+          <input id="stSymbol" placeholder="SF Symbol 图标" value="cube.box.fill" />
+          <input id="stColor" placeholder="强调色 Hex" value="#0284C7" />
+          <input id="stPerms" placeholder="声明权限（逗号分隔，如 ocr,location,speech）" />
+        </div>
+        <div class="form-grid">
+          <input id="stZipFile" type="file" accept=".zip" />
+          <button class="btn btn-mint" type="button" data-action="upload-store-zip">上传离线 ZIP 包 (≤50MB)</button>
+          <input id="stZipFilename" placeholder="已上传 ZIP 文件名（自动回填）" readonly />
+          <input id="stZipSha256" placeholder="ZIP SHA-256（自动回填）" readonly />
+        </div>
+        <input id="stZipSize" type="hidden" value="0" />
+        <div class="form-grid">
+          <textarea id="stDesc" rows="3" placeholder="详细介绍..."></textarea>
+          <textarea id="stChangelog" rows="3" placeholder="版本更新日志（changelog）..."></textarea>
+        </div>
+        <textarea id="stManifest" class="mono" rows="8" placeholder='复合清单 Manifest JSON（可包含 app / sduiSchema / widgets / scripts / flows）'></textarea>
+        <div class="row-gap" style="margin-top:10px;">
+          <button class="btn btn-primary" type="button" data-action="save-store-pkg">发布 / 更新到私有市场</button>
+          <button class="btn btn-soft" type="button" data-action="reset-store-form">清空表单</button>
+        </div>
+      </div>
+
+      <div class="glass panel">
+        <div class="row-between" style="margin-bottom:12px;">
+          <h3>圈子市场包列表（一键原子安装并推送手机）</h3>
+          <button class="btn btn-soft" type="button" data-action="reload-all">刷新</button>
+        </div>
+        <div class="app-list" id="storeList"></div>
+      </div>
+    </div>
+
+    <!-- Tab 2: 自定义小组件 -->
+    <div id="tab-widgets" style="display:none;">
+      <div class="glass panel">
+        <div class="row-between" style="margin-bottom:10px;">
+          <h3>🧩 新建 / 编辑主屏自定义小组件（保存即 SSE 实时推送至手机）</h3>
+          <div class="row-gap">
+            <button class="btn btn-soft btn-sm" type="button" data-action="fill-widget-tpl" data-tpl="metric">填充 metric</button>
+            <button class="btn btn-soft btn-sm" type="button" data-action="fill-widget-tpl" data-tpl="list">填充 list</button>
+            <button class="btn btn-soft btn-sm" type="button" data-action="fill-widget-tpl" data-tpl="status">填充 status</button>
+            <button class="btn btn-soft btn-sm" type="button" data-action="fill-widget-tpl" data-tpl="markdown">填充 markdown</button>
+            <button class="btn btn-soft btn-sm" type="button" data-action="fill-widget-tpl" data-tpl="progress">填充 progress</button>
+            <button class="btn btn-soft btn-sm" type="button" data-action="fill-widget-tpl" data-tpl="actions">填充 actions</button>
+          </div>
+        </div>
+        <div class="form-grid">
+          <input id="wId" placeholder="小组件 ID（留空自动生成，同 ID 更新）" />
+          <input id="wTitle" placeholder="标题（如：核心指标看板）" />
+          <input id="wSubtitle" placeholder="副标题（可选）" />
+          <input id="wAppId" placeholder="关联应用 ID（可选，如 app.demo）" />
+          <select id="wTemplate">
+            <option value="metric">metric（核心指标卡）</option>
+            <option value="list">list（实时列表）</option>
+            <option value="status">status（节点探针）</option>
+            <option value="markdown">markdown（AI 晨报/简报）</option>
+            <option value="progress">progress（进度条）</option>
+            <option value="actions">actions（快捷动作面板）</option>
+          </select>
+          <select id="wSize">
+            <option value="medium">medium（中卡）</option>
+            <option value="small">small（小卡）</option>
+            <option value="large">large（大卡）</option>
+          </select>
+          <input id="wColor" placeholder="强调色 Hex" value="#0284C7" />
+          <input id="wSort" type="number" placeholder="排序权重" value="50" />
+        </div>
+        <textarea id="wPayload" class="mono" rows="7" placeholder='Payload JSON，例如 {"value":"+3.42%","unit":"今日收益","trend":"up"}'></textarea>
+        <div class="row-gap" style="margin-top:10px;">
+          <button class="btn btn-primary" type="button" data-action="save-widget">保存并实时推送主屏</button>
+          <button class="btn btn-soft" type="button" data-action="reset-widget-form">清空表单</button>
+        </div>
+      </div>
+
+      <div class="glass panel">
+        <div class="row-between" style="margin-bottom:12px;">
+          <h3>已配置主屏小组件</h3>
+          <button class="btn btn-soft" type="button" data-action="reload-all">刷新</button>
+        </div>
+        <div class="app-list" id="widgetList"></div>
+      </div>
+    </div>
+
+    <!-- Tab 3: 脚本工坊 -->
+    <div id="tab-scripts" style="display:none;">
+      <div class="glass panel">
+        <h3 style="margin-bottom:10px;">⚡ 新增 / 编辑按站点 Userscript 与自定义 CSS</h3>
+        <div class="form-grid">
+          <input id="sId" placeholder="脚本 ID（留空自动生成）" />
+          <input id="sName" placeholder="脚本名称（如：隐藏广告横幅）" />
+          <input id="sMatch" placeholder="匹配规则（如 https://*.example.com/*）" />
+          <select id="sRunAt">
+            <option value="end">页面加载完成注入 (end)</option>
+            <option value="start">文档开始注入 (start)</option>
+          </select>
+        </div>
+        <div class="form-grid">
+          <textarea id="sJs" class="mono" rows="5" placeholder="// 自定义 JavaScript 代码"></textarea>
+          <textarea id="sCss" class="mono" rows="5" placeholder="/* 自定义 CSS 样式 */"></textarea>
+        </div>
+        <div class="row-gap">
+          <button class="btn btn-primary" type="button" data-action="save-script">保存并同步脚本</button>
+          <button class="btn btn-soft" type="button" data-action="reset-script-form">清空表单</button>
+        </div>
+      </div>
+
+      <div class="glass panel">
+        <h3 style="margin-bottom:12px;">我的站点脚本</h3>
+        <div class="app-list" id="scriptList"></div>
+      </div>
+    </div>
+
+    <!-- Tab 4: 云剪贴板 -->
+    <div id="tab-clips" style="display:none;">
+      <div class="glass panel">
+        <h3 style="margin-bottom:10px;">📋 跨端云翼剪贴板 / 闪念暂存</h3>
+        <div class="form-grid">
+          <input id="cTitle" placeholder="标题（留空自动取首行）" />
+          <select id="cKind">
+            <option value="text">纯文本 (text)</option>
+            <option value="url">链接 (url)</option>
+            <option value="code">代码片段 (code)</option>
+            <option value="note">闪念笔记 (note)</option>
+          </select>
+          <input id="cSource" placeholder="来源应用（可选）" value="Web控制台" />
+          <label style="font-size:12.5px;display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="cPinned" style="width:auto;" /> 置顶此条
+          </label>
+        </div>
+        <textarea id="cContent" rows="4" placeholder="粘贴需要跨端同步的文本、链接、指令或代码..."></textarea>
+        <div class="row-gap" style="margin-top:10px;">
+          <button class="btn btn-primary" type="button" data-action="save-clip">保存到云剪贴板</button>
+        </div>
+      </div>
+
+      <div class="glass panel">
+        <h3 style="margin-bottom:12px;">最近剪贴板条目（置顶优先，最多 100 条）</h3>
+        <div id="clipList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </div>
+
+    <!-- Tab 5: 快捷指令 Webhook -->
+    <div id="tab-actions" style="display:none;">
+      <div class="glass panel">
+        <h3 style="margin-bottom:10px;">🚀 新增 / 编辑运维 Webhook 快捷指令（敏感请求头采用 Vault AES-256-GCM 加密存储）</h3>
+        <div class="form-grid">
+          <input id="aId" placeholder="指令 ID（留空自动生成）" />
+          <input id="aName" placeholder="名称（如：重启行情采集）" />
+          <input id="aSubtitle" placeholder="副标题说明（可选）" />
+          <select id="aMethod">
+            <option value="POST">POST</option>
+            <option value="GET">GET</option>
+            <option value="PUT">PUT</option>
+            <option value="PATCH">PATCH</option>
+            <option value="DELETE">DELETE</option>
+          </select>
+          <input id="aUrl" placeholder="Webhook URL（https://...）" />
+          <input id="aExtract" placeholder="结果提取点路径（如 data.status）" />
+          <input id="aIcon" placeholder="SF Symbol 图标（默认 bolt.fill）" value="bolt.fill" />
+          <input id="aColor" placeholder="强调色 Hex" value="#0284C7" />
+        </div>
+        <div class="form-grid">
+          <textarea id="aHeaders" class="mono" rows="4" placeholder='可选加密请求头 JSON（留空保留原值），如 {"Authorization":"Bearer xxx"}'></textarea>
+          <textarea id="aBody" class="mono" rows="4" placeholder='可选请求体模板，如 {"action":"restart"}'></textarea>
+        </div>
+        <div class="row-gap">
+          <label style="font-size:12.5px;display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="aConfirm" checked style="width:auto;" /> 执行前需二次确认
+          </label>
+          <label style="font-size:12.5px;display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="aBio" style="width:auto;" /> 需要面容/指纹校验
+          </label>
+          <button class="btn btn-primary" type="button" data-action="save-action">保存快捷指令</button>
+          <button class="btn btn-soft" type="button" data-action="reset-action-form">清空表单</button>
+        </div>
+      </div>
+
+      <div class="glass panel">
+        <h3 style="margin-bottom:12px;">我的快捷指令</h3>
+        <div class="app-list" id="actionList"></div>
+        <div id="actionRunResult" class="pre-box" style="display:none;margin-top:12px;"></div>
+      </div>
+    </div>
+
+    <!-- Tab 6: 消息中心 -->
+    <div id="tab-messages" style="display:none;">
+      <div class="glass panel">
+        <div class="row-between" style="margin-bottom:10px;">
+          <h3>🔔 我的消息中心（来自外部应用加密推送）</h3>
+          <div class="row-gap">
+            <button class="btn btn-soft" type="button" data-action="mark-all-read">全部已读</button>
+            <button class="btn btn-danger" type="button" data-action="clear-read-messages">清空已读</button>
+          </div>
+        </div>
+        <div id="msgList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </div>
+
+    <!-- Tab 7: 安装包 & UDID -->
+    <div id="tab-releases" style="display:none;">
+      <div class="glass panel">
+        <div class="row-between" style="margin-bottom:8px;">
+          <h3>⚡ SideStore 0 费用无线安装与自建 Anisette v3</h3>
+          <span id="anisetteBadge" class="pill pill-warn">检测中...</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input id="anisetteUrl" readonly />
+            <button class="btn btn-soft" type="button" data-copy-field="anisetteUrl">复制 Anisette v3</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input id="sidestoreSourceUrl" readonly />
+            <button class="btn btn-primary" type="button" data-copy-field="sidestoreSourceUrl">复制 SideStore 私有源</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass panel">
+        <h3 style="margin-bottom:8px;">📱 成员免费 UDID 一键采集链接</h3>
+        <div style="display:flex;gap:8px;">
+          <input id="udidPageUrl" readonly />
+          <button class="btn btn-primary" type="button" data-copy-field="udidPageUrl">复制 UDID 采集链接</button>
+          <a class="btn btn-soft" href="/udid" target="_blank" rel="noopener">打开页面</a>
+        </div>
+      </div>
+
+      <div class="glass panel">
+        <h3 style="margin-bottom:10px;">📦 上传已签名 IPA 并生成手机 OTA 自动安装链接</h3>
+        <div class="form-grid">
+          <input id="relAppName" placeholder="应用名称" value="云壳" />
+          <input id="relBundleId" placeholder="Bundle ID" value="io.clouddock.app" />
+          <input id="relVer" placeholder="版本号" value="3.0.0" />
+          <input id="relBuild" placeholder="Build" value="15" />
+          <input id="relLog" placeholder="更新说明" value="v3.0 升级：SDUI 原生微应用 + CloudFlow 自动化流 + Circle Store 私有市场" />
+          <input id="relSignNote" placeholder="签名备注" value="SideStore 无线签名包" />
+          <input id="relFile" type="file" accept=".ipa" />
+        </div>
+        <div class="row-gap">
+          <label style="font-size:12.5px;display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="relPushNow" checked style="width:auto;" /> 上传后立即向手机推送安装弹窗
+          </label>
+          <button class="btn btn-primary" type="button" data-action="upload-ipa">上传已签名 IPA</button>
+        </div>
+      </div>
+
+      <div class="glass panel">
+        <h3 style="margin-bottom:12px;">📲 已发布安装包列表</h3>
+        <div id="releaseList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </div>
+
+    <!-- Tab 8: 管理员 -->
+    <div id="tab-admin" style="display:none;">
+      <div class="glass panel">
+        <h3 style="margin-bottom:8px;">🔐 服务端固定加密 Code（仅管理员可见，存储于 MySQL）</h3>
+        <p style="font-size:12.5px;opacity:.76;margin-bottom:10px;">所有外部应用调用开放接口时，需使用此固定 Code 结合用户 <code>userKey</code> 进行 AES-256-GCM 加密。</p>
+        <div class="row-gap" style="margin-bottom:10px;">
+          <input id="serverCodeInput" style="flex:1;min-width:260px;" />
+          <button class="btn btn-soft" type="button" data-copy-field="serverCodeInput">复制 Code</button>
+          <button class="btn btn-warn" type="button" data-action="reset-server-code-random">随机重置 Code</button>
+          <button class="btn btn-primary" type="button" data-action="reset-server-code-custom">保存自定义 Code</button>
+        </div>
+        <div id="serverCodeUpdated" style="font-size:11.5px;opacity:.65;"></div>
+      </div>
+
+      <div class="glass panel">
+        <h3 style="margin-bottom:10px;">➕ 新建用户账号</h3>
+        <div class="form-grid">
+          <input id="uName" placeholder="用户名" />
+          <input id="uDisplay" placeholder="昵称" />
+          <input id="uPass" type="password" placeholder="初始密码（≥6位）" />
+          <select id="uRole">
+            <option value="member">普通成员</option>
+            <option value="admin">管理员</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="button" data-action="create-user">创建账号并分配唯一 Key</button>
+      </div>
+
+      <div class="glass panel">
+        <h3 style="margin-bottom:10px;">👤 用户管理（启用/禁用 · 重置密码 · 重置 Key · 删除）</h3>
+        <div id="userList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+
+      <div class="glass panel">
+        <h3 style="margin-bottom:10px;">📱 已绑设备与收集到的成员 UDID 列表</h3>
+        <div id="deviceList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let token = localStorage.getItem('cd_token') || '';
+  let currentUser = null;
+  let stateCache = { apps: [], widgets: [], scripts: [], clips: [], actions: [], messages: [], releases: [], users: [], flows: [], storePackages: [] };
+
+  const WIDGET_SAMPLES = {
+    metric: {
+      value: '+3.42%',
+      unit: '今日核心增长',
+      delta: '+1.18% 较昨日',
+      trend: 'up',
+      sparkline: [100, 100.8, 101.2, 102.1, 103.42],
+      footer: '更新于 14:30 · 实时统计'
+    },
+    list: {
+      items: [
+        { title: 'v3.0 开源版本发布检查清单', subtitle: '进度 95% · 刚刚更新', badge: '优先', badgeColor: '#10B981', jumpUrl: 'https://app.example.com/tasks/1' },
+        { title: '核心网关延迟优化与压测', subtitle: 'P99 下降 32% · 今日新增', badge: '重点', badgeColor: '#0284C7', jumpUrl: 'https://app.example.com/tasks/2' }
+      ],
+      footer: '今日精选 12 条'
+    },
+    status: {
+      summary: '3/3 节点在线 · 全部服务健康',
+      items: [
+        { name: '主控网关', status: 'ok', latencyMs: 18, detail: 'app.example.com' },
+        { name: '资讯服务', status: 'ok', latencyMs: 24, detail: 'news.example.com' }
+      ]
+    },
+    markdown: {
+      markdown: '### 今日核心关注\n- **系统状态**：全部核心服务平稳运行\n- **项目进展**：新增 3 项里程碑任务已完成',
+      highlights: ['运行平稳', '迭代提速']
+    },
+    progress: {
+      label: '今日全网巡检任务',
+      current: 842,
+      total: 1000,
+      percent: 84.2,
+      unit: '项',
+      items: [{ label: 'AI 额度', percent: 62, valueText: '620K / 1M', color: '#0284C7' }]
+    },
+    actions: {
+      actions: [
+        { label: '立即同步', icon: 'arrow.clockwise', actionId: 'act_demo', confirm: false, style: 'primary' },
+        { label: '打开看板', icon: 'chart.bar.fill', url: 'https://app.example.com', style: 'default' }
+      ]
+    }
+  };
+
+  const SDUI_SAMPLES = {
+    ops: {
+      version: '1.0',
+      title: '集群运维速控台',
+      components: [
+        { type: 'header', title: '私有云节点集群', subtitle: '零前端原生渲染', badge: '健康', icon: 'server.rack', accentHex: '#10B981' },
+        { type: 'metricGrid', columns: 2, items: [
+          { label: '活跃节点', value: 'node-01', delta: '主控在线', trend: 'up', color: '#10B981' },
+          { label: '平均延迟', value: '19ms', delta: '-3ms', trend: 'up', color: '#0284C7' }
+        ]},
+        { type: 'chart', title: 'CPU 负载 (%)', chartType: 'line', labels: ['09:00', '10:00', '11:00', '12:00'], values: [22, 28, 35, 24], color: '#38BDF8', unit: '%' },
+        { type: 'divider', label: '快速操作' },
+        { type: 'picker', key: 'targetNode', label: '目标节点', options: [{ label: 'node-01 (主控)', value: 'node-01' }, { label: 'node-02 (备用)', value: 'node-02' }], defaultValue: 'node-01' },
+        { type: 'toggle', key: 'dryRun', label: '演练模式', defaultValue: true },
+        { type: 'input', key: 'note', label: '备注', placeholder: '输入本次巡检说明' },
+        { type: 'button', label: '执行巡检', icon: 'bolt.fill', style: 'primary', action: { type: 'toast', text: '巡检指令已提交' } },
+        { type: 'spacer', height: 8 }
+      ]
+    },
+    brief: {
+      version: '1.0',
+      title: 'AI 每日简报',
+      components: [
+        { type: 'header', title: '今日核心动态', subtitle: '自动聚合推送', badge: 'LIVE', accentHex: '#6366F1' },
+        { type: 'list', title: '重点事项', items: [
+          { title: '生产集群完成灰度升级', subtitle: '零停机切换 · 健康度 100%', badge: '通过', badgeColor: '#10B981' },
+          { title: '核心业务指标创本周新高', subtitle: '日活跃增长 +3.42%', badge: '强势', badgeColor: '#0284C7' }
+        ]},
+        { type: 'markdown', content: '### AI 行动建议\n- 优先跟进本周核心里程碑任务的回归验证\n- 关注主屏小组件实时指标与告警变动' },
+        { type: 'text', content: '由 CloudDock v3.0 SDUI 引擎驱动', style: 'caption', align: 'center' }
+      ]
+    }
+  };
+
+  const FLOW_SAMPLES = {
+    alert_tts: {
+      name: '高危告警语音播报',
+      description: '收到 critical 告警时，刷新主屏告警卡并下发手机语音播报',
+      triggerType: 'on_message',
+      triggerConfig: { level: 'critical', keyword: '超时' },
+      actions: [
+        { type: 'push_widget', name: '刷新告警卡片', params: { id: 'ops.latest.alert', title: '最新告警', template: 'markdown', payload: { markdown: '**{{title}}**\n{{body}}' } } },
+        { type: 'tts_speak', name: '手机语音播报', params: { text: '收到高危告警：{{title}}，{{body}}', language: 'zh-CN' } }
+      ]
+    },
+    cron_widget: {
+      name: '每日早间巡检提醒',
+      description: '每天 08:30 定时推送巡检提醒并写入日程',
+      triggerType: 'cron',
+      triggerConfig: { cron: '30 8 * * *' },
+      actions: [
+        { type: 'send_notify', name: '发送早报提醒', params: { title: '早间巡检时间到', body: '请查看今日待办事项与集群健康状态', group: '定时任务', level: 'info' } },
+        { type: 'add_calendar', name: '提醒加入日历', params: { title: '日常系统巡检', startDate: '{{now}}', notes: '由 CloudFlow 自动创建' } }
+      ]
+    },
+    webhook_notify: {
+      name: '外部 Webhook 告警中转',
+      description: '接收 CI/CD 或监控 Webhook 并推送到手机提醒与打开应用',
+      triggerType: 'webhook',
+      triggerConfig: {},
+      actions: [
+        { type: 'send_notify', name: '推送通知', params: { title: 'Webhook 事件：{{title}}', body: '{{body}}', group: 'Webhook', level: 'warn' } },
+        { type: 'open_app', name: '打开监控应用', params: { appId: 'app.demo' } }
+      ]
+    }
+  };
+
+  const STORE_SAMPLES = {
+    sdui: {
+      name: '极简运维速控包',
+      subtitle: 'SDUI 原生面板 + 健康小组件 + 告警自动化流',
+      category: '效率工具',
+      packageKind: 'sdui',
+      version: '1.0.0',
+      permissions: ['speech'],
+      manifest: {
+        app: { id: 'store.sdui.ops', name: '运维速控台', appKind: 'sdui', symbol: 'cpu.fill', themeColor: '#0284C7' },
+        sduiSchema: SDUI_SAMPLES.ops,
+        widgets: [{ id: 'store.ops.status', title: '服务健康概览', template: 'status', size: 'medium', payload: { summary: '全部在线', items: [{ name: '主控网关', status: 'ok', latencyMs: 16 }] } }],
+        flows: [FLOW_SAMPLES.alert_tts]
+      }
+    },
+    miniapp: {
+      name: '外勤巡检小程序',
+      subtitle: '支持离线 ZIP 缓存、扫码与 OCR 拍照识别',
+      category: '行业应用',
+      packageKind: 'miniapp',
+      version: '1.0.0',
+      permissions: ['location', 'ocr', 'camera.scan', 'calendar.write'],
+      manifest: {
+        app: { id: 'mini.field.inspect', name: '外勤巡检', appKind: 'miniapp', symbol: 'shippingbox.fill', themeColor: '#0EA5E9' }
+      }
+    }
+  };
+
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpHref(raw) {
+    const val = String(raw || '').trim();
+    if (/^https?:\/\//i.test(val) || val.startsWith('/')) return val;
+    return '#';
+  }
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = String(msg || '');
+    el.style.display = 'block';
+    clearTimeout(window.__t);
+    window.__t = setTimeout(() => { el.style.display = 'none'; }, 2800);
+  }
+
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme', cur === 'glass-dark' ? 'glass-light' : 'glass-dark');
+  }
+
+  function copyValue(val) {
+    const str = String(val ?? '');
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(str).then(() => toast('已复制到剪贴板')).catch(() => prompt('请复制：', str));
+    } else {
+      prompt('请复制：', str);
+    }
+  }
+
+  function switchTab(name) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+    ['apps', 'sdui', 'flows', 'store', 'widgets', 'scripts', 'clips', 'actions', 'messages', 'releases', 'admin'].forEach(k => {
+      const panel = document.getElementById('tab-' + k);
+      if (panel) panel.style.display = k === name ? 'block' : 'none';
+    });
+  }
+
+  async function api(path, opts = {}) {
+    const headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+    const resp = await fetch(path, { ...opts, headers });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) throw new Error(data.error || ('HTTP ' + resp.status));
+    return data;
+  }
+
+  async function doLogin() {
+    try {
+      const res = await api('/api/v1/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({
+          username: document.getElementById('loginUser').value.trim(),
+          password: document.getElementById('loginPass').value
+        })
+      });
+      token = res.token;
+      localStorage.setItem('cd_token', token);
+      document.getElementById('loginPass').value = '';
+      await boot();
+    } catch (e) {
+      toast('登录失败：' + e.message);
+    }
+  }
+
+  function logout() {
+    token = '';
+    currentUser = null;
+    localStorage.removeItem('cd_token');
+    document.getElementById('mainView').style.display = 'none';
+    document.getElementById('loginView').style.display = 'flex';
+    document.getElementById('logoutBtn').style.display = 'none';
+    document.getElementById('userBadge').style.display = 'none';
+  }
+
+  async function boot() {
+    if (!token) return;
+    try {
+      const me = await api('/api/v1/auth/me');
+      currentUser = me.user;
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('mainView').style.display = 'block';
+      document.getElementById('logoutBtn').style.display = 'inline-flex';
+      const badge = document.getElementById('userBadge');
+      badge.textContent = `${me.user.displayName} (${me.user.role})`;
+      badge.style.display = 'inline-block';
+      document.getElementById('myPushKey').value = me.user.pushKey || '';
+      const isAdmin = me.user.role === 'admin';
+      document.getElementById('adminTabBtn').style.display = isAdmin ? 'inline-block' : 'none';
+      document.getElementById('fTargetUser').style.display = isAdmin ? 'inline-block' : 'none';
+      await loadAll();
+    } catch {
+      logout();
+    }
+  }
+
+  async function loadAll() {
+    const [appsRes, widgetsRes, scriptsRes, clipsRes, actionsRes, msgRes, relRes, flowsRes, storeRes] = await Promise.all([
+      api('/api/v1/apps'),
+      api('/api/v1/widgets'),
+      api('/api/v1/scripts'),
+      api('/api/v1/clips'),
+      api('/api/v1/actions'),
+      api('/api/v1/messages'),
+      api('/api/v1/releases'),
+      api('/api/v1/flows'),
+      api('/api/v1/store/packages')
+    ]);
+
+    stateCache.apps = appsRes.apps || [];
+    stateCache.widgets = widgetsRes.widgets || [];
+    stateCache.scripts = scriptsRes.scripts || [];
+    stateCache.clips = clipsRes.clips || [];
+    stateCache.actions = actionsRes.actions || [];
+    stateCache.messages = msgRes.messages || [];
+    stateCache.releases = relRes.releases || [];
+    stateCache.flows = flowsRes.flows || [];
+    stateCache.storePackages = storeRes.packages || [];
+
+    document.getElementById('statApps').textContent = `${stateCache.apps.length} / ${stateCache.widgets.length}`;
+    document.getElementById('statMessages').textContent = String(msgRes.unreadCount || 0);
+    const toolTotal = stateCache.scripts.length + stateCache.clips.length + stateCache.actions.length;
+    document.getElementById('statTools').textContent = `${stateCache.flows.length} / ${stateCache.storePackages.length} / ${toolTotal}`;
+    document.getElementById('statReleases').textContent = `${stateCache.releases.length} 包`;
+
+    document.getElementById('udidPageUrl').value = relRes.udidPageURL || '';
+    document.getElementById('anisetteUrl').value = relRes.anisetteURL || '';
+    document.getElementById('sidestoreSourceUrl').value = relRes.sidestoreSourceURL || '';
+    const aniEl = document.getElementById('anisetteBadge');
+    if (relRes.anisette?.online) {
+      aniEl.className = 'pill pill-ok';
+      aniEl.textContent = '● Anisette v3 运行正常';
+    } else {
+      aniEl.className = 'pill pill-warn';
+      aniEl.textContent = '○ Anisette v3 初始化中';
+    }
+
+    renderApps();
+    renderSduiApps();
+    renderFlows();
+    renderStorePackages();
+    renderWidgets();
+    renderScripts();
+    renderClips();
+    renderActions();
+    renderMessages();
+    renderReleases();
+
+    if (currentUser?.role === 'admin') {
+      const [codeRes, usersRes, devRes] = await Promise.all([
+        api('/api/v1/admin/server-code'),
+        api('/api/v1/admin/users'),
+        api('/api/v1/admin/udids')
+      ]);
+      stateCache.users = usersRes.users || [];
+      document.getElementById('serverCodeInput').value = codeRes.serverCode || '';
+      document.getElementById('serverCodeUpdated').textContent = '最后更新：' + new Date(codeRes.updatedAt).toLocaleString();
+
+      const onlineCnt = (devRes.devices || []).filter(d => d.online).length;
+      document.getElementById('statReleases').textContent = `${stateCache.releases.length} 包 / ${onlineCnt} 在线`;
+
+      const sel = document.getElementById('fTargetUser');
+      sel.innerHTML = '<option value="">推送给全部用户（全局）</option>' +
+        stateCache.users.map(u => `<option value="${esc(u.id)}">仅配置给：${esc(u.displayName)} (${esc(u.username)})</option>`).join('');
+
+      renderUsers(stateCache.users);
+      renderDevices(devRes.devices || []);
+    }
+  }
+
+  function renderApps() {
+    const el = document.getElementById('appList');
+    el.innerHTML = stateCache.apps.length
+      ? stateCache.apps.map(a => `
+        <div class="card">
+          <div class="row-between">
+            <strong>${esc(a.name)}</strong>
+            <div class="row-gap">
+              <span class="pill pill-sky">${esc(a.appKind || 'web')}</span>
+              <span class="pill pill-ok">${esc(a.category)}</span>
+            </div>
+          </div>
+          <div style="font-size:12px;opacity:.75;word-break:break-all;">${esc(a.entry)}</div>
+          <div style="font-size:11px;opacity:.62;">ID: <code>${esc(a.id)}</code> · ${a.scope === 'global' ? '全局' : '个人'}${a.requireLock ? ' · 🔒面容锁' : ''}${a.permissions?.length ? ' · 权限: ' + esc(a.permissions.join(',')) : ''}</div>
+          <div class="row-gap" style="margin-top:4px;">
+            <button class="btn btn-primary btn-sm" type="button" style="flex:1;justify-content:center;" data-action="push-app" data-id="${esc(a.id)}">🚀 推送到手机</button>
+            <button class="btn btn-danger btn-sm" type="button" data-action="delete-app" data-id="${esc(a.id)}">删除</button>
+          </div>
+        </div>
+      `).join('')
+      : '<div style="opacity:.65;font-size:13px;">暂无已配置应用。</div>';
+  }
+
+  function renderSduiApps() {
+    const el = document.getElementById('sduiList');
+    const sduiApps = stateCache.apps.filter(a => a.appKind === 'sdui');
+    el.innerHTML = sduiApps.length
+      ? sduiApps.map(a => {
+        const compCount = Array.isArray(a.sduiSchema?.components) ? a.sduiSchema.components.length : 0;
+        return `
+          <div class="card">
+            <div class="row-between">
+              <strong>${esc(a.name)}</strong>
+              <span class="pill pill-sky">SDUI · ${compCount} 组件</span>
+            </div>
+            <div style="font-size:12px;opacity:.75;">${esc(a.subtitle || a.entry)}</div>
+            <div style="font-size:11px;opacity:.62;">ID: <code>${esc(a.id)}</code> · 图标: <code>${esc(a.symbol)}</code></div>
+            <div class="pre-box">${esc(JSON.stringify(a.sduiSchema || {}, null, 2))}</div>
+            <div class="row-gap">
+              <button class="btn btn-soft btn-sm" type="button" data-action="edit-sdui" data-id="${esc(a.id)}">编辑 Schema</button>
+              <button class="btn btn-primary btn-sm" type="button" data-action="push-app" data-id="${esc(a.id)}">🚀 热推送</button>
+              <button class="btn btn-danger btn-sm" type="button" data-action="delete-app" data-id="${esc(a.id)}">删除</button>
+            </div>
+          </div>
+        `;
+      }).join('')
+      : '<div style="opacity:.65;font-size:13px;">暂无原生微应用（SDUI），可在上方填充模板一键创建或调用 <code>/api/v1/open/sdui/push</code> 推送。</div>';
+  }
+
+  function renderFlows() {
+    const el = document.getElementById('flowList');
+    el.innerHTML = stateCache.flows.length
+      ? stateCache.flows.map(f => `
+        <div class="card">
+          <div class="row-between">
+            <strong>${esc(f.name)}</strong>
+            <div class="row-gap">
+              <span class="pill pill-sky">${esc(f.triggerType)}</span>
+              <span class="pill ${f.isEnabled ? 'pill-ok' : 'pill-warn'}">${f.isEnabled ? '已启用' : '已停用'}</span>
+            </div>
+          </div>
+          <div style="font-size:12px;opacity:.75;">${esc(f.description || '无描述')}</div>
+          <div style="font-size:11px;opacity:.65;">
+            ID: <code>${esc(f.id)}</code> · 执行 ${esc(f.runCount)} 次 · 冷却 ${esc(f.cooldownSeconds)}s${f.lastRunAt ? ' · 最近: ' + esc(new Date(f.lastRunAt).toLocaleString()) : ''}
+          </div>
+          ${f.hookUrl ? `<div class="row-gap" style="font-size:11.5px;"><span>Webhook: <code>${esc(f.hookUrl)}</code></span><button class="btn btn-soft btn-sm" type="button" data-copy-val="${esc(f.hookUrl)}">复制链接</button></div>` : ''}
+          <div class="pre-box">${esc(JSON.stringify({ triggerConfig: f.triggerConfig, actions: f.actions }, null, 2))}</div>
+          <div class="row-gap">
+            <button class="btn btn-primary btn-sm" type="button" data-action="run-flow" data-id="${esc(f.id)}">▶ 立即测试</button>
+            <button class="btn btn-mint btn-sm" type="button" data-action="view-flow-runs" data-id="${esc(f.id)}">📜 日志</button>
+            <button class="btn btn-soft btn-sm" type="button" data-action="edit-flow" data-id="${esc(f.id)}">编辑</button>
+            <button class="btn btn-danger btn-sm" type="button" data-action="delete-flow" data-id="${esc(f.id)}">删除</button>
+          </div>
+        </div>
+      `).join('')
+      : '<div style="opacity:.65;font-size:13px;">暂无自动化流，可在上方一键填充模板并创建。</div>';
+  }
+
+  function renderStorePackages() {
+    const el = document.getElementById('storeList');
+    el.innerHTML = stateCache.storePackages.length
+      ? stateCache.storePackages.map(p => {
+        const canManage = currentUser && (currentUser.role === 'admin' || p.authorUserId === currentUser.id);
+        return `
+          <div class="card">
+            <div class="row-between">
+              <strong>${esc(p.name)} <span style="font-size:12px;opacity:.75;">v${esc(p.version)}</span></strong>
+              <div class="row-gap">
+                <span class="pill pill-sky">${esc(p.packageKind)}</span>
+                <span class="pill pill-ok">${esc(p.visibility)}</span>
+              </div>
+            </div>
+            <div style="font-size:12px;opacity:.8;">${esc(p.subtitle || p.description || '无简介')}</div>
+            <div style="font-size:11px;opacity:.65;">
+              作者: ${esc(p.authorName)} · 分类: ${esc(p.category)} · 安装 ${esc(p.installCount)} 次${p.zipSizeBytes ? ' · ZIP ' + esc((p.zipSizeBytes / 1024).toFixed(1)) + ' KB' : ''}
+            </div>
+            ${p.permissions?.length ? `<div style="font-size:11px;opacity:.7;">声明权限：<code>${esc(p.permissions.join(', '))}</code></div>` : ''}
+            ${p.changelog ? `<div style="font-size:11.5px;opacity:.72;">更新日志：${esc(p.changelog)}</div>` : ''}
+            <div class="row-gap" style="margin-top:4px;">
+              <button class="btn btn-primary btn-sm" type="button" style="flex:1;justify-content:center;" data-action="install-store-pkg" data-id="${esc(p.id)}">⬇ 一键安装到我的云壳</button>
+              ${canManage ? `<button class="btn btn-soft btn-sm" type="button" data-action="edit-store-pkg" data-id="${esc(p.id)}">编辑/发新版</button>` : ''}
+              ${canManage ? `<button class="btn btn-danger btn-sm" type="button" data-action="delete-store-pkg" data-id="${esc(p.id)}">删除</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('')
+      : '<div style="opacity:.65;font-size:13px;">私有市场暂无可见包，可在上方发布首个小程序或 SDUI 复合包。</div>';
+  }
+
+  function renderWidgets() {
+    const el = document.getElementById('widgetList');
+    el.innerHTML = stateCache.widgets.length
+      ? stateCache.widgets.map(w => `
+        <div class="card">
+          <div class="row-between">
+            <strong>${esc(w.title)}</strong>
+            <div class="row-gap">
+              <span class="pill pill-sky">${esc(w.template)}</span>
+              <span class="pill pill-ok">${esc(w.size)}</span>
+            </div>
+          </div>
+          <div style="font-size:12px;opacity:.75;">${esc(w.subtitle || '无副标题')}</div>
+          <div style="font-size:11px;opacity:.65;">ID: <code>${esc(w.id)}</code>${w.appId ? ` · 绑定应用: <code>${esc(w.appId)}</code>` : ''}</div>
+          <div class="pre-box">${esc(JSON.stringify(w.payload, null, 2))}</div>
+          <div class="row-gap">
+            <button class="btn btn-soft btn-sm" type="button" data-action="edit-widget" data-id="${esc(w.id)}">编辑</button>
+            <button class="btn btn-danger btn-sm" type="button" data-action="delete-widget" data-id="${esc(w.id)}">删除</button>
+          </div>
+        </div>
+      `).join('')
+      : '<div style="opacity:.65;font-size:13px;">暂无自定义小组件，可在上方创建或通过开放接口 <code>/api/v1/open/widget/push</code> 推送。</div>';
+  }
+
+  function renderScripts() {
+    const el = document.getElementById('scriptList');
+    el.innerHTML = stateCache.scripts.length
+      ? stateCache.scripts.map(s => `
+        <div class="card">
+          <div class="row-between">
+            <strong>${esc(s.name)}</strong>
+            <span class="pill pill-sky">${esc(s.runAt)}</span>
+          </div>
+          <div style="font-size:12px;opacity:.75;">匹配：<code>${esc(s.matchPattern)}</code></div>
+          <div style="font-size:11px;opacity:.62;">JS: ${s.jsCode ? s.jsCode.length + ' 字符' : '无'} · CSS: ${s.cssCode ? s.cssCode.length + ' 字符' : '无'}</div>
+          <div class="row-gap">
+            <button class="btn btn-soft btn-sm" type="button" data-action="edit-script" data-id="${esc(s.id)}">编辑</button>
+            <button class="btn btn-danger btn-sm" type="button" data-action="delete-script" data-id="${esc(s.id)}">删除</button>
+          </div>
+        </div>
+      `).join('')
+      : '<div style="opacity:.65;font-size:13px;">暂无站点脚本。</div>';
+  }
+
+  function renderClips() {
+    const el = document.getElementById('clipList');
+    el.innerHTML = stateCache.clips.length
+      ? stateCache.clips.map(c => `
+        <div class="card">
+          <div class="row-between">
+            <div>
+              ${c.isPinned ? '<span class="pill pill-warn">📌 置顶</span> ' : ''}
+              <strong>${esc(c.title)}</strong>
+              <span class="pill pill-sky">${esc(c.kind)}</span>
+            </div>
+            <span style="font-size:11px;opacity:.65;">${esc(new Date(c.updatedAt).toLocaleString())}</span>
+          </div>
+          <div class="pre-box">${esc(c.content)}</div>
+          <div class="row-gap">
+            <button class="btn btn-mint btn-sm" type="button" data-action="copy-clip" data-id="${esc(c.id)}">复制内容</button>
+            <button class="btn btn-soft btn-sm" type="button" data-action="toggle-pin-clip" data-id="${esc(c.id)}">${c.isPinned ? '取消置顶' : '置顶'}</button>
+            <button class="btn btn-danger btn-sm" type="button" data-action="delete-clip" data-id="${esc(c.id)}">删除</button>
+          </div>
+        </div>
+      `).join('')
+      : '<div style="opacity:.65;font-size:13px;">云剪贴板为空。</div>';
+  }
+
+  function renderActions() {
+    const el = document.getElementById('actionList');
+    el.innerHTML = stateCache.actions.length
+      ? stateCache.actions.map(a => `
+        <div class="card">
+          <div class="row-between">
+            <strong>${esc(a.name)}</strong>
+            <span class="pill pill-sky">${esc(a.method)}</span>
+          </div>
+          <div style="font-size:12px;opacity:.78;">${esc(a.subtitle || '')}</div>
+          <div style="font-size:11.5px;opacity:.72;word-break:break-all;"><code>${esc(a.url)}</code></div>
+          <div style="font-size:11px;opacity:.65;">
+            ID: <code>${esc(a.id)}</code> · 加密请求头: ${a.hasHeaders ? esc((a.headerKeys || []).join(', ') || '已配置') : '无'}
+          </div>
+          <div class="row-gap">
+            <button class="btn btn-primary btn-sm" type="button" data-action="run-action" data-id="${esc(a.id)}">▶ 测试执行</button>
+            <button class="btn btn-soft btn-sm" type="button" data-action="edit-action" data-id="${esc(a.id)}">编辑</button>
+            <button class="btn btn-danger btn-sm" type="button" data-action="delete-action" data-id="${esc(a.id)}">删除</button>
+          </div>
+        </div>
+      `).join('')
+      : '<div style="opacity:.65;font-size:13px;">暂无快捷指令。</div>';
+  }
+
+  function renderMessages() {
+    const el = document.getElementById('msgList');
+    el.innerHTML = stateCache.messages.length
+      ? stateCache.messages.map(m => {
+        const actions = Array.isArray(m.extra?.actions) ? m.extra.actions : [];
+        const actionsHtml = actions.length
+          ? `<div class="row-gap" style="margin-top:4px;">${actions.map((act, idx) =>
+              `<button class="btn btn-warn btn-sm" type="button" data-action="run-msg-action" data-id="${esc(m.id)}" data-idx="${idx}">${esc(act.label || ('执行操作 #' + (idx + 1)))}</button>`
+            ).join('')}</div>`
+          : '';
+        return `
+          <div class="card">
+            <div class="row-between">
+              <div><strong>${m.isRead ? '' : '🔴 '}${esc(m.title)}</strong> <span class="pill pill-sky">${esc(m.group)}</span></div>
+              <span style="font-size:11px;opacity:.65;">${esc(new Date(m.createdAt).toLocaleString())}</span>
+            </div>
+            <div style="font-size:13px;opacity:.88;white-space:pre-wrap;">${esc(m.body)}</div>
+            ${m.jumpUrl ? `<div style="font-size:12px;opacity:.7;">跳转：<code>${esc(m.jumpUrl)}</code></div>` : ''}
+            ${actionsHtml}
+          </div>
+        `;
+      }).join('')
+      : '<div style="opacity:.65;font-size:13px;">暂无推送消息。</div>';
+  }
+
+  function renderReleases() {
+    const el = document.getElementById('releaseList');
+    el.innerHTML = stateCache.releases.length
+      ? stateCache.releases.map(r => `
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <strong>${esc(r.appName)} v${esc(r.version)}</strong>
+              <span class="pill pill-sky">Build ${esc(r.buildNumber)}</span>
+              <span class="pill pill-ok">${esc((r.sizeBytes / 1048576).toFixed(2))} MB</span>
+            </div>
+            <span style="font-size:11.5px;opacity:.65;">${esc(r.signingNote || '')}</span>
+          </div>
+          <div style="font-size:12px;opacity:.78;">${esc(r.changelog || '')}</div>
+          <div class="row-gap">
+            <button class="btn btn-primary btn-sm" type="button" data-action="push-release" data-id="${esc(r.id)}">📲 推送安装包到手机</button>
+            <button class="btn btn-mint btn-sm" type="button" data-copy-val="${esc(r.autoInstallPageURL)}">复制自动安装链接</button>
+            <a class="btn btn-soft btn-sm" href="${esc(safeHttpHref(r.installPageURL))}" target="_blank" rel="noopener">打开安装页</a>
+          </div>
+        </div>
+      `).join('')
+      : '<div style="opacity:.65;font-size:13px;">尚未上传已签名 .ipa 安装包。</div>';
+  }
+
+  function renderUsers(users) {
+    const el = document.getElementById('userList');
+    el.innerHTML = users.map(u => `
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <strong>${esc(u.displayName)}</strong> (<code>${esc(u.username)}</code>)
+            <span class="pill pill-sky">${esc(u.role)}</span>
+            <span class="pill ${u.status === 'active' ? 'pill-ok' : 'pill-err'}">${u.status === 'active' ? '正常' : '已禁用'}</span>
+          </div>
+          <div class="row-gap">
+            <button class="btn btn-soft btn-sm" type="button" data-copy-val="${esc(u.pushKey)}">复制 Key</button>
+            <button class="btn btn-warn btn-sm" type="button" data-action="rotate-user-key" data-id="${esc(u.id)}">重置 Key</button>
+            <button class="btn btn-soft btn-sm" type="button" data-action="reset-user-pass" data-id="${esc(u.id)}" data-name="${esc(u.username)}">改密码</button>
+            ${u.id !== currentUser.id ? `<button class="btn btn-soft btn-sm" type="button" data-action="toggle-user-status" data-id="${esc(u.id)}" data-status="${esc(u.status)}">${u.status === 'active' ? '禁用' : '启用'}</button>` : ''}
+            ${u.id !== currentUser.id ? `<button class="btn btn-danger btn-sm" type="button" data-action="delete-user" data-id="${esc(u.id)}" data-name="${esc(u.username)}">删除</button>` : ''}
+          </div>
+        </div>
+        <div style="font-size:12px;opacity:.75;word-break:break-all;">userKey: <code>${esc(u.pushKey)}</code></div>
+      </div>
+    `).join('');
+  }
+
+  function renderDevices(devices) {
+    const el = document.getElementById('deviceList');
+    el.innerHTML = devices.length
+      ? devices.map(d => `
+        <div class="card">
+          <div class="row-between">
+            <div><strong>${esc(d.deviceName)}</strong> (${esc(d.model)} · iOS ${esc(d.osVersion)}) ${d.username ? '· @' + esc(d.username) : ''}</div>
+            <span class="pill ${d.online ? 'pill-ok' : 'pill-warn'}">${d.online ? '● 实时在线' : '离线'}</span>
+          </div>
+          ${d.udid ? `<div class="row-gap" style="font-size:12px;"><span>UDID: <code>${esc(d.udid)}</code></span><button class="btn btn-soft btn-sm" type="button" data-copy-val="${esc(d.udid)}">复制 UDID</button></div>` : ''}
+        </div>
+      `).join('')
+      : '<div style="opacity:.65;font-size:13px;">暂无已绑定设备或已采集的 UDID。</div>';
+  }
+
+  // ========= 表单重置与提交动作 =========
+  function resetWidgetForm() {
+    ['wId', 'wTitle', 'wSubtitle', 'wAppId', 'wPayload'].forEach(id => { document.getElementById(id).value = ''; });
+    document.getElementById('wTemplate').value = 'metric';
+    document.getElementById('wSize').value = 'medium';
+    document.getElementById('wColor').value = '#0284C7';
+    document.getElementById('wSort').value = '50';
+  }
+
+  function resetScriptForm() {
+    ['sId', 'sName', 'sMatch', 'sJs', 'sCss'].forEach(id => { document.getElementById(id).value = ''; });
+    document.getElementById('sRunAt').value = 'end';
+  }
+
+  function resetActionForm() {
+    ['aId', 'aName', 'aSubtitle', 'aUrl', 'aExtract', 'aHeaders', 'aBody'].forEach(id => { document.getElementById(id).value = ''; });
+    document.getElementById('aMethod').value = 'POST';
+    document.getElementById('aIcon').value = 'bolt.fill';
+    document.getElementById('aColor').value = '#0284C7';
+    document.getElementById('aConfirm').checked = true;
+    document.getElementById('aBio').checked = false;
+  }
+
+  function resetSduiForm() {
+    ['sduiId', 'sduiName', 'sduiSubtitle', 'sduiSchemaInput'].forEach(id => { document.getElementById(id).value = ''; });
+    document.getElementById('sduiCategory').value = '原生微应用';
+    document.getElementById('sduiSymbol').value = 'square.grid.2x2.fill';
+    document.getElementById('sduiColor').value = '#0284C7';
+  }
+
+  function resetFlowForm() {
+    ['flId', 'flName', 'flDesc', 'flTriggerConfig', 'flActions'].forEach(id => { document.getElementById(id).value = ''; });
+    document.getElementById('flTriggerType').value = 'on_message';
+    document.getElementById('flCooldown').value = '15';
+    document.getElementById('flEnabled').checked = true;
+  }
+
+  function resetStoreForm() {
+    ['stId', 'stName', 'stSubtitle', 'stPerms', 'stZipFilename', 'stZipSha256', 'stDesc', 'stChangelog', 'stManifest'].forEach(id => { document.getElementById(id).value = ''; });
+    document.getElementById('stCategory').value = '工具';
+    document.getElementById('stKind').value = 'miniapp';
+    document.getElementById('stVisibility').value = 'circle';
+    document.getElementById('stVersion').value = '1.0.0';
+    document.getElementById('stSymbol').value = 'cube.box.fill';
+    document.getElementById('stColor').value = '#0284C7';
+    document.getElementById('stZipSize').value = '0';
+  }
+
+  async function saveSduiApp() {
+    let schemaObj;
+    try {
+      schemaObj = JSON.parse(document.getElementById('sduiSchemaInput').value.trim() || '{}');
+    } catch {
+      toast('sduiSchema JSON 格式无效');
+      return;
+    }
+    const res = await api('/api/v1/sdui/apps', {
+      method: 'POST',
+      body: JSON.stringify({
+        id: document.getElementById('sduiId').value.trim() || undefined,
+        name: document.getElementById('sduiName').value.trim(),
+        subtitle: document.getElementById('sduiSubtitle').value.trim(),
+        category: document.getElementById('sduiCategory').value.trim() || '原生微应用',
+        symbol: document.getElementById('sduiSymbol').value.trim() || 'square.grid.2x2.fill',
+        themeColor: document.getElementById('sduiColor').value.trim() || '#0284C7',
+        sduiSchema: schemaObj
+      })
+    });
+    toast(`原生微应用「${res.app.name}」已热更新（触达 ${res.onlineDelivered} 台设备）`);
+    resetSduiForm();
+    await loadAll();
+  }
+
+  async function saveFlow() {
+    let triggerConfig = {};
+    let actions = [];
+    try {
+      triggerConfig = JSON.parse(document.getElementById('flTriggerConfig').value.trim() || '{}');
+    } catch {
+      toast('触发器配置 JSON 格式无效');
+      return;
+    }
+    try {
+      actions = JSON.parse(document.getElementById('flActions').value.trim() || '[]');
+    } catch {
+      toast('动作数组 JSON 格式无效');
+      return;
+    }
+    const res = await api('/api/v1/flows', {
+      method: 'POST',
+      body: JSON.stringify({
+        id: document.getElementById('flId').value.trim() || undefined,
+        name: document.getElementById('flName').value.trim(),
+        description: document.getElementById('flDesc').value.trim(),
+        triggerType: document.getElementById('flTriggerType').value,
+        triggerConfig,
+        actions,
+        cooldownSeconds: Number(document.getElementById('flCooldown').value || 15),
+        isEnabled: document.getElementById('flEnabled').checked
+      })
+    });
+    toast(`自动化流「${res.flow.name}」已保存`);
+    resetFlowForm();
+    await loadAll();
+  }
+
+  async function uploadStoreZip() {
+    const file = document.getElementById('stZipFile').files[0];
+    if (!file) { toast('请先选择 .zip 文件'); return; }
+    const resp = await fetch('/api/v1/store/upload-zip', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/octet-stream' },
+      body: file
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) throw new Error(data.error || '上传失败');
+    document.getElementById('stZipFilename').value = data.filename || '';
+    document.getElementById('stZipSha256').value = data.sha256 || '';
+    document.getElementById('stZipSize').value = String(data.sizeBytes || 0);
+    toast(`ZIP 上传成功 (${(data.sizeBytes / 1024).toFixed(1)} KB)`);
+  }
+
+  async function saveStorePackage() {
+    let manifestObj = {};
+    const rawManifest = document.getElementById('stManifest').value.trim();
+    if (rawManifest) {
+      try { manifestObj = JSON.parse(rawManifest); } catch { toast('Manifest JSON 格式无效'); return; }
+    }
+    const perms = document.getElementById('stPerms').value.split(',').map(s => s.trim()).filter(Boolean);
+    const res = await api('/api/v1/store/packages', {
+      method: 'POST',
+      body: JSON.stringify({
+        id: document.getElementById('stId').value.trim() || undefined,
+        name: document.getElementById('stName').value.trim(),
+        subtitle: document.getElementById('stSubtitle').value.trim(),
+        description: document.getElementById('stDesc').value.trim(),
+        category: document.getElementById('stCategory').value.trim() || '工具',
+        packageKind: document.getElementById('stKind').value,
+        visibility: document.getElementById('stVisibility').value,
+        version: document.getElementById('stVersion').value.trim() || '1.0.0',
+        iconSymbol: document.getElementById('stSymbol').value.trim() || 'cube.box.fill',
+        accentHex: document.getElementById('stColor').value.trim() || '#0284C7',
+        permissions: perms,
+        zipFilename: document.getElementById('stZipFilename').value.trim(),
+        zipSha256: document.getElementById('stZipSha256').value.trim(),
+        zipSizeBytes: Number(document.getElementById('stZipSize').value || 0),
+        changelog: document.getElementById('stChangelog').value.trim(),
+        manifest: manifestObj
+      })
+    });
+    const otaNote = res.otaNotifiedUsers ? `，已通知 ${res.otaNotifiedUsers} 位用户静默 OTA 升级` : '';
+    toast(`市场包「${res.package.name}」v${res.package.version} 已发布${otaNote}`);
+    resetStoreForm();
+    await loadAll();
+  }
+
+  async function saveWidget() {
+    let payloadObj = {};
+    const raw = document.getElementById('wPayload').value.trim();
+    if (raw) {
+      try { payloadObj = JSON.parse(raw); } catch { toast('Payload JSON 格式无效'); return; }
+    }
+    const res = await api('/api/v1/widgets', {
+      method: 'POST',
+      body: JSON.stringify({
+        id: document.getElementById('wId').value.trim() || undefined,
+        title: document.getElementById('wTitle').value.trim(),
+        subtitle: document.getElementById('wSubtitle').value.trim(),
+        appId: document.getElementById('wAppId').value.trim() || null,
+        template: document.getElementById('wTemplate').value,
+        size: document.getElementById('wSize').value,
+        accentHex: document.getElementById('wColor').value.trim() || '#0284C7',
+        sortOrder: Number(document.getElementById('wSort').value || 50),
+        payload: payloadObj
+      })
+    });
+    toast(`小组件「${res.widget.title}」已保存并实时推送`);
+    resetWidgetForm();
+    await loadAll();
+  }
+
+  async function saveScript() {
+    const res = await api('/api/v1/scripts', {
+      method: 'POST',
+      body: JSON.stringify({
+        id: document.getElementById('sId').value.trim() || undefined,
+        name: document.getElementById('sName').value.trim(),
+        matchPattern: document.getElementById('sMatch').value.trim(),
+        runAt: document.getElementById('sRunAt').value,
+        jsCode: document.getElementById('sJs').value,
+        cssCode: document.getElementById('sCss').value
+      })
+    });
+    toast(`脚本「${res.script.name}」已保存`);
+    resetScriptForm();
+    await loadAll();
+  }
+
+  async function saveClip() {
+    const res = await api('/api/v1/clips', {
+      method: 'POST',
+      body: JSON.stringify({
+        title: document.getElementById('cTitle').value.trim(),
+        kind: document.getElementById('cKind').value,
+        sourceApp: document.getElementById('cSource').value.trim(),
+        isPinned: document.getElementById('cPinned').checked,
+        content: document.getElementById('cContent').value
+      })
+    });
+    toast(`已保存到云剪贴板：${res.clip.title}`);
+    document.getElementById('cTitle').value = '';
+    document.getElementById('cContent').value = '';
+    document.getElementById('cPinned').checked = false;
+    await loadAll();
+  }
+
+  async function saveAction() {
+    const headersRaw = document.getElementById('aHeaders').value.trim();
+    let headers;
+    if (headersRaw) {
+      try { headers = JSON.parse(headersRaw); } catch { toast('请求头 JSON 格式无效'); return; }
+    }
+    const payload = {
+      id: document.getElementById('aId').value.trim() || undefined,
+      name: document.getElementById('aName').value.trim(),
+      subtitle: document.getElementById('aSubtitle').value.trim(),
+      method: document.getElementById('aMethod').value,
+      url: document.getElementById('aUrl').value.trim(),
+      extractPath: document.getElementById('aExtract').value.trim(),
+      icon: document.getElementById('aIcon').value.trim() || 'bolt.fill',
+      accentHex: document.getElementById('aColor').value.trim() || '#0284C7',
+      bodyTemplate: document.getElementById('aBody').value,
+      requireConfirm: document.getElementById('aConfirm').checked,
+      requireBiometrics: document.getElementById('aBio').checked
+    };
+    if (headers !== undefined) payload.headers = headers;
+    const res = await api('/api/v1/actions', { method: 'POST', body: JSON.stringify(payload) });
+    toast(`快捷指令「${res.action.name}」已保存`);
+    resetActionForm();
+    await loadAll();
+  }
+
+  async function uploadIPA() {
+    const file = document.getElementById('relFile').files[0];
+    if (!file) { toast('请先选择 .ipa 文件'); return; }
+    const qs = new URLSearchParams({
+      appName: document.getElementById('relAppName').value.trim() || '云壳',
+      bundleId: document.getElementById('relBundleId').value.trim() || 'io.clouddock.app',
+      version: document.getElementById('relVer').value.trim() || '3.0.0',
+      build: document.getElementById('relBuild').value.trim() || '1',
+      changelog: document.getElementById('relLog').value.trim(),
+      signingNote: document.getElementById('relSignNote').value.trim(),
+      pushNow: document.getElementById('relPushNow').checked ? '1' : '0'
+    });
+    const resp = await fetch('/api/v1/releases/upload?' + qs.toString(), {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/octet-stream' },
+      body: file
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) throw new Error(data.error || '上传失败');
+    toast(`已发布 v${data.release.version}`);
+    await loadAll();
+  }
+
+  // ========= 全局统一事件委托（零内联 onclick，彻底防 XSS）=========
+  document.getElementById('loginPass').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') doLogin();
+  });
+
+  document.addEventListener('click', async (e) => {
+    const tabBtn = e.target.closest('[data-tab]');
+    if (tabBtn) {
+      switchTab(tabBtn.dataset.tab);
+      return;
+    }
+
+    const copyFieldBtn = e.target.closest('[data-copy-field]');
+    if (copyFieldBtn) {
+      const target = document.getElementById(copyFieldBtn.dataset.copyField);
+      if (target) copyValue(target.value);
+      return;
+    }
+
+    const copyValBtn = e.target.closest('[data-copy-val]');
+    if (copyValBtn) {
+      copyValue(copyValBtn.dataset.copyVal || '');
+      return;
+    }
+
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const action = btn.dataset.action;
+    const id = btn.dataset.id || '';
+
+    try {
+      switch (action) {
+        case 'toggle-theme': toggleTheme(); break;
+        case 'login': await doLogin(); break;
+        case 'logout': logout(); break;
+        case 'reload-all': await loadAll(); toast('已刷新'); break;
+        case 'rotate-my-key': {
+          if (!confirm('重置后旧的 userKey 将立即失效，确定？')) return;
+          const res = await api('/api/v1/auth/rotate-key', { method: 'POST' });
+          document.getElementById('myPushKey').value = res.pushKey;
+          toast('个人 Key 已重置');
+          break;
+        }
+        case 'create-app': {
+          const res = await api('/api/v1/push/app', {
+            method: 'POST',
+            body: JSON.stringify({
+              name: document.getElementById('fName').value.trim(),
+              entry: document.getElementById('fEntry').value.trim(),
+              lanEntry: document.getElementById('fLan').value.trim(),
+              category: document.getElementById('fCategory').value.trim() || '自有平台',
+              symbol: document.getElementById('fSymbol').value.trim() || 'cloud.fill',
+              themeColor: document.getElementById('fColor').value.trim() || '#0284C7',
+              requireLock: document.getElementById('fRequireLock').checked,
+              pinned: false,
+              targetUserId: currentUser?.role === 'admin' ? (document.getElementById('fTargetUser').value || null) : null
+            })
+          });
+          toast(`已推送「${res.app.name}」（触达 ${res.onlineDelivered} 台在线手机）`);
+          document.getElementById('fName').value = '';
+          document.getElementById('fEntry').value = '';
+          await loadAll();
+          break;
+        }
+        case 'push-app': {
+          const res = await api('/api/v1/push/app', { method: 'POST', body: JSON.stringify({ appId: id }) });
+          toast(`已推送「${res.app.name}」（在线触达 ${res.onlineDelivered} 台）`);
+          break;
+        }
+        case 'delete-app': {
+          if (!confirm('确认下架并删除该应用？')) return;
+          await api('/api/v1/apps/' + encodeURIComponent(id), { method: 'DELETE' });
+          toast('已远程下架');
+          await loadAll();
+          break;
+        }
+        case 'fill-widget-tpl': {
+          const tpl = btn.dataset.tpl || 'metric';
+          document.getElementById('wTemplate').value = tpl;
+          document.getElementById('wPayload').value = JSON.stringify(WIDGET_SAMPLES[tpl] || {}, null, 2);
+          break;
+        }
+        case 'save-widget': await saveWidget(); break;
+        case 'reset-widget-form': resetWidgetForm(); break;
+        case 'edit-widget': {
+          const w = stateCache.widgets.find(x => x.id === id);
+          if (!w) return;
+          document.getElementById('wId').value = w.id;
+          document.getElementById('wTitle').value = w.title;
+          document.getElementById('wSubtitle').value = w.subtitle || '';
+          document.getElementById('wAppId').value = w.appId || '';
+          document.getElementById('wTemplate').value = w.template;
+          document.getElementById('wSize').value = w.size;
+          document.getElementById('wColor').value = w.accentHex || '#0284C7';
+          document.getElementById('wSort').value = String(w.sortOrder ?? 50);
+          document.getElementById('wPayload').value = JSON.stringify(w.payload || {}, null, 2);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          break;
+        }
+        case 'delete-widget': {
+          if (!confirm('确认删除该主屏小组件？')) return;
+          await api('/api/v1/widgets/' + encodeURIComponent(id), { method: 'DELETE' });
+          toast('小组件已移除');
+          await loadAll();
+          break;
+        }
+        case 'save-script': await saveScript(); break;
+        case 'reset-script-form': resetScriptForm(); break;
+        case 'edit-script': {
+          const s = stateCache.scripts.find(x => x.id === id);
+          if (!s) return;
+          document.getElementById('sId').value = s.id;
+          document.getElementById('sName').value = s.name;
+          document.getElementById('sMatch').value = s.matchPattern;
+          document.getElementById('sRunAt').value = s.runAt || 'end';
+          document.getElementById('sJs').value = s.jsCode || '';
+          document.getElementById('sCss').value = s.cssCode || '';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          break;
+        }
+        case 'delete-script': {
+          if (!confirm('确认删除该脚本？')) return;
+          await api('/api/v1/scripts/' + encodeURIComponent(id), { method: 'DELETE' });
+          toast('脚本已删除');
+          await loadAll();
+          break;
+        }
+        case 'save-clip': await saveClip(); break;
+        case 'copy-clip': {
+          const c = stateCache.clips.find(x => x.id === id);
+          if (c) copyValue(c.content);
+          break;
+        }
+        case 'toggle-pin-clip': {
+          const c = stateCache.clips.find(x => x.id === id);
+          if (!c) return;
+          await api('/api/v1/clips', {
+            method: 'POST',
+            body: JSON.stringify({ ...c, isPinned: !c.isPinned })
+          });
+          await loadAll();
+          break;
+        }
+        case 'delete-clip': {
+          await api('/api/v1/clips/' + encodeURIComponent(id), { method: 'DELETE' });
+          toast('已删除');
+          await loadAll();
+          break;
+        }
+        case 'save-action': await saveAction(); break;
+        case 'reset-action-form': resetActionForm(); break;
+        case 'edit-action': {
+          const a = stateCache.actions.find(x => x.id === id);
+          if (!a) return;
+          document.getElementById('aId').value = a.id;
+          document.getElementById('aName').value = a.name;
+          document.getElementById('aSubtitle').value = a.subtitle || '';
+          document.getElementById('aMethod').value = a.method || 'POST';
+          document.getElementById('aUrl').value = a.url || '';
+          document.getElementById('aExtract').value = a.extractPath || '';
+          document.getElementById('aIcon').value = a.icon || 'bolt.fill';
+          document.getElementById('aColor').value = a.accentHex || '#0284C7';
+          document.getElementById('aHeaders').value = '';
+          document.getElementById('aBody').value = a.bodyTemplate || '';
+          document.getElementById('aConfirm').checked = Boolean(a.requireConfirm);
+          document.getElementById('aBio').checked = Boolean(a.requireBiometrics);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          break;
+        }
+        case 'run-action': {
+          toast('正在服务端安全执行 Webhook...');
+          const res = await api(`/api/v1/actions/${encodeURIComponent(id)}/run`, { method: 'POST', body: '{}' });
+          const box = document.getElementById('actionRunResult');
+          box.style.display = 'block';
+          box.textContent = `状态码: ${res.statusCode} (${res.ok ? '成功' : '失败'})\n摘要: ${res.summary}\n\n原始响应:\n${res.rawBody}`;
+          toast(`执行完成：HTTP ${res.statusCode}`);
+          break;
+        }
+        case 'delete-action': {
+          if (!confirm('确认删除该快捷指令？')) return;
+          await api('/api/v1/actions/' + encodeURIComponent(id), { method: 'DELETE' });
+          toast('已删除');
+          await loadAll();
+          break;
+        }
+        case 'mark-all-read': {
+          await api('/api/v1/messages/read-all', { method: 'POST' });
+          toast('全部标为已读');
+          await loadAll();
+          break;
+        }
+        case 'clear-read-messages': {
+          await api('/api/v1/messages/clear-read', { method: 'DELETE' });
+          toast('已清空已读消息');
+          await loadAll();
+          break;
+        }
+        case 'run-msg-action': {
+          const actionIndex = Number(btn.dataset.idx);
+          const res = await api(`/api/v1/messages/${encodeURIComponent(id)}/action`, {
+            method: 'POST',
+            body: JSON.stringify({ actionIndex })
+          });
+          toast(`操作完成 (HTTP ${res.statusCode})：${res.summary}`);
+          break;
+        }
+        case 'upload-ipa': await uploadIPA(); break;
+        case 'push-release': {
+          const res = await api(`/api/v1/releases/${encodeURIComponent(id)}/push`, { method: 'POST', body: '{}' });
+          toast(`已向手机推送安装包（在线触达 ${res.onlineDelivered} 台）`);
+          break;
+        }
+        case 'reset-server-code-random':
+        case 'reset-server-code-custom': {
+          const random = action === 'reset-server-code-random';
+          const val = document.getElementById('serverCodeInput').value.trim();
+          if (!confirm(random ? '随机重置服务端固定 Code 后，所有外部调用方须同步更新新 Code，确定？' : '保存自定义固定 Code？')) return;
+          const res = await api('/api/v1/admin/server-code', {
+            method: 'POST',
+            body: JSON.stringify(random ? { random: true } : { serverCode: val })
+          });
+          document.getElementById('serverCodeInput').value = res.serverCode;
+          toast('服务端固定 Code 已更新');
+          await loadAll();
+          break;
+        }
+        case 'create-user': {
+          const res = await api('/api/v1/admin/users', {
+            method: 'POST',
+            body: JSON.stringify({
+              username: document.getElementById('uName').value.trim(),
+              displayName: document.getElementById('uDisplay').value.trim(),
+              password: document.getElementById('uPass').value,
+              role: document.getElementById('uRole').value
+            })
+          });
+          toast(`已创建用户 @${res.user.username}`);
+          document.getElementById('uName').value = '';
+          document.getElementById('uDisplay').value = '';
+          document.getElementById('uPass').value = '';
+          await loadAll();
+          break;
+        }
+        case 'rotate-user-key': {
+          if (!confirm('确认重置该用户 Key？')) return;
+          await api(`/api/v1/admin/users/${encodeURIComponent(id)}/rotate-key`, { method: 'POST' });
+          toast('已重置该用户 Key');
+          await loadAll();
+          break;
+        }
+        case 'reset-user-pass': {
+          const uname = btn.dataset.name || '';
+          const np = prompt(`请输入 @${uname} 的新登录密码（至少 6 位）：`);
+          if (!np || np.length < 6) return;
+          await api(`/api/v1/admin/users/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify({ newPassword: np }) });
+          toast(`已重置 @${uname} 的密码，旧登录态已失效`);
+          break;
+        }
+        case 'toggle-user-status': {
+          const next = btn.dataset.status === 'active' ? 'disabled' : 'active';
+          await api(`/api/v1/admin/users/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify({ status: next }) });
+          toast(next === 'disabled' ? '账号已禁用' : '账号已启用');
+          await loadAll();
+          break;
+        }
+        case 'delete-user': {
+          const uname = btn.dataset.name || '';
+          if (!confirm(`确认彻底删除用户 @${uname} 及其个人数据？`)) return;
+          await api(`/api/v1/admin/users/${encodeURIComponent(id)}`, { method: 'DELETE' });
+          toast(`已删除 @${uname}`);
+          await loadAll();
+          break;
+        }
+        case 'fill-sdui-tpl': {
+          const tpl = btn.dataset.tpl || 'ops';
+          const sample = SDUI_SAMPLES[tpl] || SDUI_SAMPLES.ops;
+          if (!document.getElementById('sduiName').value.trim()) {
+            document.getElementById('sduiName').value = sample.title || '原生微应用';
+          }
+          document.getElementById('sduiSchemaInput').value = JSON.stringify(sample, null, 2);
+          break;
+        }
+        case 'save-sdui': await saveSduiApp(); break;
+        case 'reset-sdui-form': resetSduiForm(); break;
+        case 'edit-sdui': {
+          const a = stateCache.apps.find(x => x.id === id);
+          if (!a) return;
+          document.getElementById('sduiId').value = a.id;
+          document.getElementById('sduiName').value = a.name;
+          document.getElementById('sduiSubtitle').value = a.subtitle || '';
+          document.getElementById('sduiCategory').value = a.category || '原生微应用';
+          document.getElementById('sduiSymbol').value = a.symbol || 'square.grid.2x2.fill';
+          document.getElementById('sduiColor').value = a.themeColor || '#0284C7';
+          document.getElementById('sduiSchemaInput').value = JSON.stringify(a.sduiSchema || {}, null, 2);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          break;
+        }
+        case 'fill-flow-tpl': {
+          const tpl = btn.dataset.tpl || 'alert_tts';
+          const sample = FLOW_SAMPLES[tpl] || FLOW_SAMPLES.alert_tts;
+          document.getElementById('flName').value = sample.name;
+          document.getElementById('flDesc').value = sample.description;
+          document.getElementById('flTriggerType').value = sample.triggerType;
+          document.getElementById('flTriggerConfig').value = JSON.stringify(sample.triggerConfig, null, 2);
+          document.getElementById('flActions').value = JSON.stringify(sample.actions, null, 2);
+          break;
+        }
+        case 'save-flow': await saveFlow(); break;
+        case 'reset-flow-form': resetFlowForm(); break;
+        case 'edit-flow': {
+          const f = stateCache.flows.find(x => x.id === id);
+          if (!f) return;
+          document.getElementById('flId').value = f.id;
+          document.getElementById('flName').value = f.name;
+          document.getElementById('flDesc').value = f.description || '';
+          document.getElementById('flTriggerType').value = f.triggerType || 'manual';
+          document.getElementById('flCooldown').value = String(f.cooldownSeconds ?? 15);
+          document.getElementById('flEnabled').checked = Boolean(f.isEnabled);
+          document.getElementById('flTriggerConfig').value = JSON.stringify(f.triggerConfig || {}, null, 2);
+          document.getElementById('flActions').value = JSON.stringify(f.actions || [], null, 2);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          break;
+        }
+        case 'run-flow': {
+          toast('正在执行自动化流...');
+          const res = await api(`/api/v1/flows/${encodeURIComponent(id)}/run`, {
+            method: 'POST',
+            body: JSON.stringify({ input: { title: '控制台手动测试', body: '这是一条来自 Web 控制台的测试触发数据', group: '手动测试', level: 'critical' } })
+          });
+          const box = document.getElementById('flowOutputBox');
+          box.style.display = 'block';
+          box.textContent = `执行状态: ${res.status} (${res.durationMs}ms)\n摘要: ${res.summary}\n\n步骤详情:\n${JSON.stringify(res.steps, null, 2)}`;
+          toast(`执行完成：${res.status}`);
+          await loadAll();
+          break;
+        }
+        case 'view-flow-runs': {
+          const res = await api(`/api/v1/flows/${encodeURIComponent(id)}/runs`);
+          const box = document.getElementById('flowOutputBox');
+          box.style.display = 'block';
+          box.textContent = res.runs.length
+            ? res.runs.map(r => `[${new Date(r.createdAt).toLocaleString()}] (${r.triggerSource}) ${r.status} ${r.durationMs}ms — ${r.summary}`).join('\n')
+            : '暂无执行记录';
+          break;
+        }
+        case 'delete-flow': {
+          if (!confirm('确认删除该自动化流及其执行记录？')) return;
+          await api('/api/v1/flows/' + encodeURIComponent(id), { method: 'DELETE' });
+          toast('自动化流已删除');
+          await loadAll();
+          break;
+        }
+        case 'fill-store-tpl': {
+          const tpl = btn.dataset.tpl || 'sdui';
+          const sample = STORE_SAMPLES[tpl] || STORE_SAMPLES.sdui;
+          document.getElementById('stName').value = sample.name;
+          document.getElementById('stSubtitle').value = sample.subtitle;
+          document.getElementById('stCategory').value = sample.category;
+          document.getElementById('stKind').value = sample.packageKind;
+          document.getElementById('stVersion').value = sample.version;
+          document.getElementById('stPerms').value = (sample.permissions || []).join(',');
+          document.getElementById('stManifest').value = JSON.stringify(sample.manifest, null, 2);
+          break;
+        }
+        case 'upload-store-zip': await uploadStoreZip(); break;
+        case 'save-store-pkg': await saveStorePackage(); break;
+        case 'reset-store-form': resetStoreForm(); break;
+        case 'edit-store-pkg': {
+          const p = stateCache.storePackages.find(x => x.id === id);
+          if (!p) return;
+          document.getElementById('stId').value = p.id;
+          document.getElementById('stName').value = p.name;
+          document.getElementById('stSubtitle').value = p.subtitle || '';
+          document.getElementById('stCategory').value = p.category || '工具';
+          document.getElementById('stKind').value = p.packageKind || 'miniapp';
+          document.getElementById('stVisibility').value = p.visibility || 'circle';
+          document.getElementById('stVersion').value = p.version || '1.0.0';
+          document.getElementById('stSymbol').value = p.iconSymbol || 'cube.box.fill';
+          document.getElementById('stColor').value = p.accentHex || '#0284C7';
+          document.getElementById('stPerms').value = (p.permissions || []).join(',');
+          document.getElementById('stZipFilename').value = p.zipFilename || '';
+          document.getElementById('stZipSha256').value = p.zipSha256 || '';
+          document.getElementById('stZipSize').value = String(p.zipSizeBytes || 0);
+          document.getElementById('stDesc').value = p.description || '';
+          document.getElementById('stChangelog').value = p.changelog || '';
+          document.getElementById('stManifest').value = JSON.stringify(p.manifest || {}, null, 2);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          break;
+        }
+        case 'install-store-pkg': {
+          const res = await api(`/api/v1/store/packages/${encodeURIComponent(id)}/install`, { method: 'POST', body: '{}' });
+          const inst = res.installed || {};
+          const parts = [];
+          if (inst.app) parts.push(`应用「${inst.app.name}」`);
+          if (inst.widgets?.length) parts.push(`${inst.widgets.length} 个小组件`);
+          if (inst.scripts?.length) parts.push(`${inst.scripts.length} 个脚本`);
+          if (inst.flows?.length) parts.push(`${inst.flows.length} 条自动化流`);
+          toast(`安装成功：${parts.join(' + ') || res.package.name}`);
+          await loadAll();
+          break;
+        }
+        case 'delete-store-pkg': {
+          if (!confirm('确认从私有市场下架并删除该包？')) return;
+          await api('/api/v1/store/packages/' + encodeURIComponent(id), { method: 'DELETE' });
+          toast('市场包已删除');
+          await loadAll();
+          break;
+        }
+      }
+    } catch (err) {
+      toast('操作失败：' + (err?.message || '未知错误'));
+    }
+  });
+
+  boot();
+</script>
+</body>
+</html>

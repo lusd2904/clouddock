@@ -1,0 +1,114 @@
+name: CloudDock
+options:
+  bundleIdPrefix: io.clouddock
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "3.0.0"
+    CURRENT_PROJECT_VERSION: "15"
+    # 请填写你自己的 Apple Team ID，或在 Xcode -> Signing & Capabilities 中选择签名团队
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: "YES"
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+targets:
+  CloudDock:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: CloudDock
+        excludes:
+          - "Resources/Info.plist"
+          - "Resources/AlternateIcons"
+          - "Resources/BuiltinTools"
+    resources:
+      - path: CloudDock/Resources/BuiltinTools
+        buildPhase: resources
+    info:
+      path: CloudDock/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: 云壳
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: ""
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        NSFaceIDUsageDescription: 用于保护你的私有云应用与敏感操作鉴权
+        NSCameraUsageDescription: 用于扫描二维码快速注册云应用，以及子应用拍照/扫码/文档扫描 OCR 能力
+        NSCalendarsUsageDescription: 用于允许受信任的云应用将重要日程与待办提醒写入系统日历
+        NSCalendarsWriteOnlyAccessUsageDescription: 用于允许受信任的云应用向系统日历新增日程事件
+        NSCalendarsFullAccessUsageDescription: 用于允许受信任的云应用管理日程与会议提醒
+        NSRemindersUsageDescription: 用于允许受信任的云应用创建系统提醒事项
+        NSRemindersFullAccessUsageDescription: 用于允许受信任的云应用管理待办提醒事项
+        NSMicrophoneUsageDescription: 用于云应用实时语音转文字与语音快捷指令输入
+        NSSpeechRecognitionUsageDescription: 用于将语音实时识别为文字并传回当前云应用
+        NSLocationWhenInUseUsageDescription: 用于受信任的云应用获取当前经纬度与地理位置信息
+        NSLocalNetworkUsageDescription: 用于访问局域网与私有 NAS 上部署的云应用服务及 Wi-Fi 局域网快传
+        UIBackgroundModes:
+          - audio
+        CFBundleURLTypes:
+          - CFBundleURLName: com.clouddock.urlscheme
+            CFBundleURLSchemes:
+              - clouddock
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.clouddock.app
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+
+  CloudDockUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: CloudDockUITests
+    dependencies:
+      - target: CloudDock
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.clouddock.app.uitests
+        TEST_TARGET_NAME: CloudDock
+        GENERATE_INFOPLIST_FILE: "YES"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+        CODE_SIGN_STYLE: Automatic
+        # 请填写你自己的 Apple Team ID，或在 Xcode -> Signing & Capabilities 中选择签名团队
+        DEVELOPMENT_TEAM: ""
+
+schemes:
+  CloudDock:
+    build:
+      targets:
+        CloudDock: all
+        CloudDockUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - CloudDockUITests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

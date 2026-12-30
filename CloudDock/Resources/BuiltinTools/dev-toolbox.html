@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>云壳极客离线工具箱 · CloudShell v3 Lab</title>
+<style>
+:root {
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --surface-2: #edf2f8;
+  --glass: rgba(255, 255, 255, 0.85);
+  --border: rgba(15, 23, 42, 0.10);
+  --text: #0f172a;
+  --text-2: #475569;
+  --text-3: #64748b;
+  --accent: #0284c7;
+  --accent-2: #6366f1;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+  --ok: #059669;
+  --ok-soft: rgba(5, 150, 105, 0.12);
+  --warn: #d97706;
+  --warn-soft: rgba(217, 119, 6, 0.14);
+  --err: #dc2626;
+  --err-soft: rgba(220, 38, 38, 0.12);
+  --code-bg: #f8fafc;
+  --mark-bg: #fde047;
+  --mark-text: #0f172a;
+  --tok-key: #1d4ed8;
+  --tok-str: #059669;
+  --tok-num: #d97706;
+  --tok-bool: #db2777;
+  --tok-null: #9333ea;
+  --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  --radius: 14px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #080d17;
+    --surface: #111827;
+    --surface-2: #1a2334;
+    --glass: rgba(17, 24, 39, 0.86);
+    --border: rgba(255, 255, 255, 0.10);
+    --text: #f1f5f9;
+    --text-2: #94a3b8;
+    --text-3: #64748b;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --accent-soft: rgba(56, 189, 248, 0.16);
+    --ok: #34d399;
+    --ok-soft: rgba(52, 211, 153, 0.15);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.16);
+    --err: #f87171;
+    --err-soft: rgba(248, 113, 113, 0.16);
+    --code-bg: #0b1220;
+    --mark-bg: rgba(250, 204, 21, 0.36);
+    --mark-text: #fef9c3;
+    --tok-key: #60a5fa;
+    --tok-str: #34d399;
+    --tok-num: #fbbf24;
+    --tok-bool: #f472b6;
+    --tok-null: #c084fc;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #080d17;
+  --surface: #111827;
+  --surface-2: #1a2334;
+  --glass: rgba(17, 24, 39, 0.86);
+  --border: rgba(255, 255, 255, 0.10);
+  --text: #f1f5f9;
+  --text-2: #94a3b8;
+  --text-3: #64748b;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.15);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.16);
+  --err: #f87171;
+  --err-soft: rgba(248, 113, 113, 0.16);
+  --code-bg: #0b1220;
+  --mark-bg: rgba(250, 204, 21, 0.36);
+  --mark-text: #fef9c3;
+  --tok-key: #60a5fa;
+  --tok-str: #34d399;
+  --tok-num: #fbbf24;
+  --tok-bool: #f472b6;
+  --tok-null: #c084fc;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  padding: max(12px, env(safe-area-inset-top)) 14px 10px;
+}
+
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badge.ok { background: var(--ok-soft); color: var(--ok); }
+.badge.warn { background: var(--warn-soft); color: var(--warn); }
+.badge.err { background: var(--err-soft); color: var(--err); }
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 0 2px;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28);
+}
+
+.main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 14px max(96px, env(safe-area-inset-bottom));
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.grid-lab {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+label.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-bottom: 5px;
+}
+
+input[type="text"], input[type="number"], textarea, select {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
+}
+
+textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: transform 0.08s, opacity 0.15s, background 0.15s;
+}
+
+.btn:active { transform: scale(0.96); }
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  border-color: transparent;
+}
+.btn.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.btn.danger { background: var(--err-soft); color: var(--err); border-color: transparent; }
+
+.lab-btn {
+  width: 100%;
+  padding: 11px 10px;
+  text-align: left;
+  justify-content: flex-start;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.lab-btn .lab-name { font-size: 13px; font-weight: 700; color: var(--text); }
+.lab-btn .lab-api { font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
+
+.output-box {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 360px;
+  overflow: auto;
+  margin-top: 8px;
+}
+
+.status-bar {
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  margin-top: 8px;
+  display: none;
+}
+.status-bar.show { display: block; }
+.status-bar.ok { background: var(--ok-soft); color: var(--ok); }
+.status-bar.err { background: var(--err-soft); color: var(--err); }
+.status-bar.warn { background: var(--warn-soft); color: var(--warn); }
+
+.tok-key { color: var(--tok-key); }
+.tok-str { color: var(--tok-str); }
+.tok-num { color: var(--tok-num); }
+.tok-bool { color: var(--tok-bool); }
+.tok-null { color: var(--tok-null); }
+
+mark.rx-hit {
+  background: var(--mark-bg);
+  color: var(--mark-text);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+table.match-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  margin-top: 8px;
+}
+table.match-table th, table.match-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+table.match-table th { color: var(--text-2); font-weight: 600; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(15, 23, 42, 0.92);
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s ease;
+  z-index: 999;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.muted { color: var(--text-3); font-size: 12px; }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="brand-row">
+      <div class="brand-title">
+        <span>🛠️ 极客离线工具箱</span>
+        <span class="badge" id="sdkBadge">离线模式</span>
+      </div>
+      <button class="btn" id="themeToggleBtn" type="button">🌓 主题</button>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="json" type="button">JSON 工具</button>
+      <button class="tab-btn" data-tab="jwt" type="button">JWT 解码</button>
+      <button class="tab-btn" data-tab="codec" type="button">编解码/哈希/时间</button>
+      <button class="tab-btn" data-tab="regex" type="button">正则测试</button>
+      <button class="tab-btn" data-tab="bridge" type="button">CloudShell v3 实验室</button>
+    </nav>
+  </div>
+</header>
+
+<main class="main">
+  <!-- TAB 1: JSON -->
+  <section class="panel active" id="panel-json">
+    <div class="card">
+      <div class="card-title">
+        <span>JSON 格式化 / 压缩 / 校验</span>
+        <div class="row">
+          <button class="btn" id="jsonSampleBtn" type="button">示例</button>
+          <button class="btn" id="jsonClearBtn" type="button">清空</button>
+        </div>
+      </div>
+      <textarea id="jsonInput" placeholder='输入或粘贴 JSON，例如 {"code": 200, "data": {"items": [{"name": "CloudDock"}]}}'></textarea>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn primary" id="jsonPrettyBtn" type="button">✨ 美化 (2空格)</button>
+        <button class="btn" id="jsonMinifyBtn" type="button">📦 压缩</button>
+        <button class="btn" id="jsonValidateBtn" type="button">✅ 校验</button>
+        <button class="btn ok" id="jsonCopyBtn" type="button">📋 复制结果</button>
+      </div>
+      <div class="status-bar" id="jsonStatus"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>路径提取（支持 $.data.items[0].name 或 data.items[*].name）</span></div>
+      <div class="row">
+        <input id="jsonPathInput" type="text" placeholder="$.data.items[0].name" style="flex:1;min-width:180px;">
+        <button class="btn primary" id="jsonExtractBtn" type="button">提取</button>
+      </div>
+      <div class="output-box" id="jsonOutput">// 格式化或路径提取结果将显示在此处</div>
+    </div>
+  </section>
+
+  <!-- TAB 2: JWT -->
+  <section class="panel" id="panel-jwt">
+    <div class="card">
+      <div class="card-title">
+        <span>JWT Token 离线解码器</span>
+        <button class="btn" id="jwtSampleBtn" type="button">填充示例 JWT</button>
+      </div>
+      <textarea id="jwtInput" placeholder="粘贴 eyJhbGciOiJIUzI1NiIs... 格式的 JWT"></textarea>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn primary" id="jwtDecodeBtn" type="button">🔓 解码 JWT</button>
+        <span class="badge" id="jwtExpBadge" style="display:none;"></span>
+      </div>
+      <div class="status-bar" id="jwtStatus"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span>Header</span><button class="btn" id="jwtCopyHeader" type="button">复制</button></div>
+        <div class="output-box" id="jwtHeaderOut">{}</div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Payload</span><button class="btn" id="jwtCopyPayload" type="button">复制</button></div>
+        <div class="output-box" id="jwtPayloadOut">{}</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>时间声明解析（北京时间 UTC+8）</span></div>
+      <div id="jwtTimeMeta" class="muted">等待解码...</div>
+    </div>
+  </section>
+
+  <!-- TAB 3: Codec / Hash / Time -->
+  <section class="panel" id="panel-codec">
+    <div class="card">
+      <div class="card-title"><span>文本编解码 & SHA-256 哈希</span></div>
+      <textarea id="codecInput" placeholder="输入原文、Base64、Hex 或 URL 编码字符串..."></textarea>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn primary" data-codec="b64enc" type="button">Base64 编码</button>
+        <button class="btn" data-codec="b64dec" type="button">Base64 解码</button>
+        <button class="btn" data-codec="hexenc" type="button">Hex 编码</button>
+        <button class="btn" data-codec="hexdec" type="button">Hex 解码</button>
+        <button class="btn" data-codec="urlenc" type="button">URL 编码</button>
+        <button class="btn" data-codec="urldec" type="button">URL 解码</button>
+        <button class="btn ok" data-codec="sha256" type="button">🔐 SHA-256</button>
+        <button class="btn" id="codecCopyBtn" type="button">📋 复制输出</button>
+      </div>
+      <div class="output-box" id="codecOutput">// 输出区</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Unix 时间戳 (10/13位) ↔ 北京时间 (UTC+8)</span>
+        <button class="btn ok" id="tsNowBtn" type="button">⏱️ 填入当前时间</button>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label class="field-label">Unix 时间戳（秒 10 位 或 毫秒 13 位）</label>
+          <div class="row">
+            <input id="tsUnixInput" type="text" placeholder="1735526400 或 1735526400000" style="flex:1;">
+            <button class="btn primary" id="tsToBjBtn" type="button">转北京时间</button>
+          </div>
+        </div>
+        <div>
+          <label class="field-label">北京时间（YYYY-MM-DD HH:mm:ss）</label>
+          <div class="row">
+            <input id="tsBjInput" type="text" placeholder="2026-12-30 12:00:00" style="flex:1;">
+            <button class="btn primary" id="tsToUnixBtn" type="button">转时间戳</button>
+          </div>
+        </div>
+      </div>
+      <div class="output-box" id="tsOutput">// 互转结果将展示秒级/毫秒级/ISO8601/北京时间</div>
+    </div>
+  </section>
+
+  <!-- TAB 4: Regex -->
+  <section class="panel" id="panel-regex">
+    <div class="card">
+      <div class="card-title">
+        <span>正则表达式实时测试器</span>
+        <div class="row">
+          <button class="btn" data-rx-preset="email" type="button">邮箱</button>
+          <button class="btn" data-rx-preset="url" type="button">URL</button>
+          <button class="btn" data-rx-preset="ipv4" type="button">IPv4</button>
+          <button class="btn" data-rx-preset="date" type="button">日期</button>
+        </div>
+      </div>
+      <div class="row" style="margin-bottom:8px;">
+        <input id="rxPattern" type="text" placeholder="例如 (\d{4})-(\d{2})-(\d{2})" style="flex:1;min-width:180px;">
+        <input id="rxFlags" type="text" value="g" placeholder="gimsu" style="width:82px;">
+      </div>
+      <textarea id="rxText" placeholder="在此输入待匹配的测试文本..."></textarea>
+      <div class="status-bar" id="rxStatus"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>高亮预览</span><span class="badge" id="rxCountBadge">0 处匹配</span></div>
+      <div class="output-box" id="rxPreview"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>捕获组详情</span></div>
+      <div style="overflow:auto;">
+        <table class="match-table" id="rxTable">
+          <thead><tr><th>#</th><th>完整匹配</th><th>索引</th><th>捕获组 ($1, $2...)</th></tr></thead>
+          <tbody><tr><td colspan="4" class="muted">暂无匹配</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: CloudShell v3 Bridge Lab -->
+  <section class="panel" id="panel-bridge">
+    <div class="card">
+      <div class="card-title">
+        <span>🚀 CloudShell SDK v3 实时桥接实验室</span>
+        <button class="btn" id="labClearLogBtn" type="button">清空日志</button>
+      </div>
+      <div class="muted" id="labEnvInfo" style="margin-bottom:10px;">正在检测 window.CloudShell 原生宿主环境...</div>
+      <div class="grid-lab">
+        <button class="btn lab-btn" id="labInfoBtn" type="button">
+          <span class="lab-name">📱 获取容器信息</span>
+          <span class="lab-api">getInfo()</span>
+        </button>
+        <button class="btn lab-btn" id="labCalendarBtn" type="button">
+          <span class="lab-name">📅 写入系统日历</span>
+          <span class="lab-api">calendar.addEvent</span>
+        </button>
+        <button class="btn lab-btn" id="labReminderBtn" type="button">
+          <span class="lab-name">⏰ 创建提醒事项</span>
+          <span class="lab-api">calendar.addReminder</span>
+        </button>
+        <button class="btn lab-btn" id="labSpeakBtn" type="button">
+          <span class="lab-name">🔊 语音播报</span>
+          <span class="lab-api">speech.speak</span>
+        </button>
+        <button class="btn lab-btn" id="labStopSpeakBtn" type="button">
+          <span class="lab-name">⏹️ 停止播报</span>
+          <span class="lab-api">speech.stop</span>
+        </button>
+        <button class="btn lab-btn" id="labListenBtn" type="button">
+          <span class="lab-name">🎙️ 语音转文字</span>
+          <span class="lab-api">speech.listen</span>
+        </button>
+        <button class="btn lab-btn" id="labLocationBtn" type="button">
+          <span class="lab-name">📍 GPS 定位</span>
+          <span class="lab-api">location.getCurrent</span>
+        </button>
+        <button class="btn lab-btn" id="labDocScanBtn" type="button">
+          <span class="lab-name">📄 文档扫描 OCR</span>
+          <span class="lab-api">document.scan</span>
+        </button>
+        <button class="btn lab-btn" id="labScanQRBtn" type="button">
+          <span class="lab-name">📷 扫码识别</span>
+          <span class="lab-api">scanQR()</span>
+        </button>
+        <button class="btn lab-btn" id="labBatchQRBtn" type="button">
+          <span class="lab-name">🧾 连续扫条码</span>
+          <span class="lab-api">barcode.scanBatch</span>
+        </button>
+        <button class="btn lab-btn" id="labShareBtn" type="button">
+          <span class="lab-name">📤 系统分享</span>
+          <span class="lab-api">share()</span>
+        </button>
+        <button class="btn lab-btn" id="labWidgetBtn" type="button">
+          <span class="lab-name">🧩 直更小组件</span>
+          <span class="lab-api">updateWidget()</span>
+        </button>
+        <button class="btn lab-btn" id="labNotifyBtn" type="button">
+          <span class="lab-name">🔔 本地提醒通知</span>
+          <span class="lab-api">notify()</span>
+        </button>
+        <button class="btn lab-btn" id="labBusBtn" type="button">
+          <span class="lab-name">📡 事件总线广播</span>
+          <span class="lab-api">bus.emit()</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>桥接实时输出日志</span></div>
+      <div class="output-box" id="labLogBox">// 点击上方任意按钮触发原生能力，返回结果与 CloudBus 事件将实时显示在此</div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  async function copyText(str) {
+    if (!str) { showToast('无可复制内容'); return; }
+    try {
+      if (window.CloudShell && window.CloudShell.copyText) {
+        await window.CloudShell.copyText(str);
+        showToast('已复制到系统剪贴板');
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(str);
+        showToast('已复制到剪贴板');
+        return;
+      }
+    } catch (_) {}
+    const ta = document.createElement('textarea');
+    ta.value = str;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast('已复制');
+  }
+
+  // Theme toggle
+  const rootEl = document.documentElement;
+  $('themeToggleBtn').addEventListener('click', () => {
+    const cur = rootEl.getAttribute('data-theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const isDark = cur ? cur === 'dark' : prefersDark;
+    rootEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  });
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const target = $('panel-' + btn.dataset.tab);
+      if (target) target.classList.add('active');
+    });
+  });
+
+  // Syntax highlight JSON
+  function highlightJSON(obj) {
+    const json = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2);
+    return esc(json).replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, (match) => {
+      let cls = 'tok-num';
+      if (/^"/.test(match)) {
+        cls = /:$/.test(match) ? 'tok-key' : 'tok-str';
+      } else if (/true|false/.test(match)) {
+        cls = 'tok-bool';
+      } else if (/null/.test(match)) {
+        cls = 'tok-null';
+      }
+      return '<span class="' + cls + '">' + match + '</span>';
+    });
+  }
+
+  function setStatus(id, kind, text) {
+    const el = $(id);
+    el.className = 'status-bar show ' + kind;
+    el.textContent = text;
+  }
+
+  // ==================== TAB 1: JSON ====================
+  let lastJsonText = '';
+  function parseInputJSON() {
+    const raw = $('jsonInput').value.trim();
+    if (!raw) throw new Error('请输入 JSON 内容');
+    return JSON.parse(raw);
+  }
+
+  function extractJSONPath(root, expr) {
+    const cleaned = expr.trim().replace(/^\$\.?/, '');
+    if (!cleaned) return root;
+    const tokens = [];
+    const re = /([^.\[\]]+)|\[(\*|\d+|"[^"]*"|'[^']*')\]/g;
+    let m;
+    while ((m = re.exec(cleaned)) !== null) {
+      if (m[1] !== undefined) tokens.push(m[1]);
+      else if (m[2] !== undefined) {
+        let idx = m[2];
+        if ((idx.startsWith('"') && idx.endsWith('"')) || (idx.startsWith("'") && idx.endsWith("'"))) {
+          idx = idx.slice(1, -1);
+        }
+        tokens.push(idx);
+      }
+    }
+    let current = [root];
+    for (const tok of tokens) {
+      const next = [];
+      for (const item of current) {
+        if (item === null || item === undefined) continue;
+        if (tok === '*') {
+          if (Array.isArray(item)) next.push(...item);
+          else if (typeof item === 'object') next.push(...Object.values(item));
+        } else if (Array.isArray(item) && /^\d+$/.test(tok)) {
+          const i = Number(tok);
+          if (i < item.length) next.push(item[i]);
+        } else if (typeof item === 'object' && Object.prototype.hasOwnProperty.call(item, tok)) {
+          next.push(item[tok]);
+        }
+      }
+      current = next;
+    }
+    return current.length === 1 ? current[0] : current;
+  }
+
+  $('jsonSampleBtn').addEventListener('click', () => {
+    $('jsonInput').value = JSON.stringify({
+      platform: "CloudDock Meta-App OS",
+      version: "3.0.0",
+      data: {
+        activeNodes: 4,
+        items: [
+          { name: "网关服务", status: "online", latencyMs: 42 },
+          { name: "业务看板", status: "online", latencyMs: 68 }
+        ]
+      }
+    }, null, 2);
+    $('jsonPathInput').value = '$.data.items[*].name';
+    $('jsonPrettyBtn').click();
+  });
+
+  $('jsonClearBtn').addEventListener('click', () => {
+    $('jsonInput').value = '';
+    $('jsonOutput').textContent = '// 已清空';
+    $('jsonStatus').className = 'status-bar';
+    lastJsonText = '';
+  });
+
+  $('jsonPrettyBtn').addEventListener('click', () => {
+    try {
+      const obj = parseInputJSON();
+      lastJsonText = JSON.stringify(obj, null, 2);
+      $('jsonInput').value = lastJsonText;
+      $('jsonOutput').innerHTML = highlightJSON(lastJsonText);
+      setStatus('jsonStatus', 'ok', '✅ JSON 校验通过（已美化，' + lastJsonText.length + ' 字符）');
+    } catch (e) {
+      setStatus('jsonStatus', 'err', '❌ JSON 语法错误：' + e.message);
+    }
+  });
+
+  $('jsonMinifyBtn').addEventListener('click', () => {
+    try {
+      const obj = parseInputJSON();
+      lastJsonText = JSON.stringify(obj);
+      $('jsonOutput').textContent = lastJsonText;
+      setStatus('jsonStatus', 'ok', '✅ 已压缩为单行（' + lastJsonText.length + ' 字节）');
+    } catch (e) {
+      setStatus('jsonStatus', 'err', '❌ JSON 语法错误：' + e.message);
+    }
+  });
+
+  $('jsonValidateBtn').addEventListener('click', () => {
+    try {
+      const obj = parseInputJSON();
+      const type = Array.isArray(obj) ? 'Array(' + obj.length + ')' : typeof obj === 'object' && obj ? 'Object(' + Object.keys(obj).length + ' keys)' : typeof obj;
+      setStatus('jsonStatus', 'ok', '✅ 合法 JSON · 根类型：' + type);
+    } catch (e) {
+      setStatus('jsonStatus', 'err', '❌ 非法 JSON：' + e.message);
+    }
+  });
+
+  $('jsonExtractBtn').addEventListener('click', () => {
+    try {
+      const obj = parseInputJSON();
+      const path = $('jsonPathInput').value.trim();
+      const res = extractJSONPath(obj, path);
+      lastJsonText = JSON.stringify(res, null, 2);
+      $('jsonOutput').innerHTML = highlightJSON(lastJsonText);
+      setStatus('jsonStatus', 'ok', '✅ 路径提取成功：' + (path || '$'));
+    } catch (e) {
+      setStatus('jsonStatus', 'err', '❌ 提取失败：' + e.message);
+    }
+  });
+
+  $('jsonCopyBtn').addEventListener('click', () => copyText(lastJsonText || $('jsonOutput').textContent));
+
+  // ==================== TAB 2: JWT ====================
+  function b64UrlToUtf8(b64url) {
+    let b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+
+  function formatBJ(ms) {
+    const d = new Date(ms + 8 * 3600 * 1000);
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())} (UTC+8)`;
+  }
+
+  let jwtHeaderText = '{}', jwtPayloadText = '{}';
+  function decodeJWT() {
+    const raw = $('jwtInput').value.trim().replace(/^Bearer\s+/i, '');
+    const badge = $('jwtExpBadge');
+    badge.style.display = 'none';
+    if (!raw) {
+      setStatus('jwtStatus', 'warn', '请粘贴 JWT 字符串');
+      return;
+    }
+    const parts = raw.split('.');
+    if (parts.length < 2) {
+      setStatus('jwtStatus', 'err', '❌ JWT 格式无效：需包含 header.payload.signature');
+      return;
+    }
+    try {
+      const header = JSON.parse(b64UrlToUtf8(parts[0]));
+      const payload = JSON.parse(b64UrlToUtf8(parts[1]));
+      jwtHeaderText = JSON.stringify(header, null, 2);
+      jwtPayloadText = JSON.stringify(payload, null, 2);
+      $('jwtHeaderOut').innerHTML = highlightJSON(jwtHeaderText);
+      $('jwtPayloadOut').innerHTML = highlightJSON(jwtPayloadText);
+      setStatus('jwtStatus', 'ok', '✅ JWT 解码成功（仅离线解析，未校验服务端签名）');
+
+      const lines = [];
+      if (typeof payload.iat === 'number') lines.push('签发时间 iat：' + formatBJ(payload.iat * 1000));
+      if (typeof payload.nbf === 'number') lines.push('生效时间 nbf：' + formatBJ(payload.nbf * 1000));
+      if (typeof payload.exp === 'number') {
+        const expMs = payload.exp * 1000;
+        const diffSec = Math.floor((expMs - Date.now()) / 1000);
+        const expired = diffSec <= 0;
+        badge.style.display = 'inline-block';
+        badge.className = 'badge ' + (expired ? 'err' : 'ok');
+        badge.textContent = expired ? '已过期' : '有效中';
+        const abs = Math.abs(diffSec);
+        const d = Math.floor(abs / 86400), h = Math.floor((abs % 86400) / 3600), m = Math.floor((abs % 3600) / 60);
+        lines.push('过期时间 exp：' + formatBJ(expMs) + (expired ? `（已过期 ${d}天${h}时${m}分）` : `（剩余 ${d}天${h}时${m}分）`));
+      }
+      $('jwtTimeMeta').innerHTML = lines.length ? lines.map(l => '<div>' + esc(l) + '</div>').join('') : 'Payload 中未包含 iat / nbf / exp 时间声明';
+    } catch (e) {
+      setStatus('jwtStatus', 'err', '❌ 解码失败：' + e.message);
+    }
+  }
+
+  $('jwtDecodeBtn').addEventListener('click', decodeJWT);
+  $('jwtInput').addEventListener('input', () => { if ($('jwtInput').value.includes('.')) decodeJWT(); });
+  $('jwtCopyHeader').addEventListener('click', () => copyText(jwtHeaderText));
+  $('jwtCopyPayload').addEventListener('click', () => copyText(jwtPayloadText));
+  $('jwtSampleBtn').addEventListener('click', () => {
+    const toB64Url = (obj) => {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      let bin = '';
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    };
+    const now = Math.floor(Date.now() / 1000);
+    const h = toB64Url({ alg: 'HS256', typ: 'JWT' });
+    const p = toB64Url({ sub: 'user_admin', username: 'admin', role: 'admin', tv: 1, iat: now - 3600, exp: now + 86400 * 7 });
+    $('jwtInput').value = `${h}.${p}.clouddock_demo_signature`;
+    decodeJWT();
+  });
+
+  // ==================== TAB 3: Codec / SHA-256 / Time ====================
+  // Pure JS SHA-256 fallback (works even in non-secure custom URL schemes where crypto.subtle is unavailable)
+  function sha256PureJS(bytes) {
+    const K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const bitLen = bytes.length * 8;
+    const withOne = bytes.length + 1;
+    const padLen = (withOne % 64 <= 56) ? (56 - (withOne % 64)) : (120 - (withOne % 64));
+    const buf = new Uint8Array(withOne + padLen + 8);
+    buf.set(bytes);
+    buf[bytes.length] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(buf.length - 8, Math.floor(bitLen / 0x100000000), false);
+    dv.setUint32(buf.length - 4, bitLen >>> 0, false);
+
+    const w = new Uint32Array(64);
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let offset = 0; offset < buf.length; offset += 64) {
+      for (let i = 0; i < 16; i++) w[i] = dv.getUint32(offset + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(w[i-15], 7) ^ rotr(w[i-15], 18) ^ (w[i-15] >>> 3);
+        const s1 = rotr(w[i-2], 17) ^ rotr(w[i-2], 19) ^ (w[i-2] >>> 10);
+        w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
+      }
+      let [a,b,c,d,e,f,g,h] = H;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H = [(H[0]+a)>>>0,(H[1]+b)>>>0,(H[2]+c)>>>0,(H[3]+d)>>>0,(H[4]+e)>>>0,(H[5]+f)>>>0,(H[6]+g)>>>0,(H[7]+h)>>>0];
+    }
+    return H.map(x => x.toString(16).padStart(8, '0')).join('');
+  }
+
+  async function computeSHA256(str) {
+    const bytes = new TextEncoder().encode(str);
+    if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+      try {
+        const digest = await crypto.subtle.digest('SHA-256', bytes);
+        return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+      } catch (_) {}
+    }
+    return sha256PureJS(bytes);
+  }
+
+  document.querySelectorAll('[data-codec]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const val = $('codecInput').value;
+      const op = btn.dataset.codec;
+      try {
+        let out = '';
+        if (op === 'b64enc') {
+          const bytes = new TextEncoder().encode(val);
+          let bin = '';
+          bytes.forEach(b => bin += String.fromCharCode(b));
+          out = btoa(bin);
+        } else if (op === 'b64dec') {
+          const bin = atob(val.trim());
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          out = new TextDecoder('utf-8').decode(bytes);
+        } else if (op === 'hexenc') {
+          const bytes = new TextEncoder().encode(val);
+          out = Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+        } else if (op === 'hexdec') {
+          const clean = val.replace(/\s+/g, '');
+          if (clean.length % 2 !== 0 || !/^[0-9a-fA-F]*$/.test(clean)) throw new Error('无效 Hex 字符串');
+          const bytes = new Uint8Array(clean.length / 2);
+          for (let i = 0; i < clean.length; i += 2) bytes[i / 2] = parseInt(clean.slice(i, i + 2), 16);
+          out = new TextDecoder('utf-8').decode(bytes);
+        } else if (op === 'urlenc') {
+          out = encodeURIComponent(val);
+        } else if (op === 'urldec') {
+          out = decodeURIComponent(val);
+        } else if (op === 'sha256') {
+          out = await computeSHA256(val);
+        }
+        $('codecOutput').textContent = out;
+      } catch (e) {
+        $('codecOutput').textContent = '❌ 转换失败：' + e.message;
+      }
+    });
+  });
+
+  $('codecCopyBtn').addEventListener('click', () => copyText($('codecOutput').textContent));
+
+  function renderTimeResult(ms) {
+    const sec = Math.floor(ms / 1000);
+    const bj = formatBJ(ms);
+    const iso = new Date(ms).toISOString();
+    $('tsOutput').textContent =
+      `北京时间 (UTC+8): ${bj}\n` +
+      `Unix 秒  (10位) : ${sec}\n` +
+      `Unix 毫秒(13位) : ${ms}\n` +
+      `ISO 8601 (UTC)  : ${iso}`;
+  }
+
+  $('tsNowBtn').addEventListener('click', () => {
+    const now = Date.now();
+    $('tsUnixInput').value = String(Math.floor(now / 1000));
+    $('tsBjInput').value = formatBJ(now).replace(' (UTC+8)', '');
+    renderTimeResult(now);
+  });
+
+  $('tsToBjBtn').addEventListener('click', () => {
+    const raw = $('tsUnixInput').value.trim();
+    if (!/^-?\d+$/.test(raw)) { $('tsOutput').textContent = '❌ 请输入纯数字时间戳（10位或13位）'; return; }
+    const num = Number(raw);
+    const ms = raw.length >= 12 ? num : num * 1000;
+    $('tsBjInput').value = formatBJ(ms).replace(' (UTC+8)', '');
+    renderTimeResult(ms);
+  });
+
+  $('tsToUnixBtn').addEventListener('click', () => {
+    const raw = $('tsBjInput').value.trim();
+    const m = raw.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/);
+    if (!m) { $('tsOutput').textContent = '❌ 格式请使用 YYYY-MM-DD HH:mm:ss'; return; }
+    const utcMs = Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0) - 8, +(m[5] || 0), +(m[6] || 0));
+    $('tsUnixInput').value = String(Math.floor(utcMs / 1000));
+    renderTimeResult(utcMs);
+  });
+
+  // ==================== TAB 4: Regex ====================
+  const RX_PRESETS = {
+    email: { p: '([\\w.+-]+)@([\\w-]+\\.[\\w.-]+)', f: 'gi', t: '联系邮箱: admin@example.com, dev.ops@example.com' },
+    url:   { p: '(https?://)([^/\\s]+)(/[^\\s]*)?', f: 'gi', t: '访问 https://app.example.com/dashboard 或 http://192.168.1.10:18666/api/files' },
+    ipv4:  { p: '\\b((?:\\d{1,3}\\.){3}\\d{1,3})(?::(\\d+))?\\b', f: 'g', t: '内网节点: 192.168.1.24:18666, 10.0.0.8, 127.0.0.1:8080' },
+    date:  { p: '(\\d{4})-(\\d{2})-(\\d{2})', f: 'g', t: '里程碑: 2026-12-30 发布 v3.0，2027-01-15 复盘。' }
+  };
+
+  function runRegex() {
+    const pattern = $('rxPattern').value;
+    const flags = $('rxFlags').value.replace(/[^dgimsuvy]/g, '');
+    const text = $('rxText').value;
+    const tbody = $('rxTable').querySelector('tbody');
+
+    if (!pattern) {
+      $('rxStatus').className = 'status-bar';
+      $('rxPreview').textContent = text;
+      $('rxCountBadge').textContent = '0 处匹配';
+      tbody.innerHTML = '<tr><td colspan="4" class="muted">请输入正则表达式</td></tr>';
+      return;
+    }
+    try {
+      const rx = new RegExp(pattern, flags);
+      $('rxStatus').className = 'status-bar';
+      const matches = [];
+      if (flags.includes('g')) {
+        let m, guard = 0;
+        while ((m = rx.exec(text)) !== null && guard++ < 500) {
+          matches.push({ index: m.index, value: m[0], groups: m.slice(1), named: m.groups });
+          if (m[0].length === 0) rx.lastIndex++;
+        }
+      } else {
+        const m = rx.exec(text);
+        if (m) matches.push({ index: m.index, value: m[0], groups: m.slice(1), named: m.groups });
+      }
+
+      $('rxCountBadge').textContent = matches.length + ' 处匹配';
+      let html = '', last = 0;
+      for (const m of matches) {
+        html += esc(text.slice(last, m.index));
+        html += '<mark class="rx-hit">' + esc(m.value || '∅') + '</mark>';
+        last = m.index + m.value.length;
+      }
+      html += esc(text.slice(last));
+      $('rxPreview').innerHTML = html || '<span class="muted">空文本</span>';
+
+      if (!matches.length) {
+        tbody.innerHTML = '<tr><td colspan="4" class="muted">未找到匹配项</td></tr>';
+      } else {
+        tbody.innerHTML = matches.map((m, idx) => {
+          const gText = m.groups.length
+            ? m.groups.map((g, gi) => `$${gi + 1}=${g === undefined ? 'undefined' : g}`).join(' | ')
+            : '—';
+          return `<tr><td>${idx + 1}</td><td>${esc(m.value)}</td><td>${m.index}</td><td>${esc(gText)}</td></tr>`;
+        }).join('');
+      }
+    } catch (e) {
+      setStatus('rxStatus', 'err', '❌ 正则语法错误：' + e.message);
+      $('rxCountBadge').textContent = '语法错误';
+    }
+  }
+
+  $('rxPattern').addEventListener('input', runRegex);
+  $('rxFlags').addEventListener('input', runRegex);
+  $('rxText').addEventListener('input', runRegex);
+  document.querySelectorAll('[data-rx-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = RX_PRESETS[btn.dataset.rxPreset];
+      if (!p) return;
+      $('rxPattern').value = p.p;
+      $('rxFlags').value = p.f;
+      $('rxText').value = p.t;
+      runRegex();
+    });
+  });
+
+  // ==================== TAB 5: CloudShell v3 Bridge Lab ====================
+  const logLines = [];
+  function appendLabLog(label, data, isErr) {
+    const time = new Date().toTimeString().slice(0, 8);
+    const body = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+    logLines.unshift(`[${time}] ${isErr ? '❌' : '✅'} ${label}\n${body}`);
+    if (logLines.length > 30) logLines.length = 30;
+    $('labLogBox').textContent = logLines.join('\n\n────────────────────────\n\n');
+  }
+
+  function updateSdkStatus() {
+    const cs = window.CloudShell;
+    if (cs && cs.isNativeShell) {
+      $('sdkBadge').textContent = 'CloudShell v' + (cs.version || '3.0.0');
+      $('sdkBadge').className = 'badge ok';
+      $('labEnvInfo').textContent = `已接入原生宿主：CloudShell v${cs.version || '3.0.0'} · appId=${cs.appId || 'devbox'}（点击下方按钮实时调用硬件能力与权限闸门）`;
+      if (cs.bus && typeof cs.bus.on === 'function' && !window.__devboxBusBound) {
+        window.__devboxBusBound = true;
+        cs.bus.on('*', (detail) => {
+          appendLabLog('📡 收到 CloudBus 事件', detail, false);
+        });
+      }
+    } else {
+      $('sdkBadge').textContent = '浏览器预览模式';
+      $('sdkBadge').className = 'badge warn';
+      $('labEnvInfo').textContent = '当前未检测到 window.CloudShell 原生宿主，请通过云壳 iOS App（clouddock-tool://devbox/index.html）打开以体验全部原生硬件 SDK。';
+    }
+  }
+
+  window.addEventListener('cloudshell:ready', updateSdkStatus);
+  updateSdkStatus();
+
+  async function runBridge(label, fn) {
+    if (!window.CloudShell) {
+      appendLabLog(label, '当前不在 CloudDock 原生容器中', true);
+      showToast('请在云壳 App 中运行');
+      return;
+    }
+    try {
+      const res = await fn(window.CloudShell);
+      appendLabLog(label, res, false);
+    } catch (e) {
+      appendLabLog(label, e && e.message ? e.message : String(e), true);
+    }
+  }
+
+  $('labClearLogBtn').addEventListener('click', () => {
+    logLines.length = 0;
+    $('labLogBox').textContent = '// 日志已清空';
+  });
+
+  $('labInfoBtn').addEventListener('click', () => runBridge('getInfo()', cs => cs.getInfo()));
+  $('labCalendarBtn').addEventListener('click', () => runBridge('calendar.addEvent', cs => {
+    const start = new Date(Date.now() + 3600 * 1000);
+    const end = new Date(start.getTime() + 1800 * 1000);
+    return cs.calendar.addEvent({
+      title: '云壳 v3.0 每日复盘',
+      notes: '由极客离线工具箱 CloudShell v3 桥接实验室写入',
+      startDate: start.toISOString(),
+      endDate: end.toISOString(),
+      alarmMinutesBefore: 10
+    });
+  }));
+  $('labReminderBtn').addEventListener('click', () => runBridge('calendar.addReminder', cs => cs.calendar.addReminder({
+    title: '检查云壳自动流执行日志',
+    notes: '来自 CloudShell v3 实验室',
+    dueDate: new Date(Date.now() + 7200 * 1000).toISOString()
+  })));
+  $('labSpeakBtn').addEventListener('click', () => runBridge('speech.speak', cs => cs.speech.speak({
+    text: '欢迎使用云壳三点零 Meta-App OS，全原生硬件引擎已就绪。',
+    language: 'zh-CN',
+    rate: 0.5
+  })));
+  $('labStopSpeakBtn').addEventListener('click', () => runBridge('speech.stop', cs => cs.speech.stop()));
+  $('labListenBtn').addEventListener('click', () => runBridge('speech.listen', cs => cs.speech.listen({ language: 'zh-CN' })));
+  $('labLocationBtn').addEventListener('click', () => runBridge('location.getCurrent', cs => cs.location.getCurrent()));
+  $('labDocScanBtn').addEventListener('click', () => runBridge('document.scan', cs => cs.document.scan()));
+  $('labScanQRBtn').addEventListener('click', () => runBridge('scanQR()', cs => cs.scanQR()));
+  $('labBatchQRBtn').addEventListener('click', () => runBridge('barcode.scanBatch', cs => cs.barcode.scanBatch()));
+  $('labShareBtn').addEventListener('click', () => runBridge('share()', cs => cs.share({
+    title: 'CloudDock v3.0 极客离线工具箱',
+    text: '来自云壳 Meta-App OS 的系统原生分享测试'
+  })));
+  $('labWidgetBtn').addEventListener('click', () => runBridge('updateWidget()', cs => cs.updateWidget({
+    id: 'devbox.demo.metric',
+    title: '极客实验室指标',
+    template: 'metric',
+    payload: { value: 'v3.0', unit: 'READY', trend: '+100%', subtitle: '刚由 DevBox 刷新' }
+  })));
+  $('labNotifyBtn').addEventListener('click', () => runBridge('notify()', cs => cs.notify({
+    title: '云壳 SDK v3 测试通知',
+    body: '原生本地通知与桥接调用成功！',
+    delaySeconds: 1
+  })));
+  $('labBusBtn').addEventListener('click', () => runBridge('bus.emit()', cs => cs.bus.emit('devbox.ping', {
+    from: 'dev-toolbox',
+    ts: Date.now()
+  })));
+
+  // Init default timestamp
+  $('tsNowBtn').click();
+})();
+</script>
+</body>
+</html>

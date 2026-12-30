@@ -1,0 +1,3860 @@
+[
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?doubleclick\\.net/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?googlesyndication\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?googleadservices\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?adservice\\.google\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?pagead2\\.googlesyndication\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?tpc\\.googlesyndication\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?fundingchoicesmessages\\.google\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?amazon-adsystem\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?aax-us-east\\.amazon-adsystem\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?adnxs\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?ib\\.adnxs\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?criteo\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?criteo\\.net/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?taboola\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?cdn\\.taboola\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?outbrain\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?widgets\\.outbrain\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?pubmatic\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?rubiconproject\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?openx\\.net/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?casalemedia\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?indexww\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?media\\.net/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?adroll\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?sharethrough\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?smartadserver\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?lijit\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?sovrn\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?teads\\.tv/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?3lift\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?yieldmo\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?bidswitch\\.net/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?mgid\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?revcontent\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?propellerads\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?popads\\.net/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?popcash\\.net/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?adsterra\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?exoclick\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?trafficjunky\\.net/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?moatads\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?adsafeprotected\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?doubleverify\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?flashtalking\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?serving-sys\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?adform\\.net/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?zemanta\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?unityads\\.unity3d\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?vungle\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?ironsrc\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?applovin\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?chartboost\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?inmobi\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?tapjoy\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?ads\\.yahoo\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?advertising\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?adcolony\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?spotxchange\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?gumgum\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?kargo\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?yieldlab\\.net/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?contextweb\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?turn\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?bluekai\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?krxd\\.net/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?rlcdn\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?demdex\\.net/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?omtrdc\\.net/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?google-analytics\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?ssl\\.google-analytics\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?googletagmanager\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?analytics\\.google\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?hotjar\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?static\\.hotjar\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?fullstory\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?logrocket\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?clarity\\.ms/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?mixpanel\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?api\\.mixpanel\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?amplitude\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?cdn\\.segment\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?api\\.segment\\.io/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?heapanalytics\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?mouseflow\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?crazyegg\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?luckyorange\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?smartlook\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?inspectlet\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?quantserve\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?scorecardresearch\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?chartbeat\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?chartbeat\\.net/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?parsely\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?kissmetrics\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?hs-analytics\\.net/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?hs-scripts\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?munchkin\\.marketo\\.net/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?pi\\.pardot\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?sc-static\\.net/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?analytics\\.tiktok\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?ads-twitter\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?static\\.ads-twitter\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?snap\\.licdn\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?ct\\.pinterest\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?alb\\.reddit\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?a\\.quora\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?mc\\.yandex\\.ru/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?branch\\.io/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?appsflyer\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?adjust\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?kochava\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?bam\\.nr-data\\.net/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?js-agent\\.newrelic\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?connect\\.facebook\\.net/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?pixel\\.facebook\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "style-sheet"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?pos\\.baidu\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?cpro\\.baidustatic\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?cpro\\.baidu\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?dup\\.baidustatic\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?eclick\\.baidu\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?cbjs\\.baidu\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?als\\.baidu\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?mobads\\.baidu\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?afd\\.baidu\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?hm\\.baidu\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?hmcdn\\.baidu\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?nsclick\\.baidu\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?sp0\\.baidu\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?fclick\\.baidu\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?wn\\.pos\\.baidu\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?gdt\\.qq\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?mi\\.gdt\\.qq\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?qzs\\.gdtimg\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?e\\.qq\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?pingjs\\.qq\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?tajs\\.qq\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?beacon\\.qq\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?oth\\.eve\\.mdt\\.qq\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?btrace\\.qq\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?pgdt\\.ugdtimg\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?pangolin-sdk-toutiao\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?pglstatp-toutiao\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?ad\\.toutiao\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?mcs\\.snssdk\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?analytics\\.oceanengine\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?ad\\.oceanengine\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?sf3-fe-tos\\.pglstatp-toutiao\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?log\\.snssdk\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?mon\\.snssdk\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?tanx\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?alimama\\.cn/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?mmstat\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?cnzz\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?s4\\.cnzz\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?s9\\.cnzz\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?s11\\.cnzz\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?s19\\.cnzz\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?umeng\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?umengcloud\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?atanx\\.alicdn\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?ynuf\\.aliapp\\.org/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?mediav\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?lu\\.sogou\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?inte\\.sogou\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?theta\\.sogoucdn\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?jzt\\.jd\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?x\\.jd\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?wl\\.jd\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?sax\\.sina\\.com\\.cn/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?saxs\\.sina\\.com\\.cn/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?beacon\\.sina\\.com\\.cn/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?biz\\.weibo\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?g\\.163\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?nex\\.163\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?e\\.kuaishou\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?ad\\.xiaomi\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?data\\.mistat\\.xiaomi\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?ads\\.heytapmobi\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?adx\\.ads\\.oppomobile\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?adreq\\.vivo\\.com\\.cn/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?growingio\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?giocdn\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?talkingdata\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?51\\.la/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?sdk\\.51\\.la/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?js\\.users\\.51\\.la/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?admaster\\.com\\.cn/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?miaozhen\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?agrantsem\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?allyes\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?adsame\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://([^/]+\\.)?irs01\\.com/",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "load-type": [
+        "third-party"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://[^/]+/pagead/js/adsbygoogle\\.js",
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "document"
+      ],
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://[^/]+/gtag/js\\?",
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "document"
+      ],
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://[^/]+/gtm\\.js\\?",
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "document"
+      ],
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://[^/]+/ads/adframe",
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "document"
+      ],
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://[^/]+/adserver/",
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "document"
+      ],
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://[^/]+/advert/",
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "document"
+      ],
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://[^/]+/prebid\\.js",
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "document"
+      ],
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://[^/]+/gpt/pubads_impl",
+      "load-type": [
+        "third-party"
+      ],
+      "resource-type": [
+        "script",
+        "image",
+        "raw",
+        "document"
+      ],
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "block"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": "ins.adsbygoogle"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": "div[id^=\"div-gpt-ad-\"]"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": "div[id^=\"google_ads_iframe_\"]"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": "iframe[id^=\"google_ads_iframe_\"]"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".adsbygoogle"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": "#taboola-below-article-thumbnails"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".trc_related_container"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".OUTBRAIN"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": "div[data-widget-id^=\"taboola\"]"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".ad-slot-container"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".dfp-ad-unit"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".gpt-ad-slot"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".BAIDU_DUP_wrapper"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": "div[id^=\"BAIDU_SSP__wrapper\"]"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": "div[id^=\"cpro_u\"]"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".cpro-ad-wrapper"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".baidu-ad-container"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".tanx-ad-wrapper"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".gdt-ad-container"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".csdn-toolbar-ad"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".recommend-ad-box"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": "#kp_box_www"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".feed-ad-item"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".article-ad-box"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".OpenInAppButton"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".MobileAppHeader-downloadLink"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".open-app-banner"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".download-app-banner"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".download-app-bar"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".smart-app-banner"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".app-guide-banner"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".call-app-banner"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".m-top-nav-open-app"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".open-in-app-bar"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": "#open-app-banner"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": "#download-app-banner"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".zhihu-open-app-banner"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".bili-open-app-btn"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".weibo-open-app-bar"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": ".*",
+      "unless-domain": [
+        "localhost",
+        "127.0.0.1"
+      ]
+    },
+    "action": {
+      "type": "css-display-none",
+      "selector": ".juejin-open-app-banner"
+    }
+  },
+  {
+    "trigger": {
+      "url-filter": "^https?://(localhost|127\\.0\\.0\\.1)(:[0-9]+)?/"
+    },
+    "action": {
+      "type": "ignore-previous-rules"
+    }
+  }
+]

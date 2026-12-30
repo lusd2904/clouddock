@@ -1,0 +1,85 @@
+# CloudDockServer v3.0 开箱即用生产部署编排
+# 包含：MySQL 8.0 + Anisette v3（SideStore 免费无线签名支持）+ CloudDockServer 控制面
+# 快速启动：cp .env.example .env && docker compose up -d --build
+#
+# 若需复用宿主机或外部已有的 MySQL 8.0：
+#   1. 在 .env 中将 MYSQL_HOST / MYSQL_PORT / MYSQL_USER / MYSQL_PASSWORD 指向已有数据库；
+#   2. 注释掉下方 mysql 服务与 depends_on 中的 mysql 依赖，并按需接入外部 Docker 网络即可。
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: clouddock-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: "${MYSQL_PASSWORD:-replace-with-strong-mysql-password}"
+      MYSQL_DATABASE: "${MYSQL_DATABASE:-clouddock}"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    networks:
+      - clouddock_net
+    volumes:
+      - clouddock_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_ROOT_PASSWORD || mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  anisette-v3:
+    image: dadoum/anisette-v3-server:latest
+    container_name: clouddock-anisette
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6969:6969"
+    networks:
+      - clouddock_net
+    volumes:
+      - anisette_data:/home/Alcoholic/.config/anisette-v3
+
+  clouddock-server:
+    build: .
+    image: clouddock-server:3.0
+    container_name: clouddock-server
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      anisette-v3:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${PORT:-18180}:18180"
+    networks:
+      - clouddock_net
+    environment:
+      PORT: "18180"
+      DATA_DIR: "/data"
+      ANISETTE_UPSTREAM: "http://anisette-v3:6969"
+      ANISETTE_NAME: "${ANISETTE_NAME:-CloudDock Anisette}"
+      DEFAULT_BUNDLE_ID: "${DEFAULT_BUNDLE_ID:-io.clouddock.app}"
+      MYSQL_HOST: "${MYSQL_HOST:-mysql}"
+      MYSQL_PORT: "${MYSQL_PORT:-3306}"
+      MYSQL_USER: "${MYSQL_USER:-root}"
+      MYSQL_PASSWORD: "${MYSQL_PASSWORD:-replace-with-strong-mysql-password}"
+      MYSQL_DATABASE: "${MYSQL_DATABASE:-clouddock}"
+      PUBLIC_BASE_URL: "${PUBLIC_BASE_URL:-https://dock.example.com}"
+      JWT_SECRET: "${JWT_SECRET:-replace-with-strong-32-byte-random-hex}"
+      VAULT_MASTER_KEY: "${VAULT_MASTER_KEY:-}"
+      ADMIN_USERNAME: "${ADMIN_USERNAME:-admin}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
+      ALLOW_REGISTER: "${ALLOW_REGISTER:-false}"
+      BARK_PUSH_URL: "${BARK_PUSH_URL:-}"
+      AI_API_BASE: "${AI_API_BASE:-}"
+      AI_API_KEY: "${AI_API_KEY:-}"
+      AI_MODEL: "${AI_MODEL:-}"
+      INTERNAL_WEBHOOK_ALLOWLIST: "${INTERNAL_WEBHOOK_ALLOWLIST:-}"
+    volumes:
+      - clouddock_data:/data
+
+networks:
+  clouddock_net:
+    driver: bridge
+
+volumes:
+  clouddock_mysql_data:
+  clouddock_data:
+  anisette_data:

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>云壳 CloudDock v3.0 · Meta-App OS 开放平台标准接口文档</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+    background:
+      radial-gradient(circle at 12% 15%, rgba(56,189,248,0.32), transparent 45%),
+      radial-gradient(circle at 88% 82%, rgba(99,102,241,0.34), transparent 45%),
+      #020617;
+    color: #e2e8f0; line-height: 1.65; padding: 24px 16px 60px;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+  .glass {
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    background: rgba(15,23,42,0.68); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px; padding: 22px;
+  }
+  h1 {
+    font-size: 26px; font-weight: 800;
+    background: linear-gradient(90deg, #38bdf8, #a78bfa, #34d399);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  h2 { font-size: 18px; color: #f8fafc; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  h3 { font-size: 15px; color: #7dd3fc; margin: 14px 0 8px; }
+  p, li { font-size: 13.5px; color: #cbd5e1; }
+  ul, ol { padding-left: 20px; margin: 6px 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: rgba(56,189,248,0.14); color: #7dd3fc; padding: 2px 6px; border-radius: 6px; }
+  pre {
+    background: rgba(2,6,23,0.85); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.22);
+    border-radius: 14px; padding: 14px; overflow-x: auto; font-size: 12.5px; line-height: 1.55; margin-top: 8px;
+  }
+  pre code { background: none; padding: 0; color: inherit; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(148,163,184,0.18); vertical-align: top; }
+  th { color: #7dd3fc; font-weight: 700; background: rgba(56,189,248,0.08); }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+  .pill-req { background: rgba(244,63,94,0.2); color: #fda4af; }
+  .pill-opt { background: rgba(148,163,184,0.2); color: #cbd5e1; }
+  .pill-new { background: rgba(16,185,129,0.22); color: #6ee7b7; }
+  .pill-v3 { background: rgba(139,92,246,0.24); color: #c4b5fd; }
+  .warn {
+    background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.34);
+    color: #fde68a; border-radius: 14px; padding: 12px 14px; font-size: 13px; margin-top: 8px;
+  }
+  .btn-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .btn-link {
+    text-decoration: none; padding: 9px 14px; border-radius: 10px;
+    background: linear-gradient(135deg,#00c3ff,#6366f1); color: #fff; font-size: 13px; font-weight: 700;
+  }
+  .btn-copy {
+    border: 1px solid rgba(125,211,252,0.45); background: rgba(56,189,248,0.14); color: #7dd3fc;
+    padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .toc a {
+    text-decoration: none; font-size: 12px; font-weight: 700; color: #bae6fd;
+    background: rgba(148,163,184,0.14); padding: 6px 11px; border-radius: 999px;
+  }
+  .toc a:hover { background: rgba(56,189,248,0.25); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="glass">
+    <h1>云壳 CloudDock v3.0 · Meta-App OS 开放平台接入规范</h1>
+    <p style="margin-top:6px;">服务基地址：<code>{{BASE_URL}}</code> · 默认监听端口：<code>18180</code>（生产经 HTTPS 反代为 <code>443</code>）· 100% 向后兼容 v2.1</p>
+    <p style="margin-top:4px;">覆盖 <strong>零前端 SDUI 原生微应用</strong>、<strong>CloudFlow 7×24 端云自动化引擎</strong>、<strong>Circle Store 私有小程序 OTA 市场</strong>、<strong>自定义主屏小组件 6 大模板</strong>、<strong>类 Bark 交互消息</strong>、<strong>SSO v1 免密直达</strong> 与 <strong><code>window.CloudShell</code> Native SDK v3.0</strong>。</p>
+    <div class="btn-bar">
+      <a class="btn-link" href="/docs/api.md" target="_blank" rel="noopener">打开 AI 直读 Markdown 版 (/docs/api.md)</a>
+      <a class="btn-copy" style="text-decoration:none;" href="/api/v1/open/spec" target="_blank" rel="noopener">查看 JSON Spec (/api/v1/open/spec)</a>
+      <button class="btn-copy" type="button" data-copy="{{BASE_URL}}/docs/api.md">复制 AI 文档链接丢给 AI</button>
+    </div>
+    <div class="toc">
+      <a href="#sec-auth">一、加密鉴权</a>
+      <a href="#sec-app">二、应用推送与联动</a>
+      <a href="#sec-widget">三、小组件 6 大模板</a>
+      <a href="#sec-sdui">四、SDUI 原生微应用 (v3)</a>
+      <a href="#sec-flow">五、CloudFlow 自动化引擎 (v3)</a>
+      <a href="#sec-store">六、私有小程序 OTA &amp; Circle Store (v3)</a>
+      <a href="#sec-notify">七、消息提醒与 SSO</a>
+      <a href="#sec-sdk">八、CloudShell SDK v3.0</a>
+    </div>
+  </div>
+
+  <!-- 一、安全与加密鉴权规范 -->
+  <div class="glass" id="sec-auth">
+    <h2>一、鉴权与加密规范（AES-256-GCM + Nonce 防重放）</h2>
+    <ul>
+      <li><strong>用户唯一密钥（<code>userKey</code>）</strong>：格式为 <code>cdk_...</code>，由用户在 App 设置或 Web 控制台生成/重置。</li>
+      <li><strong>服务端固定加密 Code（<code>server_code</code>）</strong>：持久化于 MySQL，仅管理员可见与重置。</li>
+      <li><strong>请求头格式</strong>：每次调用必须在 Header 传入 <code>X-CloudDock-Auth</code>（严禁明文传 <code>userKey</code>）：
+        <ul>
+          <li><code>v1.&lt;iv_hex(24)&gt;.&lt;cipher_hex&gt;.&lt;tag_hex(32)&gt;</code>（标准兼容）</li>
+          <li><code>v2.&lt;iv_hex(24)&gt;.&lt;cipher_hex&gt;.&lt;tag_hex(32)&gt;</code>（可选强化：GCM AAD 绑定 <code>METHOD\nPATH\nSHA256(rawBody)</code>）</li>
+        </ul>
+      </li>
+      <li><strong>双重防重放</strong>：校验 <code>ts</code> ±300 秒窗口 + 服务端 600 秒内存 Nonce/凭证去重，<strong>每次请求必须重新生成随机 <code>iv</code> 与 <code>nonce</code></strong>。</li>
+    </ul>
+
+    <h3>Python 3 加密工具函数（<code>pip install cryptography requests</code>）</h3>
+    <pre><code>import hashlib, json, os, time
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+def make_auth_header(user_key: str, server_code: str, method="", path="", raw_body=b"", use_v2=False) -> str:
+    key = hashlib.sha256(server_code.encode("utf-8")).digest()
+    iv = os.urandom(12)
+    payload = json.dumps({"userKey": user_key, "ts": int(time.time()), "nonce": os.urandom(8).hex()}, separators=(",", ":")).encode("utf-8")
+    aad = None
+    ver = "v1"
+    if use_v2:
+        ver = "v2"
+        aad = f"{method.upper()}\n{path}\n{hashlib.sha256(raw_body).hexdigest()}".encode("utf-8")
+    ct_and_tag = AESGCM(key).encrypt(iv, payload, aad)
+    return f"{ver}.{iv.hex()}.{ct_and_tag[:-16].hex()}.{ct_and_tag[-16:].hex()}"</code></pre>
+  </div>
+
+  <!-- 二、接口 1：推送应用 -->
+  <div class="glass" id="sec-app">
+    <h2>二、应用远程推送（支持 web / miniapp / sdui + 原子联动小组件与自动化流） <span class="pill pill-new">核心能力</span></h2>
+    <p><code>POST {{BASE_URL}}/api/v1/open/app/push</code></p>
+    <p style="margin-top:4px;">支持同时注册 <code>widget</code>/<code>widgets</code> 与 <code>flow</code>/<code>flows</code>，并支持 <code>appKind</code>、<code>sduiSchema</code>、<code>permissions</code>、<code>offlineZipUrl</code>、<code>offlineVersion</code>、<code>offlineSha256</code>。</p>
+    <table>
+      <thead><tr><th>参数名</th><th>类型</th><th>必填</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code></td><td>string</td><td><span class="pill pill-req">必填</span></td><td>应用名称（同 <code>id</code> 或同 <code>url</code> 幂等更新）</td></tr>
+        <tr><td><code>url</code></td><td>string</td><td><span class="pill pill-opt">web必填</span></td><td>入口地址（<code>appKind="sdui"</code> 时可省略，自动设为 <code>clouddock-sdui://&lt;id&gt;</code>）</td></tr>
+        <tr><td><code>appKind</code></td><td>string</td><td><span class="pill pill-v3">v3</span></td><td><code>web</code>（默认）/ <code>miniapp</code>（离线小程序）/ <code>sdui</code>（原生微应用）</td></tr>
+        <tr><td><code>sduiSchema</code></td><td>object</td><td><span class="pill pill-v3">sdui必填</span></td><td>零前端原生 SwiftUI 声明式 UI Schema</td></tr>
+        <tr><td><code>permissions</code></td><td>string[]</td><td><span class="pill pill-v3">v3</span></td><td>声明所需端侧硬件权限，如 <code>["calendar.write","ocr","speech","location"]</code></td></tr>
+        <tr><td><code>offlineZipUrl</code> / <code>offlineVersion</code> / <code>offlineSha256</code></td><td>string</td><td><span class="pill pill-v3">OTA</span></td><td>离线小程序 ZIP 地址、版本号与 SHA-256 校验值</td></tr>
+        <tr><td><code>widget</code> / <code>widgets</code> / <code>flow</code> / <code>flows</code></td><td>object / array</td><td><span class="pill pill-new">原子联动</span></td><td>随应用一并生成主屏小组件与 CloudFlow 自动化流</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 三、自定义小组件 6 大模板 -->
+  <div class="glass" id="sec-widget">
+    <h2>三、自定义主屏小组件 6 大模板 <span class="pill pill-new">SSE 毫秒刷新</span></h2>
+    <p>推送 / 批量 / 增量刷新：<code>POST {{BASE_URL}}/api/v1/open/widget/push</code> · 移除：<code>POST/DELETE {{BASE_URL}}/api/v1/open/widget/remove</code></p>
+    <div class="warn">
+      <strong>增量刷新特性：</strong>已有小组件只需传 <code>{"id":"app.demo.metric","payload":{...}}</code>，服务端自动保留旧标题、模板与配色，毫秒级推送至手机主屏！
+    </div>
+    <table>
+      <thead><tr><th>模板名 (<code>template</code>)</th><th>适用场景</th><th>核心 <code>payload</code> 结构（v2.1/v3.0 对齐版）</th></tr></thead>
+      <tbody>
+        <tr><td><code>metric</code></td><td>核心 KPI / 实时数据</td><td><code>{ value, unit?, delta?, trend: "up"|"down"|"flat", sparkline?: number[], items?: [{label,value}], footer?, jumpUrl? }</code></td></tr>
+        <tr><td><code>list</code></td><td>项目动态 / 实时清单</td><td><code>{ items: [{ title, subtitle?, value?, badge?, badgeColor?, jumpUrl? }], footer?, jumpUrl? }</code></td></tr>
+        <tr><td><code>status</code></td><td>集群节点探针</td><td><code>{ summary, items: [{ name, status: "ok"|"warn"|"error"|"unknown", latencyMs?, detail? }] }</code></td></tr>
+        <tr><td><code>markdown</code></td><td>AI 晨报 / 富文本简报</td><td><code>{ markdown, highlights?: string[], jumpUrl? }</code></td></tr>
+        <tr><td><code>progress</code></td><td>抓取任务 / 配额进度条</td><td><code>{ label, current, total, percent, unit?, items?: [{ label, percent, valueText?, color? }] }</code></td></tr>
+        <tr><td><code>actions</code></td><td>运维一键快捷面板</td><td><code>{ actions: [{ label, icon?, actionId?, url?, confirm?, style?: "primary"|"danger"|"default" }] }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 四、零前端 SDUI 原生微应用 -->
+  <div class="glass" id="sec-sdui">
+    <h2>四、零前端原生微应用（SDUI） <span class="pill pill-v3">v3.0 新增</span></h2>
+    <p>开放推送：<code>POST {{BASE_URL}}/api/v1/open/sdui/push</code>（加密鉴权） · 用户态保存：<code>POST {{BASE_URL}}/api/v1/sdui/apps</code>（JWT）</p>
+    <p style="margin-top:4px;">只需推送声明式 <code>sduiSchema</code>，自动设置 <code>appKind="sdui"</code> 与 <code>entry="clouddock-sdui://&lt;id&gt;"</code>，并通过 SSE <code>app_upsert</code> 实现手机毫秒级热更新。支持以下全部 <strong>12 种原生组件</strong>：</p>
+    <table>
+      <thead><tr><th>组件 <code>type</code></th><th>说明</th><th>核心字段</th></tr></thead>
+      <tbody>
+        <tr><td><code>header</code></td><td>顶部头图卡片</td><td><code>title, subtitle?, badge?, icon?, accentHex?</code></td></tr>
+        <tr><td><code>metricGrid</code></td><td>KPI 指标网格</td><td><code>columns?: 2|3, items: [{ label, value, delta?, trend?, color? }]</code></td></tr>
+        <tr><td><code>chart</code></td><td>原生折线/柱状/面积图</td><td><code>title?, chartType?: "line"|"bar"|"area", labels?, values: number[], color?, unit?</code></td></tr>
+        <tr><td><code>list</code></td><td>交互数据列表</td><td><code>title?, items: [{ title, subtitle?, value?, badge?, badgeColor?, icon?, action? }]</code></td></tr>
+        <tr><td><code>text</code> / <code>markdown</code></td><td>文本与 Markdown 块</td><td><code>content, style?: "body"|"caption"|"headline"|"mono", color?, align?</code></td></tr>
+        <tr><td><code>divider</code> / <code>spacer</code></td><td>分隔线与垂直留白</td><td><code>label?</code> / <code>height?</code></td></tr>
+        <tr><td><code>input</code> / <code>toggle</code> / <code>picker</code></td><td>表单控件（状态绑定 <code>key</code>）</td><td><code>key, label, placeholder?, options?, defaultValue?, inputType?</code></td></tr>
+        <tr><td><code>button</code></td><td>原生交互按钮</td><td><code>label, icon?, style?, action: { type: "webhook"|"open_url"|"run_flow"|"copy"|"toast"|"refresh", ... }</code></td></tr>
+      </tbody>
+    </table>
+    <pre><code>{
+  "id": "sdui.ops.panel",
+  "name": "运维速控台",
+  "symbol": "cpu.fill",
+  "themeColor": "#0284C7",
+  "sduiSchema": {
+    "version": "1.0",
+    "title": "集群运维速控台",
+    "components": [
+      { "type": "header", "title": "私有云节点集群", "badge": "健康", "accentHex": "#10B981" },
+      { "type": "metricGrid", "columns": 2, "items": [{ "label": "活跃节点", "value": "node-01" }, { "label": "延迟", "value": "19ms" }] },
+      { "type": "button", "label": "触发巡检", "icon": "bolt.fill", "style": "primary", "action": { "type": "webhook", "method": "POST", "url": "https://ops.example.com/inspect", "confirm": true } }
+    ]
+  }
+}</code></pre>
+  </div>
+
+  <!-- 五、CloudFlow 7x24 端云自动化引擎 -->
+  <div class="glass" id="sec-flow">
+    <h2>五、CloudFlow 7×24 端云自动化引擎 <span class="pill pill-v3">v3.0 新增</span></h2>
+    <p>开放推送：<code>POST {{BASE_URL}}/api/v1/open/flow/push</code> · 用户态：<code>GET/POST /api/v1/flows</code>、<code>POST /api/v1/flows/:id/run</code>、<code>GET /api/v1/flows/:id/runs</code> · 外部触发：<code>POST /api/v1/flow-hook/:hookToken</code></p>
+    <ul>
+      <li><strong>4 种触发器</strong>：<code>on_message</code>（按 <code>group</code>/<code>level</code>/<code>keyword</code>/<code>regex</code> 过滤入站消息）、<code>cron</code>（标准 5 段表达式，每分钟扫描）、<code>webhook</code>（自动生成 32 位 hex <code>hookToken</code>）、<code>manual</code>。</li>
+      <li><strong>4 种服务端动作</strong>：<code>call_webhook</code>（SSRF 校验 + <code>{{title}}</code>/<code>{{body}}</code>/<code>{{prev.summary}}</code> 模板渲染）、<code>ai_summarize</code>（复用 AI 代理提炼摘要）、<code>push_widget</code>（刷新主屏小组件）、<code>send_notify</code>（发送提醒并带 <code>depth+1</code> 熔断）。</li>
+      <li><strong>3 种手机端侧动作</strong>（SSE <code>flow_client_action</code> 实时派发）：<code>tts_speak</code>（语音播报）、<code>add_calendar</code>（写入日历/提醒）、<code>open_app</code>（拉起指定应用）。</li>
+      <li><strong>安全护栏</strong>：强制防死循环熔断 <code>depth &lt;= 3</code> + <code>cooldownSeconds</code> 冷却期（手动测试可绕过），执行日志自动保留最近 500 条。</li>
+    </ul>
+  </div>
+
+  <!-- 六、Circle Store 与私有小程序 OTA -->
+  <div class="glass" id="sec-store">
+    <h2>六、私有小程序 OTA 与 Circle Store 圈子市场 <span class="pill pill-v3">v3.0 新增</span></h2>
+    <ul>
+      <li><code>POST {{BASE_URL}}/api/v1/store/upload-zip</code>：流式上传 ≤ 50MB ZIP 包（魔数校验 + 边写边算 SHA-256），返回 <code>zipUrl</code> 与 <code>sha256</code>。</li>
+      <li><code>GET {{BASE_URL}}/store-zips/:filename</code>：支持 <code>Range</code> 206 断点续传下载。</li>
+      <li><code>POST {{BASE_URL}}/api/v1/store/packages</code>：发布或更新复合包（<code>manifest</code> 含 <code>app</code>/<code>sduiSchema</code>/<code>widgets</code>/<code>scripts</code>/<code>flows</code>）；更新 <code>miniapp</code> 且版本号变化时自动广播 SSE <strong><code>miniapp_update</code></strong> 静默 OTA 升级！</li>
+      <li><code>POST {{BASE_URL}}/api/v1/store/packages/:id/install</code>：一键原子安装到当前用户账号并实时推送至手机。</li>
+    </ul>
+  </div>
+
+  <!-- 七、消息推送、下架与 SSO -->
+  <div class="glass" id="sec-notify">
+    <h2>七、消息提醒、远程下架与自有平台 SSO v1</h2>
+    <ul>
+      <li><strong>通用消息提醒</strong>：<code>POST {{BASE_URL}}/api/v1/open/notify</code>（<code>title</code> 可选默认「新消息提醒」，支持 <code>extra.actions</code> 交互按钮，落库后自动异步评估 <code>on_message</code> 流）。</li>
+      <li><strong>远程下架应用</strong>：<code>POST {{BASE_URL}}/api/v1/open/app/remove</code>（Body: <code>{"id":"..."}</code> 或 <code>{"url":"https://..."}</code>）。</li>
+      <li><strong>CloudDock SSO v1</strong>：<code>POST /api/v1/sso/ticket</code> 签发 30 秒一次性 Ticket → 业务后端调 <code>POST {{BASE_URL}}/api/v1/sso/verify</code> 核验消费。</li>
+    </ul>
+  </div>
+
+  <!-- 八、CloudShell Native SDK v3.0 -->
+  <div class="glass" id="sec-sdk">
+    <h2>八、<code>window.CloudShell</code> Native SDK v3.0 全硬件接口与权限闸门 <span class="pill pill-v3">v3.0 新增</span></h2>
+    <p>在保留 v2.0 全部基础能力（<code>getContext</code>、<code>getSSOTicket</code>、<code>toast</code>、<code>haptic</code>、<code>copyToClipboard</code>、<code>scanQRCode</code>、<code>authenticateBiometrics</code>、<code>openExternal</code>、<code>share</code>、<code>setNavBar</code>）基础上，v3.0 新增以下原生硬件与总线能力（须在应用 <code>permissions</code> 中预先声明）：</p>
+    <table>
+      <thead><tr><th>接口</th><th>所需权限</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>CloudShell.addCalendarEvent(...)</code> / <code>addReminder(...)</code></td><td><code>calendar.write</code> / <code>reminders.write</code></td><td>写入 iOS 系统日历事件与提醒事项</td></tr>
+        <tr><td><code>CloudShell.scanDocumentOCR({ languages? })</code></td><td><code>ocr</code></td><td>调用原生文档扫描 + Vision OCR 识别文字</td></tr>
+        <tr><td><code>CloudShell.speak(...)</code> / <code>startSpeechToText(...)</code></td><td><code>speech</code></td><td>原生语音播报（TTS）与语音转文字（STT）</td></tr>
+        <tr><td><code>CloudShell.getLocation({ accuracy? })</code></td><td><code>location</code></td><td>获取高精度 GPS 经纬度与海拔</td></tr>
+        <tr><td><code>CloudShell.scanBarcodesBatch({ formats?, maxCount? })</code></td><td><code>camera.scan</code></td><td>连续批量扫码（盘点/入库）</td></tr>
+        <tr><td><code>CloudShell.bus.publish / subscribe / request</code></td><td><code>bus</code></td><td>CloudBus 跨应用事件总线与点对点 RPC</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:10px;">完整可运行的 Python 3 / Node.js v3.0 代码示例请查看 <a href="/docs/api.md" target="_blank" rel="noopener" style="color:#7dd3fc;">/docs/api.md</a>。</p>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    const val = btn.getAttribute('data-copy') || '';
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(val).then(() => {
+        const old = btn.textContent;
+        btn.textContent = '已复制 AI 文档链接';
+        setTimeout(() => { btn.textContent = old; }, 2200);
+      });
+    } else {
+      prompt('请复制链接：', val);
+    }
+  });
+</script>
+</body>
+</html>

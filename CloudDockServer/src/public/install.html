@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>{{APP_NAME}} · SideStore 免费无线安装</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+    min-height: 100vh; color: #f8fafc;
+    background:
+      radial-gradient(circle at 12% 16%, rgba(56,189,248,0.42) 0%, transparent 45%),
+      radial-gradient(circle at 88% 82%, rgba(129,140,248,0.42) 0%, transparent 45%),
+      radial-gradient(circle at 50% 48%, rgba(16,185,129,0.22) 0%, transparent 60%),
+      #020617;
+    padding: 20px 16px 44px;
+  }
+  .wrap { max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .glass {
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    background: rgba(15,23,42,0.70); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 24px; padding: 22px 18px; box-shadow: 0 18px 40px rgba(0,0,0,0.38);
+  }
+  .hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .app-icon {
+    width: 84px; height: 84px; border-radius: 20px; object-fit: cover;
+    box-shadow: 0 12px 26px rgba(56,189,248,0.35); border: 1px solid rgba(255,255,255,0.28);
+  }
+  .title {
+    font-size: 24px; font-weight: 800;
+    background: linear-gradient(90deg, #38bdf8, #a78bfa, #34d399);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .meta { font-size: 12.5px; color: #cbd5e1; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .pill {
+    padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.25);
+  }
+  .changelog {
+    width: 100%; text-align: left; font-size: 13px; line-height: 1.55; color: #e2e8f0;
+    background: rgba(255,255,255,0.06); border-radius: 14px; padding: 12px 14px;
+  }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 14px 16px; border-radius: 15px; border: none;
+    font-size: 15px; font-weight: 800; text-decoration: none; cursor: pointer;
+    transition: transform .12s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: linear-gradient(135deg, #00c3ff, #6366f1); color: #fff; box-shadow: 0 10px 24px rgba(99,102,241,0.38); }
+  .btn-mint { background: rgba(52,211,153,0.18); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.36); font-size: 14px; padding: 12px 14px; }
+  .btn-ghost { background: rgba(148,163,184,0.14); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.24); font-size: 13px; padding: 11px 12px; }
+  .copy-row {
+    width: 100%; display: flex; flex-direction: column; gap: 6px; text-align: left;
+    background: rgba(255,255,255,0.05); border-radius: 14px; padding: 11px 12px;
+  }
+  .copy-row label { font-size: 11.5px; color: #94a3b8; font-weight: 700; }
+  .copy-box { display: flex; gap: 8px; align-items: center; }
+  .copy-box code {
+    flex: 1; font-size: 12px; color: #7dd3fc; word-break: break-all;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .copy-mini {
+    border: none; border-radius: 9px; padding: 6px 11px; font-size: 12px; font-weight: 700;
+    background: rgba(56,189,248,0.22); color: #7dd3fc; cursor: pointer; flex-shrink: 0;
+  }
+  .step-card { display: flex; flex-direction: column; gap: 12px; }
+  .step-item { display: flex; gap: 11px; align-items: flex-start; background: rgba(255,255,255,0.05); border-radius: 14px; padding: 12px; }
+  .step-num {
+    width: 24px; height: 24px; border-radius: 999px; flex-shrink: 0;
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+  }
+  .step-item h4 { font-size: 13.5px; font-weight: 700; margin-bottom: 3px; color: #f8fafc; }
+  .step-item p { font-size: 12.5px; line-height: 1.5; color: #cbd5e1; }
+  .path {
+    display: inline-block; margin-top: 4px; padding: 3px 8px; border-radius: 8px;
+    background: rgba(56,189,248,0.14); color: #7dd3fc; font-size: 11.5px; font-weight: 700;
+  }
+  .env-warn {
+    display: none; font-size: 12.5px; line-height: 1.55; color: #fecdd3;
+    background: rgba(244,63,94,0.16); border: 1px solid rgba(244,63,94,0.35); border-radius: 14px; padding: 12px 13px;
+  }
+  .toast {
+    position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+    background: rgba(2,6,23,0.92); color: #34d399; padding: 9px 16px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 700; display: none; z-index: 99;
+  }
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+  <div id="inAppWarn" class="env-warn">
+    检测到微信 / QQ 内置浏览器，请点击右上角 <strong>「⋯」→「在 Safari 浏览器中打开」</strong> 以唤起 SideStore 安装！
+  </div>
+
+  <div class="glass hero">
+    <img class="app-icon" src="{{ICON_URL}}" alt="App Icon" />
+    <div class="title">{{APP_NAME}}</div>
+    <div class="meta">
+      <span class="pill">v{{VERSION}} (Build {{BUILD}})</span>
+      <span class="pill">{{SIZE_MB}} MB</span>
+      <span class="pill">SideStore 免费无线更新</span>
+    </div>
+    <div class="changelog">
+      <strong>版本说明：</strong>{{CHANGELOG}}
+      {{SIGNING_NOTE_HTML}}
+    </div>
+
+    <a id="sideInstallBtn" class="btn btn-primary" href="{{SIDESTORE_INSTALL_URL}}">
+      ⚡ 通过 SideStore 一键安装 / 升级（0 费用）
+    </a>
+
+    <a class="btn btn-mint" href="{{SIDESTORE_ADD_SOURCE_URL}}">
+      📦 添加「云壳私有更新源」到 SideStore（推荐）
+    </a>
+
+    <div class="copy-row">
+      <label>自建 Anisette 列表源（SideStore 0.7 → User Customizations → Anisette Servers → Edit）</label>
+      <div class="copy-box">
+        <code>{{BASE_URL}}/sidestore/servers.json</code>
+        <button class="copy-mini" type="button" data-copy="{{BASE_URL}}/sidestore/servers.json">复制</button>
+      </div>
+    </div>
+
+    <div class="copy-row">
+      <label>SideStore 私有更新源 JSON 地址（手动添加用）</label>
+      <div class="copy-box">
+        <code>{{SIDESTORE_SOURCE_URL}}</code>
+        <button class="copy-mini" type="button" data-copy="{{SIDESTORE_SOURCE_URL}}">复制</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;width:100%;">
+      <a class="btn btn-ghost" style="flex:1;" href="/sidestore/SideStore.conf">下载 WireGuard 配置</a>
+      <a class="btn btn-ghost" style="flex:1;" href="{{IPA_DOWNLOAD_URL}}">下载原始 IPA</a>
+    </div>
+  </div>
+
+  <div class="glass step-card">
+    <div style="font-size:15px;font-weight:800;">🛡️ 免费免电脑无线安装 · 3 步指引</div>
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div>
+        <h4>App Store 下载 WireGuard 并导入配置</h4>
+        <p>在 App Store 免费下载 <strong>WireGuard</strong>，点上方「下载 WireGuard 配置」得到 <code>SideStore.conf</code>，在 WireGuard 点右上角 <code>+</code> →「从文件或归档创建」导入并打开开关（仅本机 <code>10.7.0.1</code> 回环，不走外网）。</p>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div>
+        <h4>先改 Anisette 列表源，再登录 Apple ID</h4>
+        <p>连上 Wi-Fi 并打开 SideStore → <code>Settings → User Customizations → Anisette Servers</code> → 点 <strong>Server Catalog Source</strong> 右侧 <strong>Edit</strong> 填入下方地址，选中 <strong>CloudDock Anisette</strong>（或你在环境变量 <code>ANISETTE_NAME</code> 中自定义的名称）后再回顶部登录 Apple ID。</p>
+        <span class="path">{{BASE_URL}}/sidestore/servers.json</span>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div>
+        <h4>开启开发者模式 &amp; 信任证书</h4>
+        <p>点击上方「添加私有更新源」或「一键安装」后，如首次打开提示拦截，请完成系统授权：</p>
+        <span class="path">设置 → 隐私与安全性 → 开发者模式 → 开启</span>
+        <span class="path">设置 → 通用 → VPN 与设备管理 → 开发者 App → 信任</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ua = navigator.userAgent || '';
+  const isInApp = /MicroMessenger|QQ\/|Weibo/i.test(ua);
+  if (isInApp) document.getElementById('inAppWarn').style.display = 'block';
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.style.display = 'block';
+    clearTimeout(window.__t);
+    window.__t = setTimeout(() => { el.style.display = 'none'; }, 2400);
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    const str = btn.getAttribute('data-copy') || '';
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(str).then(() => showToast('已复制：' + str));
+    } else {
+      prompt('请复制：', str);
+    }
+  });
+
+  const params = new URLSearchParams(location.search);
+  if (params.get('auto') === '1' && /iPhone|iPad|iPod/i.test(ua) && !isInApp) {
+    setTimeout(() => {
+      window.location.href = document.getElementById('sideInstallBtn').getAttribute('href');
+    }, 650);
+  }
+</script>
+</body>
+</html>

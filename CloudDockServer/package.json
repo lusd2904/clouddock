@@ -1,0 +1,16 @@
+{
+  "name": "clouddock-server",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CloudDock v3.0 Meta-App OS 私有云壳控制面（SDUI 原生微应用 + CloudFlow 7×24 自动化引擎 + Circle Store 私有市场 + AES-256-GCM 开放平台）",
+  "scripts": {
+    "start": "node src/server.mjs"
+  },
+  "dependencies": {
+    "mysql2": "^3.11.5"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

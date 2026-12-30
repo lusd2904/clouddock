@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>CloudDock 离线文件查看器</title>
+<style>
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f0f2f6;
+  --surface-glass: rgba(255, 255, 255, 0.84);
+  --border: rgba(15, 23, 42, 0.10);
+  --text: #111827;
+  --text-2: #4b5563;
+  --text-3: #6b7280;
+  --accent: #007aff;
+  --accent-soft: rgba(0, 122, 255, 0.12);
+  --code-bg: #f3f5f8;
+  --code-header: #e8ecf2;
+  --mark-bg: #fef08a;
+  --mark-active: #fb923c;
+  --mark-text: #111827;
+  --tok-kw: #7c3aed;
+  --tok-str: #059669;
+  --tok-num: #d97706;
+  --tok-com: #6b7280;
+  --tok-type: #0284c7;
+  --tok-key: #1d4ed8;
+  --tok-bool: #db2777;
+  --tok-null: #9333ea;
+  --log-err: #dc2626;
+  --log-warn: #d97706;
+  --log-info: #0284c7;
+  --log-dbg: #6b7280;
+  --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+}
+
+html.dark {
+  --bg: #0b0d12;
+  --surface: #141821;
+  --surface-2: #1c2230;
+  --surface-glass: rgba(20, 24, 33, 0.84);
+  --border: rgba(255, 255, 255, 0.10);
+  --text: #eef2f6;
+  --text-2: #a8b3c7;
+  --text-3: #7c879c;
+  --accent: #3898ff;
+  --accent-soft: rgba(56, 152, 255, 0.16);
+  --code-bg: #10141c;
+  --code-header: #191f2c;
+  --mark-bg: rgba(250, 204, 21, 0.34);
+  --mark-active: rgba(251, 146, 60, 0.65);
+  --mark-text: #fffbeb;
+  --tok-kw: #c084fc;
+  --tok-str: #34d399;
+  --tok-num: #fbbf24;
+  --tok-com: #64748b;
+  --tok-type: #38bdf8;
+  --tok-key: #60a5fa;
+  --tok-bool: #f472b6;
+  --tok-null: #c084fc;
+  --log-err: #f87171;
+  --log-warn: #fbbf24;
+  --log-info: #38bdf8;
+  --log-dbg: #94a3b8;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Top sticky toolbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  background: var(--surface-glass);
+  border-bottom: 1px solid var(--border);
+  padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+}
+
+.topbar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.file-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.file-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.file-name {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ext-badge {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.file-stats {
+  font-size: 11.5px;
+  color: var(--text-3);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.15s, border-color 0.15s, transform 0.08s;
+}
+
+.btn:active { transform: scale(0.96); }
+.btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn-icon { padding: 6px 8px; }
+
+/* Sub-toolbar (search + mode-specific controls) */
+.subbar {
+  max-width: 1040px;
+  margin: 8px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 160px;
+  display: flex;
+  align-items: center;
+}
+
+.search-box input {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 64px 6px 10px;
+  font-size: 13px;
+  outline: none;
+}
+
+.search-box input:focus { border-color: var(--accent); }
+
+.search-count {
+  position: absolute;
+  right: 8px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-3);
+  pointer-events: none;
+}
+
+/* Main container */
+.container {
+  max-width: 1040px;
+  margin: 14px auto 48px;
+  padding: 0 12px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(16px);
+  background: rgba(17, 24, 39, 0.92);
+  color: #fff;
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 99;
+}
+html.dark .toast { background: rgba(241, 245, 249, 0.92); color: #0f172a; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Empty / Standby state */
+.standby {
+  padding: 44px 24px;
+  text-align: center;
+}
+.standby-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 700;
+}
+.standby h2 { margin: 0 0 8px; font-size: 18px; }
+.standby p { margin: 0 0 18px; color: var(--text-2); font-size: 13.5px; }
+.demo-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+/* ===================== Markdown Styles ===================== */
+.md-layout {
+  display: flex;
+  flex-direction: column;
+}
+
+.toc-drawer {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  padding: 10px 16px;
+}
+
+.toc-drawer summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  user-select: none;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 8px 0 2px;
+  padding: 0;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.toc-list li { margin: 3px 0; }
+.toc-list a {
+  color: var(--text-2);
+  text-decoration: none;
+  font-size: 13px;
+  display: block;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.toc-list a:hover { background: var(--accent-soft); color: var(--accent); }
+
+.md-body {
+  padding: 22px 20px 28px;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.md-body h1, .md-body h2, .md-body h3, .md-body h4, .md-body h5, .md-body h6 {
+  margin: 1.4em 0 0.6em;
+  line-height: 1.3;
+  font-weight: 700;
+  scroll-margin-top: 112px;
+}
+.md-body h1:first-child, .md-body h2:first-child { margin-top: 0; }
+.md-body h1 { font-size: 1.75em; padding-bottom: 0.35em; border-bottom: 1px solid var(--border); }
+.md-body h2 { font-size: 1.4em; padding-bottom: 0.25em; border-bottom: 1px solid var(--border); }
+.md-body h3 { font-size: 1.18em; }
+.md-body p { margin: 0.75em 0; }
+.md-body a { color: var(--accent); text-decoration: none; }
+.md-body a:hover { text-decoration: underline; }
+.md-body hr { border: 0; border-top: 1px solid var(--border); margin: 1.6em 0; }
+.md-body img { max-width: 100%; border-radius: 10px; border: 1px solid var(--border); }
+.md-body ul, .md-body ol { padding-left: 1.6em; margin: 0.6em 0; }
+.md-body li { margin: 0.28em 0; }
+.md-body li.task-item { list-style: none; margin-left: -1.3em; display: flex; align-items: flex-start; gap: 8px; }
+.md-body .task-box {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+  border-radius: 4px;
+  border: 1.5px solid var(--text-3);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.md-body .task-box.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.md-body blockquote {
+  margin: 0.9em 0;
+  padding: 8px 14px;
+  border-left: 3.5px solid var(--accent);
+  background: var(--surface-2);
+  border-radius: 0 8px 8px 0;
+  color: var(--text-2);
+}
+.md-body blockquote p { margin: 0.3em 0; }
+
+.md-body code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-2);
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+
+.md-code-block {
+  margin: 1em 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+}
+
+.md-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: var(--code-header);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+
+.md-code-copy {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.md-code-block pre {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.md-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1em 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.md-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.md-body th, .md-body td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  text-align: left;
+}
+.md-body th:last-child, .md-body td:last-child { border-right: none; }
+.md-body tr:last-child td { border-bottom: none; }
+.md-body thead th { background: var(--surface-2); font-weight: 600; }
+
+/* ===================== JSON Tree Styles ===================== */
+.json-path-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-2);
+}
+.json-path-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.json-tree {
+  padding: 12px 14px 20px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+.j-node { margin-left: 16px; }
+.j-root { margin-left: 0; }
+.j-line {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 1px 4px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.j-line:hover { background: var(--surface-2); }
+.j-line.selected { background: var(--accent-soft); }
+.j-toggle {
+  display: inline-block;
+  width: 14px;
+  text-align: center;
+  color: var(--text-3);
+  user-select: none;
+  flex-shrink: 0;
+}
+.j-key { color: var(--tok-key); }
+.j-colon { color: var(--text-3); margin-right: 4px; }
+.j-str { color: var(--tok-str); word-break: break-all; }
+.j-num { color: var(--tok-num); }
+.j-bool { color: var(--tok-bool); font-weight: 600; }
+.j-null { color: var(--tok-null); font-style: italic; }
+.j-brace { color: var(--text-2); }
+.j-summary {
+  color: var(--text-3);
+  font-size: 11.5px;
+  padding: 0 5px;
+  background: var(--surface-2);
+  border-radius: 4px;
+}
+.j-children.collapsed { display: none; }
+.json-error {
+  padding: 12px 14px;
+  background: rgba(220, 38, 38, 0.10);
+  color: var(--log-err);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+/* ===================== Code / Log Styles ===================== */
+.code-viewer {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-x: auto;
+  background: var(--code-bg);
+}
+
+.code-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.code-table td {
+  padding: 0 12px;
+  vertical-align: top;
+}
+
+.code-ln {
+  width: 1%;
+  min-width: 44px;
+  text-align: right;
+  color: var(--text-3);
+  user-select: none;
+  -webkit-user-select: none;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12px;
+  padding-right: 10px !important;
+}
+
+.code-src {
+  white-space: pre;
+  tab-size: 2;
+}
+
+.code-viewer.wrap .code-src {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Syntax tokens */
+.tok-kw { color: var(--tok-kw); font-weight: 600; }
+.tok-str { color: var(--tok-str); }
+.tok-num { color: var(--tok-num); }
+.tok-com { color: var(--tok-com); font-style: italic; }
+.tok-type { color: var(--tok-type); }
+
+/* Log level badges */
+.log-err { color: var(--log-err); font-weight: 700; }
+.log-warn { color: var(--log-warn); font-weight: 700; }
+.log-info { color: var(--log-info); font-weight: 600; }
+.log-dbg { color: var(--log-dbg); }
+
+mark.hl {
+  background: var(--mark-bg);
+  color: var(--mark-text);
+  border-radius: 3px;
+  padding: 0 1px;
+}
+mark.hl.current {
+  background: var(--mark-active);
+  outline: 1.5px solid var(--accent);
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="file-meta">
+      <div class="file-title-wrap">
+        <span class="file-name" id="fileName">离线文件查看器</span>
+        <span class="ext-badge" id="extBadge">READY</span>
+      </div>
+      <div class="file-stats" id="fileStats">等待应用注入文件内容</div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btnCopy" title="复制全文">复制</button>
+      <button class="btn btn-icon" id="btnTheme" title="切换明暗主题">◐</button>
+    </div>
+  </div>
+  <div class="subbar" id="subbar" style="display:none;">
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="搜索关键词 / 路径..." autocomplete="off" spellcheck="false">
+      <span class="search-count" id="searchCount"></span>
+    </div>
+    <button class="btn" id="btnPrev" style="display:none;">↑</button>
+    <button class="btn" id="btnNext" style="display:none;">↓</button>
+    <button class="btn" id="btnWrap" style="display:none;">换行</button>
+    <button class="btn" id="btnExpandAll" style="display:none;">展开</button>
+    <button class="btn" id="btnCollapseAll" style="display:none;">折叠</button>
+    <button class="btn" id="btnJsonMode" style="display:none;">源码</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="card" id="stage">
+    <div class="standby">
+      <div class="standby-icon">❖</div>
+      <h2>CloudDock 离线文件查看器</h2>
+      <p>零外部依赖，支持 Markdown、JSON 语法树与多语言代码/日志毫秒级离线渲染。</p>
+      <div class="demo-btns">
+        <button class="btn" onclick="window.__loadDemo('md')">预览 Markdown 示例</button>
+        <button class="btn" onclick="window.__loadDemo('json')">预览 JSON 示例</button>
+        <button class="btn" onclick="window.__loadDemo('code')">预览代码/日志示例</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const state = {
+    filename: "",
+    ext: "",
+    content: "",
+    mode: "code", // md | json | code
+    dark: window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches,
+    wrap: true,
+    jsonRawMode: false,
+    jsonSelectedPath: "$",
+    searchMatches: [],
+    searchIndex: -1,
+    renderedPlainHtml: ""
+  };
+
+  const els = {
+    fileName: document.getElementById("fileName"),
+    extBadge: document.getElementById("extBadge"),
+    fileStats: document.getElementById("fileStats"),
+    subbar: document.getElementById("subbar"),
+    stage: document.getElementById("stage"),
+    toast: document.getElementById("toast"),
+    searchInput: document.getElementById("searchInput"),
+    searchCount: document.getElementById("searchCount"),
+    btnCopy: document.getElementById("btnCopy"),
+    btnTheme: document.getElementById("btnTheme"),
+    btnPrev: document.getElementById("btnPrev"),
+    btnNext: document.getElementById("btnNext"),
+    btnWrap: document.getElementById("btnWrap"),
+    btnExpandAll: document.getElementById("btnExpandAll"),
+    btnCollapseAll: document.getElementById("btnCollapseAll"),
+    btnJsonMode: document.getElementById("btnJsonMode")
+  };
+
+  let toastTimer = null;
+  function showToast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => els.toast.classList.remove("show"), 1800);
+  }
+
+  function applyTheme(isDark) {
+    state.dark = !!isDark;
+    document.documentElement.classList.toggle("dark", state.dark);
+  }
+  applyTheme(state.dark);
+
+  function copyText(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(label || "已复制到剪贴板")).catch(() => fallbackCopy(text, label));
+    } else {
+      fallbackCopy(text, label);
+    }
+  }
+
+  function fallbackCopy(text, label) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast(label || "已复制到剪贴板");
+    } catch (_) {
+      showToast("复制失败，请手动长按选择");
+    }
+    document.body.removeChild(ta);
+  }
+
+  function escHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatBytes(str) {
+    const bytes = new Blob([str]).size;
+    if (bytes < 1024) return bytes + " B";
+    if (bytes < 1048576) return (bytes / 1024).toFixed(1) + " KB";
+    return (bytes / 1048576).toFixed(2) + " MB";
+  }
+
+  function detectMode(filename, ext, content) {
+    const e = (ext || (filename && filename.includes(".") ? filename.split(".").pop() : "") || "").toLowerCase().replace(/^\./, "");
+    if (["md", "markdown", "mdown", "mkd", "mdx"].includes(e)) return { mode: "md", ext: e || "md" };
+    if (["json", "geojson", "har", "webmanifest", "arb"].includes(e)) return { mode: "json", ext: e || "json" };
+    if (!e && content) {
+      const trimmed = content.trim();
+      if ((trimmed.startsWith("{") && trimmed.endsWith("}")) || (trimmed.startsWith("[") && trimmed.endsWith("]"))) {
+        try { JSON.parse(trimmed); return { mode: "json", ext: "json" }; } catch (_) {}
+      }
+    }
+    return { mode: "code", ext: e || "txt" };
+  }
+
+  /* ===================== Lightweight Syntax Highlighter ===================== */
+  const KW_SET = new Set([
+    "import","export","from","default","const","let","var","function","return","if","else","for","while","do","switch","case","break","continue","try","catch","finally","throw","new","class","extends","implements","interface","type","enum","struct","protocol","actor","func","guard","defer","async","await","public","private","internal","fileprivate","open","static","final","override","mutating","in","of","as","is","def","lambda","pass","yield","with","elif","except","raise","None","True","False","true","false","null","nil","undefined","self","Self","super","this","void","package","select","SELECT","FROM","WHERE","JOIN","LEFT","RIGHT","INNER","ON","GROUP","BY","ORDER","LIMIT","INSERT","INTO","VALUES","UPDATE","SET","DELETE","CREATE","TABLE","ALTER","DROP","AND","OR","NOT","AS","fn","pub","mod","use","match","impl","trait","mut","ref","go","chan","range"
+  ]);
+
+  function highlightCodeLine(rawLine, lang) {
+    if (lang === "log") {
+      let h = escHtml(rawLine);
+      h = h.replace(/\b(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?Z?)\b/g, '<span class="tok-com">$1</span>');
+      h = h.replace(/\b(FATAL|CRITICAL|ERROR|ERR|EXCEPTION)\b/g, '<span class="log-err">$1</span>');
+      h = h.replace(/\b(WARN|WARNING)\b/g, '<span class="log-warn">$1</span>');
+      h = h.replace(/\b(INFO|NOTICE|OK)\b/g, '<span class="log-info">$1</span>');
+      h = h.replace(/\b(DEBUG|TRACE|VERBOSE)\b/g, '<span class="log-dbg">$1</span>');
+      return h;
+    }
+
+    const tokenRe = /(\/\/.*$|#.*$|--\s.*$|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b|\b[A-Z][A-Za-z0-9_]*\b|\b[a-zA-Z_][a-zA-Z0-9_]*\b)/gm;
+    let out = "";
+    let last = 0;
+    let m;
+    while ((m = tokenRe.exec(rawLine)) !== null) {
+      if (m.index > last) out += escHtml(rawLine.slice(last, m.index));
+      const tok = m[0];
+      if (tok.startsWith("//") || tok.startsWith("-- ") || (tok.startsWith("#") && ["py","sh","bash","zsh","yaml","yml","toml","rb","conf","ini","env"].includes(lang))) {
+        out += '<span class="tok-com">' + escHtml(tok) + "</span>";
+      } else if (tok.startsWith('"') || tok.startsWith("'") || tok.startsWith("`")) {
+        out += '<span class="tok-str">' + escHtml(tok) + "</span>";
+      } else if (/^\d/.test(tok)) {
+        out += '<span class="tok-num">' + escHtml(tok) + "</span>";
+      } else if (KW_SET.has(tok)) {
+        out += '<span class="tok-kw">' + escHtml(tok) + "</span>";
+      } else if (/^[A-Z][A-Za-z0-9_]+$/.test(tok)) {
+        out += '<span class="tok-type">' + escHtml(tok) + "</span>";
+      } else {
+        out += escHtml(tok);
+      }
+      last = tokenRe.lastIndex;
+    }
+    if (last < rawLine.length) out += escHtml(rawLine.slice(last));
+    return out;
+  }
+
+  function highlightCodeBlock(code, lang) {
+    return code.split("\n").map(l => highlightCodeLine(l, (lang || "").toLowerCase())).join("\n");
+  }
+
+  /* ===================== Native Markdown Renderer ===================== */
+  function safeUrl(url) {
+    const u = url.trim();
+    if (/^(https?:|mailto:|#|\/)/i.test(u)) return u;
+    return "#";
+  }
+
+  function renderInlineMd(text) {
+    const codeSlots = [];
+    let s = text.replace(/`([^`]+)`/g, (_, code) => {
+      const idx = codeSlots.length;
+      codeSlots.push("<code>" + escHtml(code) + "</code>");
+      return "\u0000CODE" + idx + "\u0000";
+    });
+    s = escHtml(s);
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (_, alt, url, title) => {
+      const u = safeUrl(url);
+      return '<img src="' + escHtml(u) + '" alt="' + alt + '"' + (title ? ' title="' + title + '"' : "") + ' loading="lazy">';
+    });
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (_, label, url, title) => {
+      const u = safeUrl(url);
+      const ext = /^https?:/i.test(u) ? ' target="_blank" rel="noopener noreferrer"' : "";
+      return '<a href="' + escHtml(u) + '"' + ext + (title ? ' title="' + title + '"' : "") + ">" + label + "</a>";
+    });
+    s = s.replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>");
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/__([^_]+)__/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[^\w])\*([^*]+)\*(?!\w)/g, "$1<em>$2</em>");
+    s = s.replace(/(^|[^\w])_([^_]+)_(?!\w)/g, "$1<em>$2</em>");
+    s = s.replace(/~~([^~]+)~~/g, "<del>$1</del>");
+    s = s.replace(/\u0000CODE(\d+)\u0000/g, (_, i) => codeSlots[Number(i)]);
+    return s;
+  }
+
+  function renderMarkdown(md) {
+    const lines = md.replace(/\r\n?/g, "\n").split("\n");
+    const toc = [];
+    const out = [];
+    let i = 0;
+    let codeBlockIdx = 0;
+    const rawCodeBlocks = [];
+
+    function slugify(text, idx) {
+      const base = text.toLowerCase().replace(/[^\w\u4e00-\u9fa5]+/g, "-").replace(/^-|-$/g, "");
+      return "sec-" + (base || idx) + "-" + idx;
+    }
+
+    while (i < lines.length) {
+      const line = lines[i];
+
+      // Blank line
+      if (/^\s*$/.test(line)) { i++; continue; }
+
+      // Fenced code block
+      const fence = line.match(/^```([a-zA-Z0-9_+-]*)\s*$/);
+      if (fence) {
+        const lang = fence[1] || "text";
+        const buf = [];
+        i++;
+        while (i < lines.length && !/^```\s*$/.test(lines[i])) {
+          buf.push(lines[i]);
+          i++;
+        }
+        i++; // skip closing fence
+        const codeStr = buf.join("\n");
+        const id = codeBlockIdx++;
+        rawCodeBlocks.push(codeStr);
+        out.push(
+          '<div class="md-code-block">' +
+            '<div class="md-code-head"><span>' + escHtml(lang) + '</span><button class="md-code-copy" data-code-idx="' + id + '">复制代码</button></div>' +
+            "<pre><code>" + highlightCodeBlock(codeStr, lang) + "</code></pre>" +
+          "</div>"
+        );
+        continue;
+      }
+
+      // Heading
+      const heading = line.match(/^(#{1,6})\s+(.+?)\s*#*\s*$/);
+      if (heading) {
+        const level = heading[1].length;
+        const text = heading[2];
+        const id = slugify(text, toc.length + 1);
+        toc.push({ level, text, id });
+        out.push("<h" + level + ' id="' + id + '">' + renderInlineMd(text) + "</h" + level + ">");
+        i++;
+        continue;
+      }
+
+      // Horizontal rule
+      if (/^(\*{3,}|-{3,}|_{3,})\s*$/.test(line)) {
+        out.push("<hr>");
+        i++;
+        continue;
+      }
+
+      // Blockquote
+      if (/^>\s?/.test(line)) {
+        const qLines = [];
+        while (i < lines.length && /^>\s?/.test(lines[i])) {
+          qLines.push(lines[i].replace(/^>\s?/, ""));
+          i++;
+        }
+        out.push("<blockquote><p>" + qLines.map(renderInlineMd).join("<br>") + "</p></blockquote>");
+        continue;
+      }
+
+      // Table (header | sep | body)
+      if (line.includes("|") && i + 1 < lines.length && /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(lines[i + 1])) {
+        const parseRow = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+        const headers = parseRow(line);
+        const aligns = parseRow(lines[i + 1]).map(a => {
+          if (a.startsWith(":") && a.endsWith(":")) return "center";
+          if (a.endsWith(":")) return "right";
+          return "left";
+        });
+        i += 2;
+        const rows = [];
+        while (i < lines.length && lines[i].includes("|") && !/^\s*$/.test(lines[i])) {
+          rows.push(parseRow(lines[i]));
+          i++;
+        }
+        let tbl = '<div class="md-table-wrap"><table><thead><tr>';
+        headers.forEach((h, idx) => {
+          tbl += '<th style="text-align:' + (aligns[idx] || "left") + '">' + renderInlineMd(h) + "</th>";
+        });
+        tbl += "</tr></thead><tbody>";
+        rows.forEach(r => {
+          tbl += "<tr>";
+          headers.forEach((_, idx) => {
+            tbl += '<td style="text-align:' + (aligns[idx] || "left") + '">' + renderInlineMd(r[idx] || "") + "</td>";
+          });
+          tbl += "</tr>";
+        });
+        tbl += "</tbody></table></div>";
+        out.push(tbl);
+        continue;
+      }
+
+      // Unordered / Task / Ordered list
+      if (/^\s*([-*+]|\d+\.)\s+/.test(line)) {
+        const isOrdered = /^\s*\d+\.\s+/.test(line);
+        const tag = isOrdered ? "ol" : "ul";
+        const items = [];
+        while (i < lines.length && /^\s*([-*+]|\d+\.)\s+/.test(lines[i])) {
+          const itemRaw = lines[i].replace(/^\s*([-*+]|\d+\.)\s+/, "");
+          const taskMatch = itemRaw.match(/^\[( |x|X)\]\s+(.*)$/);
+          if (taskMatch) {
+            const checked = taskMatch[1].toLowerCase() === "x";
+            items.push(
+              '<li class="task-item"><span class="task-box' + (checked ? " checked" : "") + '">' +
+              (checked ? "✓" : "") + "</span><span>" + renderInlineMd(taskMatch[2]) + "</span></li>"
+            );
+          } else {
+            items.push("<li>" + renderInlineMd(itemRaw) + "</li>");
+          }
+          i++;
+        }
+        out.push("<" + tag + ">" + items.join("") + "</" + tag + ">");
+        continue;
+      }
+
+      // Paragraph
+      const pLines = [];
+      while (
+        i < lines.length &&
+        !/^\s*$/.test(lines[i]) &&
+        !/^(#{1,6}\s|```|>\s?|\s*[-*+]\s|\s*\d+\.\s|(\*{3,}|-{3,}|_{3,})\s*$)/.test(lines[i])
+      ) {
+        pLines.push(lines[i]);
+        i++;
+      }
+      out.push("<p>" + pLines.map(renderInlineMd).join("<br>") + "</p>");
+    }
+
+    let tocHtml = "";
+    if (toc.length > 0) {
+      const minLvl = Math.min(...toc.map(t => t.level));
+      tocHtml =
+        '<details class="toc-drawer"><summary>目录导航 (' + toc.length + ")</summary><ul class=\"toc-list\">" +
+        toc.map(t => '<li style="padding-left:' + ((t.level - minLvl) * 14) + 'px"><a href="#' + t.id + '">' + escHtml(t.text) + "</a></li>").join("") +
+        "</ul></details>";
+    }
+
+    els.stage.innerHTML = '<div class="md-layout">' + tocHtml + '<article class="md-body" id="mdBody">' + out.join("\n") + "</article></div>";
+    els.stage.querySelectorAll(".md-code-copy").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-code-idx"));
+        copyText(rawCodeBlocks[idx] || "", "代码块已复制");
+      });
+    });
+  }
+
+  /* ===================== JSON Tree Renderer ===================== */
+  function buildJsonNode(value, key, path, isRoot) {
+    const container = document.createElement("div");
+    container.className = isRoot ? "j-node j-root" : "j-node";
+
+    const isObj = value !== null && typeof value === "object";
+    const isArr = Array.isArray(value);
+
+    const line = document.createElement("div");
+    line.className = "j-line";
+    line.dataset.path = path;
+
+    if (isObj) {
+      const entries = isArr ? value.map((v, i) => [i, v]) : Object.entries(value);
+      const count = entries.length;
+      const openCh = isArr ? "[" : "{";
+      const closeCh = isArr ? "]" : "}";
+
+      const toggle = document.createElement("span");
+      toggle.className = "j-toggle";
+      toggle.textContent = count > 0 ? "▾" : "·";
+      line.appendChild(toggle);
+
+      if (key !== null) {
+        const kSpan = document.createElement("span");
+        kSpan.className = "j-key";
+        kSpan.textContent = typeof key === "number" ? String(key) : '"' + key + '"';
+        line.appendChild(kSpan);
+        const colon = document.createElement("span");
+        colon.className = "j-colon";
+        colon.textContent = ":";
+        line.appendChild(colon);
+      }
+
+      const braceOpen = document.createElement("span");
+      braceOpen.className = "j-brace";
+      braceOpen.textContent = openCh;
+      line.appendChild(braceOpen);
+
+      const summary = document.createElement("span");
+      summary.className = "j-summary";
+      summary.textContent = count === 0 ? "empty" : (isArr ? count + " items" : count + " keys");
+      summary.style.display = count === 0 ? "inline" : "none";
+      line.appendChild(summary);
+
+      const closeInline = document.createElement("span");
+      closeInline.className = "j-brace";
+      closeInline.textContent = closeCh;
+      closeInline.style.display = count === 0 ? "inline" : "none";
+      line.appendChild(closeInline);
+
+      container.appendChild(line);
+
+      const childrenWrap = document.createElement("div");
+      childrenWrap.className = "j-children";
+      entries.forEach(([k, v]) => {
+        const childPath = isArr ? path + "[" + k + "]" : (/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(k) ? path + "." + k : path + '["' + k + '"]');
+        childrenWrap.appendChild(buildJsonNode(v, k, childPath, false));
+      });
+      if (count > 0) {
+        const closeLine = document.createElement("div");
+        closeLine.className = "j-brace";
+        closeLine.style.paddingLeft = "18px";
+        closeLine.textContent = closeCh;
+        childrenWrap.appendChild(closeLine);
+      }
+      container.appendChild(childrenWrap);
+
+      const setCollapsed = (collapsed) => {
+        if (count === 0) return;
+        childrenWrap.classList.toggle("collapsed", collapsed);
+        toggle.textContent = collapsed ? "▸" : "▾";
+        summary.style.display = collapsed ? "inline" : "none";
+        closeInline.style.display = collapsed ? "inline" : "none";
+      };
+      container._setCollapsed = setCollapsed;
+
+      line.addEventListener("click", () => {
+        selectJsonPath(line, path);
+        if (count > 0) setCollapsed(!childrenWrap.classList.contains("collapsed"));
+      });
+    } else {
+      const spacer = document.createElement("span");
+      spacer.className = "j-toggle";
+      spacer.textContent = " ";
+      line.appendChild(spacer);
+
+      if (key !== null) {
+        const kSpan = document.createElement("span");
+        kSpan.className = "j-key";
+        kSpan.textContent = typeof key === "number" ? String(key) : '"' + key + '"';
+        line.appendChild(kSpan);
+        const colon = document.createElement("span");
+        colon.className = "j-colon";
+        colon.textContent = ":";
+        line.appendChild(colon);
+      }
+
+      const vSpan = document.createElement("span");
+      if (typeof value === "string") {
+        vSpan.className = "j-str";
+        vSpan.textContent = JSON.stringify(value);
+      } else if (typeof value === "number") {
+        vSpan.className = "j-num";
+        vSpan.textContent = String(value);
+      } else if (typeof value === "boolean") {
+        vSpan.className = "j-bool";
+        vSpan.textContent = String(value);
+      } else {
+        vSpan.className = "j-null";
+        vSpan.textContent = "null";
+      }
+      line.appendChild(vSpan);
+      container.appendChild(line);
+
+      line.addEventListener("click", () => selectJsonPath(line, path));
+    }
+
+    return container;
+  }
+
+  function selectJsonPath(lineEl, path) {
+    els.stage.querySelectorAll(".j-line.selected").forEach(el => el.classList.remove("selected"));
+    lineEl.classList.add("selected");
+    state.jsonSelectedPath = path;
+    const pathEl = document.getElementById("jsonPathText");
+    if (pathEl) pathEl.textContent = path;
+  }
+
+  function renderJson(raw) {
+    if (state.jsonRawMode) {
+      let pretty = raw;
+      try { pretty = JSON.stringify(JSON.parse(raw), null, 2); } catch (_) {}
+      renderCode(pretty, "json");
+      return;
+    }
+
+    let parsed;
+    try {
+      parsed = JSON.parse(raw);
+    } catch (err) {
+      els.stage.innerHTML = '<div class="json-error">JSON 解析失败：' + escHtml(err.message) + "（已切换为源码行号视图）</div><div id=\"jsonFallback\"></div>";
+      const fb = document.getElementById("jsonFallback");
+      fb.appendChild(createCodeTable(raw, "json"));
+      return;
+    }
+
+    els.stage.innerHTML = "";
+    const pathBar = document.createElement("div");
+    pathBar.className = "json-path-bar";
+    pathBar.innerHTML = '<span class="json-path-text" id="jsonPathText">$</span><button class="btn" id="btnCopyPath">复制路径</button>';
+    els.stage.appendChild(pathBar);
+    pathBar.querySelector("#btnCopyPath").addEventListener("click", () => copyText(state.jsonSelectedPath, "已复制路径: " + state.jsonSelectedPath));
+
+    const treeWrap = document.createElement("div");
+    treeWrap.className = "json-tree";
+    treeWrap.appendChild(buildJsonNode(parsed, null, "$", true));
+    els.stage.appendChild(treeWrap);
+  }
+
+  /* ===================== Code / Log Renderer ===================== */
+  function createCodeTable(raw, lang) {
+    const wrap = document.createElement("div");
+    wrap.className = "code-viewer" + (state.wrap ? " wrap" : "");
+    const lines = raw.replace(/\r\n?/g, "\n").split("\n");
+    const rows = new Array(lines.length);
+    for (let i = 0; i < lines.length; i++) {
+      rows[i] = '<tr><td class="code-ln">' + (i + 1) + '</td><td class="code-src">' + highlightCodeLine(lines[i], lang) + "</td></tr>";
+    }
+    wrap.innerHTML = '<table class="code-table"><tbody>' + rows.join("") + "</tbody></table>";
+    return wrap;
+  }
+
+  function renderCode(raw, lang) {
+    els.stage.innerHTML = "";
+    els.stage.appendChild(createCodeTable(raw, lang));
+  }
+
+  /* ===================== Search & Highlight ===================== */
+  function clearSearchHighlights() {
+    els.stage.querySelectorAll("mark.hl").forEach(m => {
+      const parent = m.parentNode;
+      parent.replaceChild(document.createTextNode(m.textContent), m);
+      parent.normalize();
+    });
+    state.searchMatches = [];
+    state.searchIndex = -1;
+    els.searchCount.textContent = "";
+  }
+
+  function runSearch(query) {
+    clearSearchHighlights();
+    const q = (query || "").trim();
+    if (!q) return;
+
+    const lowerQ = q.toLowerCase();
+    const walker = document.createTreeWalker(els.stage, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (!p || p.closest(".code-ln, .md-code-head, .json-path-bar, button, summary")) return NodeFilter.FILTER_REJECT;
+        return node.nodeValue.toLowerCase().includes(lowerQ) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+
+    const textNodes = [];
+    let n;
+    while ((n = walker.nextNode())) textNodes.push(n);
+
+    const marks = [];
+    textNodes.forEach(tn => {
+      const text = tn.nodeValue;
+      const lower = text.toLowerCase();
+      let idx = 0;
+      let pos;
+      const frag = document.createDocumentFragment();
+      while ((pos = lower.indexOf(lowerQ, idx)) !== -1) {
+        if (pos > idx) frag.appendChild(document.createTextNode(text.slice(idx, pos)));
+        const mark = document.createElement("mark");
+        mark.className = "hl";
+        mark.textContent = text.slice(pos, pos + q.length);
+        frag.appendChild(mark);
+        marks.push(mark);
+        idx = pos + q.length;
+      }
+      if (idx < text.length) frag.appendChild(document.createTextNode(text.slice(idx)));
+      tn.parentNode.replaceChild(frag, tn);
+
+      // Auto expand collapsed JSON ancestors
+      let anc = marks[marks.length - 1] && marks[marks.length - 1].closest(".j-children.collapsed");
+      while (anc) {
+        const parentNode = anc.parentElement;
+        if (parentNode && parentNode._setCollapsed) parentNode._setCollapsed(false);
+        anc = parentNode ? parentNode.closest(".j-children.collapsed") : null;
+      }
+    });
+
+    state.searchMatches = marks;
+    if (marks.length > 0) {
+      jumpToMatch(0);
+    } else {
+      els.searchCount.textContent = "0/0";
+    }
+  }
+
+  function jumpToMatch(index) {
+    if (!state.searchMatches.length) return;
+    const len = state.searchMatches.length;
+    state.searchIndex = ((index % len) + len) % len;
+    state.searchMatches.forEach((m, i) => m.classList.toggle("current", i === state.searchIndex));
+    const cur = state.searchMatches[state.searchIndex];
+    cur.scrollIntoView({ behavior: "smooth", block: "center" });
+    els.searchCount.textContent = (state.searchIndex + 1) + "/" + len;
+  }
+
+  /* ===================== Toolbar Controls ===================== */
+  function syncToolbar() {
+    els.subbar.style.display = "flex";
+    const isJsonTree = state.mode === "json" && !state.jsonRawMode;
+    const isCodeLike = state.mode === "code" || (state.mode === "json" && state.jsonRawMode);
+
+    els.btnPrev.style.display = "inline-flex";
+    els.btnNext.style.display = "inline-flex";
+    els.btnWrap.style.display = isCodeLike ? "inline-flex" : "none";
+    els.btnWrap.classList.toggle("active", state.wrap);
+    els.btnExpandAll.style.display = isJsonTree ? "inline-flex" : "none";
+    els.btnCollapseAll.style.display = isJsonTree ? "inline-flex" : "none";
+    els.btnJsonMode.style.display = state.mode === "json" ? "inline-flex" : "none";
+    els.btnJsonMode.textContent = state.jsonRawMode ? "树形" : "源码";
+  }
+
+  els.btnTheme.addEventListener("click", () => applyTheme(!state.dark));
+
+  els.btnCopy.addEventListener("click", () => {
+    if (!state.content) { showToast("暂无可复制内容"); return; }
+    if (state.mode === "json") {
+      try {
+        copyText(JSON.stringify(JSON.parse(state.content), null, 2), "已复制格式化 JSON");
+        return;
+      } catch (_) {}
+    }
+    copyText(state.content, "已复制文件全文");
+  });
+
+  els.btnWrap.addEventListener("click", () => {
+    state.wrap = !state.wrap;
+    els.btnWrap.classList.toggle("active", state.wrap);
+    const cv = els.stage.querySelector(".code-viewer");
+    if (cv) cv.classList.toggle("wrap", state.wrap);
+  });
+
+  els.btnExpandAll.addEventListener("click", () => {
+    els.stage.querySelectorAll(".j-node").forEach(n => n._setCollapsed && n._setCollapsed(false));
+  });
+
+  els.btnCollapseAll.addEventListener("click", () => {
+    els.stage.querySelectorAll(".j-node:not(.j-root)").forEach(n => n._setCollapsed && n._setCollapsed(true));
+  });
+
+  els.btnJsonMode.addEventListener("click", () => {
+    state.jsonRawMode = !state.jsonRawMode;
+    syncToolbar();
+    renderJson(state.content);
+    if (els.searchInput.value.trim()) runSearch(els.searchInput.value);
+  });
+
+  let searchTimer = null;
+  els.searchInput.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => runSearch(els.searchInput.value), 160);
+  });
+  els.searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      jumpToMatch(state.searchIndex + (e.shiftKey ? -1 : 1));
+    }
+  });
+  els.btnPrev.addEventListener("click", () => jumpToMatch(state.searchIndex - 1));
+  els.btnNext.addEventListener("click", () => jumpToMatch(state.searchIndex + 1));
+
+  /* ===================== Public Bridge API ===================== */
+  window.__CLOUDDOCK_RENDER_FILE__ = function (payload) {
+    const opts = payload || {};
+    const filename = String(opts.filename || "untitled.txt");
+    const content = typeof opts.content === "string" ? opts.content : String(opts.content ?? "");
+    if (typeof opts.dark === "boolean") applyTheme(opts.dark);
+
+    const detected = detectMode(filename, opts.ext, content);
+    state.filename = filename;
+    state.ext = detected.ext;
+    state.mode = detected.mode;
+    state.content = content;
+    state.jsonRawMode = false;
+    state.jsonSelectedPath = "$";
+    els.searchInput.value = "";
+    els.searchCount.textContent = "";
+
+    const lineCount = content ? content.replace(/\r\n?/g, "\n").split("\n").length : 0;
+    els.fileName.textContent = filename;
+    els.extBadge.textContent = state.ext.toUpperCase();
+    els.fileStats.textContent = lineCount + " 行 · " + content.length + " 字符 · " + formatBytes(content);
+    document.title = filename + " - CloudDock";
+
+    syncToolbar();
+
+    if (state.mode === "md") {
+      renderMarkdown(content);
+    } else if (state.mode === "json") {
+      renderJson(content);
+    } else {
+      renderCode(content, state.ext);
+    }
+    window.scrollTo({ top: 0 });
+    return true;
+  };
+
+  /* ===================== Self-test Demos ===================== */
+  window.__loadDemo = function (kind) {
+    if (kind === "md") {
+      window.__CLOUDDOCK_RENDER_FILE__({
+        filename: "CloudDock-README.md",
+        ext: "md",
+        content: "# CloudDock 离线文档预览\n\n> 零外部 CDN 依赖，纯本地 ES6 毫秒级渲染。\n\n## 核心能力清单\n\n- [x] Markdown 目录锚点与任务列表\n- [x] JSON 可折叠语法树与路径复制\n- [x] 代码/日志行号与关键词高亮\n\n## 规格对照表\n\n| 模块 | 渲染模式 | 离线支持 |\n| :--- | :---: | ---: |\n| Markdown | AST + TOC | 100% |\n| JSON | 交互式语法树 | 100% |\n| Log/Code | 行号 + 词法着色 | 100% |\n\n```swift\nstruct CloudDockViewer {\n    let version = \"2.1.0\"\n    func render(file: String) -> Bool {\n        return true // Offline ready\n    }\n}\n```"
+      });
+    } else if (kind === "json") {
+      window.__CLOUDDOCK_RENDER_FILE__({
+        filename: "config.json",
+        ext: "json",
+        content: JSON.stringify({
+          app: "CloudDock",
+          version: "2.1.0",
+          offline: true,
+          icons: ["AppIconSky", "AppIconSunset", "AppIconCrimson", "AppIconTitanium", "AppIconObsidian"],
+          tools: { devtools: "eruda.min.js", blockerRules: 200, viewer: "offline-viewer.html" },
+          meta: { build: 14, author: null }
+        }, null, 2)
+      });
+    } else {
+      window.__CLOUDDOCK_RENDER_FILE__({
+        filename: "runtime.log",
+        ext: "log",
+        content: "2026-12-30 09:58:01.124 INFO  [CloudDock] Local tool scheme clouddock-tool:// mounted\n2026-12-30 09:58:01.210 DEBUG [Blocker] Compiled WKContentRuleList in 18ms\n2026-12-30 09:58:02.004 WARN  [Network] Offline fallback activated for viewer\n2026-12-30 09:58:02.419 ERROR [Demo] Sample error highlight verification"
+      });
+    }
+  };
+})();
+</script>
+</body>
+</html>
