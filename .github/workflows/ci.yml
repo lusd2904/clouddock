@@ -61,7 +61,7 @@ jobs:
           for rt in ios_runtimes:
               for d in data[rt]:
                   if d.get("isAvailable") and "iPhone" in d.get("name", ""):
-                      print(f"Selected simulator: {d[\"name\"]} ({d[\"udid\"]}) runtime={rt}", file=sys.stderr)
+                      print("Selected simulator:", d["name"], d["udid"], "runtime=" + rt, file=sys.stderr)
                       print(d["udid"])
                       sys.exit(0)
           sys.exit(1)
