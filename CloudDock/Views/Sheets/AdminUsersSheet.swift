@@ -40,6 +40,10 @@ struct AdminUsersSheet: View {
         }
     }
 
+    private var udidDevices: [CloudServerDeviceDTO] {
+        devices.filter { !($0.udid ?? "").isEmpty }
+    }
+
     private var adminList: some View {
         List {
             Group {
@@ -51,127 +55,9 @@ struct AdminUsersSheet: View {
                     }
                 }
 
-                // 1. 服务端固定加密 Code
-                Section {
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack {
-                            Text("固定加密 Code")
-                                .font(.subheadline.bold())
-                            Spacer()
-                            Button(showServerCode ? "隐藏" : "显示") {
-                                showServerCode.toggle()
-                            }
-                            .font(.caption.bold())
-                            .buttonStyle(.borderless)
-                        }
-                        Text(serverCode.isEmpty ? "加载中..." : (showServerCode ? serverCode : masked(serverCode)))
-                            .font(.caption.monospaced())
-                            .foregroundStyle(highlightColor)
-                            .textSelection(.enabled)
-
-                        HStack(spacing: 10) {
-                            Button {
-                                UIPasteboard.general.string = serverCode
-                                showNotice("已复制服务端固定 Code", isError: false)
-                            } label: {
-                                Label("复制 Code", systemImage: "doc.on.doc")
-                                    .font(.caption.bold())
-                            }
-                            .buttonStyle(.bordered)
-                            .controlSize(.small)
-                            .disabled(serverCode.isEmpty)
-
-                            Button {
-                                confirmResetCode = true
-                            } label: {
-                                Label("随机重置", systemImage: "dice.fill")
-                                    .font(.caption.bold())
-                            }
-                            .buttonStyle(.borderedProminent)
-                            .tint(DesignTokens.warningAmber)
-                            .controlSize(.small)
-                        }
-                    }
-                    .padding(.vertical, 4)
-
-                    HStack(spacing: 8) {
-                        TextField("自定义新 Code（至少 12 位）", text: $customCodeInput)
-                            .font(.caption.monospaced())
-                            .textInputAutocapitalization(.never)
-                            .autocorrectionDisabled()
-                        Button("保存") {
-                            Task { await saveCustomServerCode() }
-                        }
-                        .font(.caption.bold())
-                        .buttonStyle(.bordered)
-                        .disabled(customCodeInput.trimmingCharacters(in: .whitespaces).count < 12)
-                    }
-                } header: {
-                    Text("服务端加密 Code")
-                } footer: {
-                    Text("外部应用推送消息或小组件时，结合此 Code 与用户 Key 做 AES-256-GCM 加密。")
-                }
-
-                // 2. 用户管理
-                Section {
-                    if isLoading && users.isEmpty {
-                        HStack {
-                            Spacer(); ProgressView("加载用户..."); Spacer()
-                        }
-                    } else {
-                        ForEach(users) { user in
-                            userRow(user)
-                        }
-                    }
-                } header: {
-                    Text("用户管理（\(users.count)）")
-                }
-
-                // 3. UDID 采集与已上报设备
-                Section {
-                    if let udidUrl = accountManager.endpoints?.udidPageURL {
-                        Button {
-                            UIPasteboard.general.string = udidUrl
-                            showNotice("已复制 UDID 采集链接", isError: false)
-                        } label: {
-                            Label("复制 UDID 获取链接", systemImage: "iphone.gen3.radiowaves.left.and.right")
-                        }
-                    }
-                    let udidDevices = devices.filter { !($0.udid ?? "").isEmpty }
-                    if udidDevices.isEmpty {
-                        Text("暂未收到成员上报的 UDID。")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    } else {
-                        ForEach(udidDevices) { dev in
-                            VStack(alignment: .leading, spacing: 4) {
-                                HStack {
-                                    Text(dev.deviceName).font(.subheadline.bold())
-                                    Spacer()
-                                    Text(dev.model ?? "").font(.caption2).foregroundStyle(.secondary)
-                                }
-                                HStack {
-                                    Text(dev.udid ?? "")
-                                        .font(.caption2.monospaced())
-                                        .foregroundStyle(.secondary)
-                                        .lineLimit(1)
-                                        .truncationMode(.middle)
-                                    Spacer()
-                                    Button("复制") {
-                                        UIPasteboard.general.string = dev.udid ?? ""
-                                        showNotice("已复制 \(dev.deviceName) 的 UDID", isError: false)
-                                    }
-                                    .font(.caption2.bold())
-                                    .buttonStyle(.bordered)
-                                    .controlSize(.small)
-                                }
-                            }
-                            .padding(.vertical, 2)
-                        }
-                    }
-                } header: {
-                    Text("签名 UDID 汇总（\(devices.filter { !($0.udid ?? "").isEmpty }.count)）")
-                }
+                serverCodeSection
+                usersSection
+                udidDevicesSection
             }
             .cloudGlassRow(theme: cloudTheme)
         }
@@ -241,6 +127,136 @@ struct AdminUsersSheet: View {
         } message: { user in
             Text("将删除账号 @\(user.username) 及名下私有配置，操作不可撤销。")
         }
+    }
+
+    private var serverCodeSection: some View {
+        Section {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text("固定加密 Code")
+                        .font(.subheadline.bold())
+                    Spacer()
+                    Button(showServerCode ? "隐藏" : "显示") {
+                        showServerCode.toggle()
+                    }
+                    .font(.caption.bold())
+                    .buttonStyle(.borderless)
+                }
+                Text(serverCode.isEmpty ? "加载中..." : (showServerCode ? serverCode : masked(serverCode)))
+                    .font(.caption.monospaced())
+                    .foregroundStyle(highlightColor)
+                    .textSelection(.enabled)
+
+                HStack(spacing: 10) {
+                    Button {
+                        UIPasteboard.general.string = serverCode
+                        showNotice("已复制服务端固定 Code", isError: false)
+                    } label: {
+                        Label("复制 Code", systemImage: "doc.on.doc")
+                            .font(.caption.bold())
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                    .disabled(serverCode.isEmpty)
+
+                    Button {
+                        confirmResetCode = true
+                    } label: {
+                        Label("随机重置", systemImage: "dice.fill")
+                            .font(.caption.bold())
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(DesignTokens.warningAmber)
+                    .controlSize(.small)
+                }
+            }
+            .padding(.vertical, 4)
+
+            HStack(spacing: 8) {
+                TextField("自定义新 Code（至少 12 位）", text: $customCodeInput)
+                    .font(.caption.monospaced())
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                Button("保存") {
+                    Task { await saveCustomServerCode() }
+                }
+                .font(.caption.bold())
+                .buttonStyle(.bordered)
+                .disabled(customCodeInput.trimmingCharacters(in: .whitespaces).count < 12)
+            }
+        } header: {
+            Text("服务端加密 Code")
+        } footer: {
+            Text("外部应用推送消息或小组件时，结合此 Code 与用户 Key 做 AES-256-GCM 加密。")
+        }
+    }
+
+    private var usersSection: some View {
+        Section {
+            if isLoading && users.isEmpty {
+                HStack {
+                    Spacer()
+                    ProgressView("加载用户...")
+                    Spacer()
+                }
+            } else {
+                ForEach(users) { user in
+                    userRow(user)
+                }
+            }
+        } header: {
+            Text("用户管理（\(users.count)）")
+        }
+    }
+
+    private var udidDevicesSection: some View {
+        Section {
+            if let udidUrl = accountManager.endpoints?.udidPageURL {
+                Button {
+                    UIPasteboard.general.string = udidUrl
+                    showNotice("已复制 UDID 采集链接", isError: false)
+                } label: {
+                    Label("复制 UDID 获取链接", systemImage: "iphone.gen3.radiowaves.left.and.right")
+                }
+            }
+            if udidDevices.isEmpty {
+                Text("暂未收到成员上报的 UDID。")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } else {
+                ForEach(udidDevices) { dev in
+                    deviceUDIDRow(dev)
+                }
+            }
+        } header: {
+            Text("签名 UDID 汇总（\(udidDevices.count)）")
+        }
+    }
+
+    private func deviceUDIDRow(_ dev: CloudServerDeviceDTO) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text(dev.deviceName).font(.subheadline.bold())
+                Spacer()
+                Text(dev.model ?? "").font(.caption2).foregroundStyle(.secondary)
+            }
+            HStack {
+                Text(dev.udid ?? "")
+                    .font(.caption2.monospaced())
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                Spacer()
+                Button("复制") {
+                    UIPasteboard.general.string = dev.udid ?? ""
+                    showNotice("已复制 \(dev.deviceName) 的 UDID", isError: false)
+                }
+                .font(.caption2.bold())
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+            }
+        }
+        .padding(.vertical, 2)
     }
 
     private func userRow(_ user: CloudServerUser) -> some View {
