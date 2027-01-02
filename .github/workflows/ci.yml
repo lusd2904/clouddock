@@ -46,10 +46,13 @@ jobs:
             DEST=$(xcrun simctl list devices available | grep -m1 "iPhone" | sed -E 's/.*\(([A-F0-9-]+)\).*/\1/')
           fi
           echo "Using simulator ID: $DEST"
+          xcrun simctl boot "$DEST" || true
+          xcrun simctl bootstatus "$DEST" -b
           xcodebuild test \
             -project CloudDock.xcodeproj \
             -scheme CloudDock \
             -only-testing:CloudDockTests \
             -destination "id=$DEST" \
             -configuration Debug \
-            CODE_SIGNING_ALLOWED=NO
+            -parallel-testing-enabled NO \
+            DEVELOPMENT_TEAM=""

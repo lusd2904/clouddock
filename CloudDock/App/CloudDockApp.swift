@@ -4,16 +4,27 @@ import SwiftUI
 @main
 struct CloudDockApp: App {
     let modelContainer: ModelContainer
+    private let isRunningUnitTests: Bool
 
     init() {
-        AppLog.app.info("CloudDock 启动初始化")
-        LocalNotificationService.shared.configure()
-        self.modelContainer = Self.makeSafeModelContainer()
+        let env = ProcessInfo.processInfo.environment
+        let args = ProcessInfo.processInfo.arguments
+        let runningUnitTests = env["XCTestConfigurationFilePath"] != nil && !args.contains("--uitest-offline")
+        self.isRunningUnitTests = runningUnitTests
+        if !runningUnitTests {
+            AppLog.app.info("CloudDock 启动初始化")
+            LocalNotificationService.shared.configure()
+        }
+        self.modelContainer = Self.makeSafeModelContainer(forceInMemory: runningUnitTests)
     }
 
     var body: some Scene {
         WindowGroup {
-            RootContainerView()
+            if isRunningUnitTests {
+                Color.clear
+            } else {
+                RootContainerView()
+            }
         }
         .modelContainer(modelContainer)
         .commands {
@@ -22,7 +33,7 @@ struct CloudDockApp: App {
     }
 
     /// 显式注册全部 12 张 SwiftData 模型表，并提供 Schema 损坏兜底防启动崩溃
-    private static func makeSafeModelContainer() -> ModelContainer {
+    private static func makeSafeModelContainer(forceInMemory: Bool = false) -> ModelContainer {
         let schema = Schema([
             CloudApp.self,
             CloudMessage.self,
@@ -37,6 +48,11 @@ struct CloudDockApp: App {
             CloudFlowRule.self,
             OfflineReleaseRecord.self
         ])
+
+        if forceInMemory {
+            let memoryConfig = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+            return try! ModelContainer(for: schema, configurations: [memoryConfig])
+        }
 
         #if DEBUG
         let launchArgs = ProcessInfo.processInfo.arguments
