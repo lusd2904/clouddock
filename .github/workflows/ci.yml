@@ -33,6 +33,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Select Xcode 26
+        run: |
+          XCODE_APP=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -n 1 || true)
+          if [ -n "$XCODE_APP" ]; then
+            echo "Selecting $XCODE_APP"
+            sudo xcode-select -s "$XCODE_APP/Contents/Developer"
+          fi
+          xcodebuild -version
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
@@ -41,21 +50,13 @@ jobs:
 
       - name: Build and run unit tests on iOS Simulator
         run: |
-          echo "Installed Xcodes:"
-          ls -d /Applications/Xcode*.app || true
-          SDK_PATH=$(xcrun --sdk iphonesimulator --show-sdk-path)
-          echo "Active SDK: $SDK_PATH"
-          DEST=$(xcrun simctl list devices available | grep -m1 -E "iPhone 1[5678]" | sed -E 's/.*\(([A-F0-9-]+)\).*/\1/')
+          DEST=$(xcrun simctl list devices available | grep -m1 -E "iPhone 1[678]" | sed -E 's/.*\(([A-F0-9-]+)\).*/\1/')
           if [ -z "$DEST" ]; then
             DEST=$(xcrun simctl list devices available | grep -m1 "iPhone" | sed -E 's/.*\(([A-F0-9-]+)\).*/\1/')
           fi
           echo "Using simulator ID: $DEST"
           xcrun simctl boot "$DEST" || true
           xcrun simctl bootstatus "$DEST" -b
-          EXTRA_LDFLAGS="\$(inherited)"
-          if [ -f "$SDK_PATH/usr/lib/swift/libswiftWebKit.tbd" ]; then
-            EXTRA_LDFLAGS="\$(inherited) -L${SDK_PATH}/usr/lib/swift -Wl,-weak-lswiftWebKit"
-          fi
           xcodebuild test \
             -project CloudDock.xcodeproj \
             -scheme CloudDock \
@@ -63,6 +64,4 @@ jobs:
             -destination "id=$DEST" \
             -configuration Debug \
             -parallel-testing-enabled NO \
-            ENABLE_DEBUG_DYLIB=NO \
-            DEVELOPMENT_TEAM="" \
-            OTHER_LDFLAGS="$EXTRA_LDFLAGS"
+            DEVELOPMENT_TEAM=""
