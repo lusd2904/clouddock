@@ -50,10 +50,22 @@ jobs:
 
       - name: Build and run unit tests on iOS Simulator
         run: |
-          DEST=$(xcrun simctl list devices available | grep -m1 -E "iPhone 1[678]" | sed -E 's/.*\(([A-F0-9-]+)\).*/\1/')
-          if [ -z "$DEST" ]; then
-            DEST=$(xcrun simctl list devices available | grep -m1 "iPhone" | sed -E 's/.*\(([A-F0-9-]+)\).*/\1/')
-          fi
+          DEST=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          data = json.load(sys.stdin)["devices"]
+          ios_runtimes = sorted(
+              (k for k in data.keys() if "iOS-" in k),
+              key=lambda k: [int(x) for x in k.split("iOS-")[-1].split("-") if x.isdigit()],
+              reverse=True
+          )
+          for rt in ios_runtimes:
+              for d in data[rt]:
+                  if d.get("isAvailable") and "iPhone" in d.get("name", ""):
+                      print(f"Selected simulator: {d[\"name\"]} ({d[\"udid\"]}) runtime={rt}", file=sys.stderr)
+                      print(d["udid"])
+                      sys.exit(0)
+          sys.exit(1)
+          ')
           echo "Using simulator ID: $DEST"
           xcrun simctl boot "$DEST" || true
           xcrun simctl bootstatus "$DEST" -b
