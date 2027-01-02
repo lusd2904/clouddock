@@ -360,7 +360,10 @@ struct RunCloudFlowIntent: AppIntent {
             let runResult = try? JSONDecoder().decode(FlowRunResp.self, from: runData)
             if (200...299).contains(runHttp.statusCode) {
                 let summary = runResult?.summary?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-                return .result(dialog: summary.isEmpty ? "已触发自动化流「\(matched.name)」" : "「\(matched.name)」执行完成：\(summary)")
+                if summary.isEmpty {
+                    return .result(dialog: "已触发自动化流「\(matched.name)」")
+                }
+                return .result(dialog: "「\(matched.name)」执行完成：\(summary)")
             } else {
                 return .result(dialog: "触发失败：\(runResult?.error ?? "HTTP \(runHttp.statusCode)")")
             }
@@ -435,7 +438,10 @@ struct RunWebhookActionIntent: AppIntent {
             let runResult = try? JSONDecoder().decode(ActionRunResp.self, from: runData)
             if (200...299).contains(runHttp.statusCode) {
                 let summary = runResult?.summary?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-                return .result(dialog: summary.isEmpty ? "快捷动作「\(matched.name)」执行成功" : "「\(matched.name)」：\(summary)")
+                if summary.isEmpty {
+                    return .result(dialog: "快捷动作「\(matched.name)」执行成功")
+                }
+                return .result(dialog: "「\(matched.name)」：\(summary)")
             } else {
                 return .result(dialog: "执行失败：\(runResult?.error ?? "HTTP \(runHttp.statusCode)")")
             }
