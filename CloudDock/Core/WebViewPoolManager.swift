@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import os
 import PDFKit
 import SwiftUI
 import UIKit
@@ -117,6 +118,7 @@ final class WebViewPoolManager: ObservableObject {
     static let blobDownloadHandlerName = "__cdBlobDownload"
 
     init() {
+        AppLog.webview.debug("WebViewPoolManager 初始化完成")
         memoryWarningObserver = NotificationCenter.default.addObserver(
             forName: UIApplication.didReceiveMemoryWarningNotification,
             object: nil,
@@ -232,6 +234,9 @@ final class WebViewPoolManager: ObservableObject {
     func handleMemoryWarning() {
         let keepId = activeAppId
         let victims = Array(webViews.keys).filter { $0 != keepId }
+        if !victims.isEmpty {
+            AppLog.webview.warning("收到系统内存警告，释放 \(victims.count, privacy: .public) 个后台保活实例（保留前台 appId=\(keepId ?? "无", privacy: .public)）")
+        }
         for id in victims {
             closeInstance(id)
         }
@@ -321,6 +326,7 @@ final class WebViewPoolManager: ObservableObject {
         wv.uiDelegate = coordinator
         coordinator.observe(webView: wv)
 
+        AppLog.webview.info("创建新的 WKWebView 实例 appId=\(app.id, privacy: .public) profile=\(desiredProfile, privacy: .public)")
         webViews[app.id] = wv
         coordinators[app.id] = coordinator
         touchLRU(app.id)
@@ -465,6 +471,7 @@ final class WebViewPoolManager: ObservableObject {
             UIApplication.shared.isIdleTimerDisabled = false
         }
         if let wv = webViews.removeValue(forKey: appId) {
+            AppLog.webview.debug("关闭并释放 WKWebView 实例 appId=\(appId, privacy: .public)")
             wv.stopLoading()
             wv.navigationDelegate = nil
             wv.uiDelegate = nil
@@ -541,11 +548,13 @@ final class WebViewPoolManager: ObservableObject {
         let targetUUID = Self.resolveDataStoreUUID(for: app, profileId: profile)
         let normalizedGroup = app.ssoGroup?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() ?? ""
 
+        AppLog.webview.info("开始清理沙盒数据 appId=\(appId, privacy: .public) uuid=\(targetUUID.uuidString, privacy: .public)")
         // 确保 WebKit 主线程 RunLoop 已完成初始化，规避静态/异步 DataStore 接口偶发 SIGSEGV
         _ = WKWebsiteDataStore.default()
         let store = WKWebsiteDataStore(forIdentifier: targetUUID)
         let types = WKWebsiteDataStore.allWebsiteDataTypes()
         await store.removeData(ofTypes: types, modifiedSince: .distantPast)
+        AppLog.webview.info("沙盒数据清理完成 appId=\(appId, privacy: .public)")
 
         // 若属于共享 ssoGroup，同步重载同组同 Profile 的全部活跃实例
         if !normalizedGroup.isEmpty {
@@ -584,12 +593,18 @@ final class WebViewPoolManager: ObservableObject {
         // 仅清理磁盘上实际已创建的沙箱 UUID，避免对从未打开过的应用做无意义的底层删除
         let existingIds = Set(await WKWebsiteDataStore.allDataStoreIdentifiers)
         let targets = identifiers.filter { existingIds.contains($0) }
+        AppLog.webview.info("准备移除沙盒数据：请求 \(identifiers.count, privacy: .public) 个，磁盘实际存在 \(targets.count, privacy: .public) 个")
         guard !targets.isEmpty else { return }
 
         // 若该应用 WebView 刚刚关闭，短暂让出主线程确保底层 WebContent 释放存储句柄
         try? await Task.sleep(nanoseconds: 200_000_000)
         for uuid in targets {
-            try? await WKWebsiteDataStore.remove(forIdentifier: uuid)
+            do {
+                try await WKWebsiteDataStore.remove(forIdentifier: uuid)
+                AppLog.webview.debug("已从磁盘移除沙盒 UUID=\(uuid.uuidString, privacy: .public)")
+            } catch {
+                AppLog.webview.logError(error, context: "移除沙盒 UUID=\(uuid.uuidString) 失败")
+            }
         }
     }
 
@@ -1027,9 +1042,12 @@ final class WebViewPoolManager: ObservableObject {
 
     fileprivate func handleWebContentTerminated(appId: String, webView: WKWebView) {
         let st = state(for: appId)
+        let isActive = activeAppId == appId
+        AppLog.webview.fault("WebContent 进程已终止 appId=\(appId, privacy: .public) isActive=\(isActive, privacy: .public)")
         // 后台实例仅标记延迟恢复，避免后台风暴
-        guard activeAppId == appId else {
+        guard isActive else {
             st.needsReloadOnActivate = true
+            AppLog.webview.debug("appId=\(appId, privacy: .public) 处于后台，已标记延迟恢复")
             return
         }
 
@@ -1038,10 +1056,12 @@ final class WebViewPoolManager: ObservableObject {
         if let last = lastCrashRecoveryAt[appId], now.timeIntervalSince(last) < 15 {
             st.isLoading = false
             st.errorMessage = "网页渲染进程频繁异常退出，请点击下方重新加载"
+            AppLog.webview.error("appId=\(appId, privacy: .public) 15 秒内重复崩溃，触发熔断，停止自动恢复")
             return
         }
         lastCrashRecoveryAt[appId] = now
         st.errorMessage = nil
+        AppLog.webview.info("appId=\(appId, privacy: .public) 触发自动恢复重载")
 
         if webView.url != nil {
             webView.reload()
@@ -1369,6 +1389,7 @@ private final class WebViewCoordinator: NSObject, WKNavigationDelegate, WKUIDele
         if nsErr.code == NSURLErrorCancelled || (nsErr.domain == "WebKitErrorDomain" && nsErr.code == 102) {
             return
         }
+        AppLog.webview.logError(error, context: "appId=\(appId) 预加载导航失败")
         Task { @MainActor in
             guard let st = pool?.state(for: appId) else { return }
             st.isLoading = false
@@ -1379,6 +1400,7 @@ private final class WebViewCoordinator: NSObject, WKNavigationDelegate, WKUIDele
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
         let nsErr = error as NSError
         if nsErr.code == NSURLErrorCancelled { return }
+        AppLog.webview.logError(error, context: "appId=\(appId) 导航失败")
         Task { @MainActor in
             guard let st = pool?.state(for: appId) else { return }
             st.isLoading = false

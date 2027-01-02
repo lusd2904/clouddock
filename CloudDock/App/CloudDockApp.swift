@@ -6,6 +6,7 @@ struct CloudDockApp: App {
     let modelContainer: ModelContainer
 
     init() {
+        AppLog.app.info("CloudDock 启动初始化")
         LocalNotificationService.shared.configure()
         self.modelContainer = Self.makeSafeModelContainer()
     }
@@ -15,6 +16,9 @@ struct CloudDockApp: App {
             RootContainerView()
         }
         .modelContainer(modelContainer)
+        .commands {
+            CloudDockCommands()
+        }
     }
 
     /// 显式注册全部 12 张 SwiftData 模型表，并提供 Schema 损坏兜底防启动崩溃
@@ -62,6 +66,7 @@ struct CloudDockApp: App {
         }
 
         // 若本地持久化存储损坏，清理旧库文件并重建持久化容器
+        AppLog.app.error("SwiftData 持久化容器加载失败，正在清理旧存储并尝试重建")
         let storeURL = persistentConfig.url
         let fm = FileManager.default
         let relatedURLs = [
@@ -78,6 +83,7 @@ struct CloudDockApp: App {
         }
 
         // 终极内存容器兜底，确保 App 绝不因存储异常闪退
+        AppLog.app.fault("SwiftData 持久化容器重建失败，已降级为内存存储模式")
         let memoryConfig = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
         return try! ModelContainer(for: schema, configurations: [memoryConfig])
     }

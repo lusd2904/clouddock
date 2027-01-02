@@ -503,6 +503,16 @@ private struct DeveloperOptionsSubView: View {
                     }
 
                     NavigationLink {
+                        RuntimeLogsSheet(
+                            embeddedInNavigation: true,
+                            onToast: onShowToast
+                        )
+                    } label: {
+                        Label("运行日志", systemImage: "doc.text.magnifyingglass")
+                    }
+                    .accessibilityIdentifier("settings.runtimeLogs")
+
+                    NavigationLink {
                         DevToolboxSheet(
                             embeddedInNavigation: true,
                             pool: pool
@@ -559,6 +569,20 @@ private struct DeveloperOptionsSubView: View {
 
                 // 5. 数据备份
                 Section("数据备份") {
+                    NavigationLink {
+                        LocalBackupSheet(
+                            settings: settings,
+                            onRestored: {
+                                onScriptsChanged()
+                                onLayoutChanged()
+                            },
+                            onShowToast: onShowToast
+                        )
+                    } label: {
+                        Label("本地加密备份与恢复", systemImage: "lock.doc.fill")
+                    }
+                    .accessibilityIdentifier("settings.localBackup")
+
                     DisclosureGroup("远程目录备份（WebDAV）", isExpanded: $showWebDAV) {
                         TextField("目录地址", text: $settings.webdavURL)
                             .keyboardType(.URL)

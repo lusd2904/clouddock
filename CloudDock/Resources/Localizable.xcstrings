@@ -1,0 +1,251 @@
+{
+  "sourceLanguage" : "zh-Hans",
+  "strings" : {
+    "云壳" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "CloudDock" } }
+      }
+    },
+    "常用" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "General" } }
+      }
+    },
+    "外观与安全" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Appearance & Security" } }
+      }
+    },
+    "实用工具" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Utilities" } }
+      }
+    },
+    "添加应用" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add App" } }
+      }
+    },
+    "桌面小组件" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Home Widgets" } }
+      }
+    },
+    "自动登录" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Auto-Login" } }
+      }
+    },
+    "下载的文件" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Downloads" } }
+      }
+    },
+    "壁纸与图标" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Wallpaper & Icons" } }
+      }
+    },
+    "应用锁" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "App Lock" } }
+      }
+    },
+    "应用市场" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Circle Store" } }
+      }
+    },
+    "自动任务" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "CloudFlow" } }
+      }
+    },
+    "电脑传文件" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Wi-Fi Drop" } }
+      }
+    },
+    "扫描文档" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Document Scanner" } }
+      }
+    },
+    "开发者选项" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Developer Options" } }
+      }
+    },
+    "成员管理" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Members" } }
+      }
+    },
+    "账号与云同步" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Account & Cloud Sync" } }
+      }
+    },
+    "未登录" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Not Signed In" } }
+      }
+    },
+    "系统设置" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Settings" } }
+      }
+    },
+    "消息中心" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Messages" } }
+      }
+    },
+    "一键清理" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Quick Clean" } }
+      }
+    },
+    "搜索应用" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Search Apps" } }
+      }
+    },
+    "全局搜索" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Global Search" } }
+      }
+    },
+    "网络检测" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Network Diagnostics" } }
+      }
+    },
+    "运行日志" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Runtime Logs" } }
+      }
+    },
+    "本地加密备份" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Local Encrypted Backup" } }
+      }
+    },
+    "本地加密备份与恢复" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Local Encrypted Backup & Restore" } }
+      }
+    },
+    "数据备份" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Backup & Restore" } }
+      }
+    },
+    "极客工具箱" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Dev Toolbox" } }
+      }
+    },
+    "应用权限管理" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "App Permissions" } }
+      }
+    },
+    "网页脚本与样式" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Userscripts & CSS" } }
+      }
+    },
+    "快捷指令按钮" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Webhook Actions" } }
+      }
+    },
+    "剪贴板历史" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Clipboard History" } }
+      }
+    },
+    "离线网页收藏" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Offline Reading List" } }
+      }
+    },
+    "关闭" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Close" } }
+      }
+    },
+    "取消" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cancel" } }
+      }
+    },
+    "导出分享" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Export & Share" } }
+      }
+    },
+    "复制日志" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Copy Logs" } }
+      }
+    },
+    "云壳导航" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "CloudDock Navigation" } }
+      }
+    },
+    "返回云桌面" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Return to Desktop" } }
+      }
+    },
+    "刷新当前页面" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Reload Page" } }
+      }
+    },
+    "网页后退" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Back" } }
+      }
+    },
+    "网页前进" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Forward" } }
+      }
+    },
+    "打开云壳子应用" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open CloudDock App" } }
+      }
+    },
+    "一键清理云壳后台" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Clean CloudDock Background" } }
+      }
+    },
+    "保存到剪贴板" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Save to CloudDock Clipboard" } }
+      }
+    },
+    "发送网址到云壳" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Send URL to CloudDock" } }
+      }
+    },
+    "触发云壳自动化流" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Trigger CloudFlow" } }
+      }
+    },
+    "运行云壳快捷动作" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Run Webhook Action" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -149,6 +149,7 @@ enum OfflineBundleManager {
 
         let (data, response) = try await session.data(for: request)
         if let http = response as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
+            AppLog.offline.error("下载离线包失败 key=\(bundleKey, privacy: .public) HTTP \(http.statusCode, privacy: .public)")
             throw BundleError.httpError(http.statusCode)
         }
 
@@ -187,6 +188,7 @@ enum OfflineBundleManager {
         if let expected = expectedSha256?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
            !expected.isEmpty,
            actualSha256 != expected {
+            AppLog.security.error("离线包 SHA-256 校验不匹配 key=\(bundleKey, privacy: .public)")
             throw BundleError.sha256Mismatch(expected: expected, actual: actualSha256)
         }
 
@@ -249,6 +251,7 @@ enum OfflineBundleManager {
         }
 
         let totalBytes = installedSizeBytes(bundleKey: cleanKey)
+        AppLog.offline.info("离线包安装完成 key=\(cleanKey, privacy: .public) files=\(fileCount, privacy: .public) bytes=\(totalBytes, privacy: .public)")
         return OfflineBundleInstallResult(
             bundleKey: cleanKey,
             entryURL: "\(LocalAppSchemeHandler.scheme)://\(cleanKey)/index.html",
@@ -295,6 +298,7 @@ enum OfflineBundleManager {
 
         let totalBytes = installedSizeBytes(bundleKey: cleanKey)
         let fileCount = countRegularFiles(in: dest)
+        AppLog.offline.info("离线包已回滚至上一槽位 key=\(cleanKey, privacy: .public) files=\(fileCount, privacy: .public)")
         return OfflineBundleInstallResult(
             bundleKey: cleanKey,
             entryURL: "\(LocalAppSchemeHandler.scheme)://\(cleanKey)/index.html",

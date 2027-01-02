@@ -343,6 +343,8 @@ struct DockCapsuleView: View {
         )
         .accessibilityElement(children: .combine)
         .accessibilityLabel(item.name)
+        .accessibilityValue(isCurrent ? "当前打开" : (isRunning ? "后台运行中" : ""))
+        .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier(hideAccessibility ? "" : "dock.app.\(item.id)")
         .accessibilityHidden(hideAccessibility)
     }

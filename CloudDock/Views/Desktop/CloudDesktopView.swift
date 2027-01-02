@@ -36,6 +36,7 @@ struct CloudDesktopView: View {
     let onShowToast: (String) -> Void
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @ObservedObject private var privacyLock = PrivacyLockManager.shared
     @StateObject private var keyboard = KeyboardObserver()
     @FocusState private var isSearchFocused: Bool
@@ -62,8 +63,15 @@ struct CloudDesktopView: View {
         return f
     }()
 
-    // 固定 4 列 .flexible() 让 5-6 字中文应用名完整显示
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 10), count: 4)
+    // iPhone 固定 4 列让 5-6 字中文应用名完整显示；iPad 宽屏自适应 6 列
+    private var columns: [GridItem] {
+        let count = horizontalSizeClass == .regular ? 6 : 4
+        return Array(repeating: GridItem(.flexible(), spacing: 10), count: count)
+    }
+
+    private var adaptiveContentMaxWidth: CGFloat {
+        horizontalSizeClass == .regular ? 820 : .infinity
+    }
 
     private var isDark: Bool { colorScheme == .dark }
 
@@ -163,6 +171,7 @@ struct CloudDesktopView: View {
                     .padding(.horizontal, 16)
                     .padding(.top, 10)
                     .padding(.bottom, 6)
+                    .frame(maxWidth: adaptiveContentMaxWidth)
 
                 TabView(selection: $currentPage) {
                     homeWidgetsPage
@@ -416,6 +425,8 @@ struct CloudDesktopView: View {
                         systemStatusWidget
                     }
                 }
+                .frame(maxWidth: adaptiveContentMaxWidth)
+                .frame(maxWidth: .infinity)
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
                 .padding(.bottom, 16)
@@ -653,6 +664,8 @@ struct CloudDesktopView: View {
                 )
             }
             .buttonStyle(.plain)
+            .accessibilityLabel("一键清理后台，\(pool.aliveAppIds.isEmpty ? "后台已清空" : "\(pool.aliveAppIds.count) 个运行中")")
+            .accessibilityHint("释放全部后台保活的网页容器以回收内存")
 
             Button(action: onOpenSettings) {
                 HStack(spacing: 10) {
@@ -714,6 +727,7 @@ struct CloudDesktopView: View {
                                 .foregroundStyle(.secondary)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel("清除搜索词")
                     }
                 }
                 .padding(.horizontal, 14)
@@ -735,6 +749,8 @@ struct CloudDesktopView: View {
                 appGridSection
                     .padding(.top, 4)
             }
+            .frame(maxWidth: adaptiveContentMaxWidth)
+            .frame(maxWidth: .infinity)
             .padding(.horizontal, 16)
             .padding(.top, 8)
             .padding(.bottom, 18)
@@ -767,6 +783,7 @@ struct CloudDesktopView: View {
                             }
                     }
                     .buttonStyle(.plain)
+                    .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
                 }
             }
         }
@@ -787,6 +804,14 @@ struct CloudDesktopView: View {
                 .contentShape(Rectangle())
                 .accessibilityElement(children: .combine)
                 .accessibilityLabel(app.name)
+                .accessibilityValue(
+                    [
+                        pool.isAlive(app.id) ? "运行中" : nil,
+                        app.requireLock ? "已加锁" : nil,
+                        badge.count > 0 ? "\(badge.count) 条提醒" : nil
+                    ].compactMap { $0 }.joined(separator: "，")
+                )
+                .accessibilityAddTraits(.isButton)
                 .accessibilityIdentifier("app.tile.\(app.id)")
                 .onTapGesture {
                     draggingApp = nil

@@ -173,10 +173,14 @@ final class PrivacyLockManager: ObservableObject {
             let success = try await context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason)
             if !success {
                 lastAuthError = "身份验证未通过"
+                AppLog.security.warning("本地身份验证未通过")
+            } else {
+                AppLog.security.info("本地身份验证通过")
             }
             return success
         } catch {
             lastAuthError = error.localizedDescription
+            AppLog.security.logError(error, context: "本地身份验证异常")
             return false
         }
     }

@@ -178,6 +178,7 @@ final class DownloadManager: NSObject, ObservableObject {
             }
             return destURL
         } catch {
+            AppLog.offline.logError(error, context: "下载文件失败 taskId=\(taskId)")
             markFailed(taskId: taskId, error: error.localizedDescription)
             throw error
         }
@@ -328,6 +329,7 @@ extension DownloadManager: WKDownloadDelegate {
                 }
                 completionHandler(dest)
             } catch {
+                AppLog.offline.logError(error, context: "准备 WKDownload 目标路径失败")
                 completionHandler(nil)
             }
         }

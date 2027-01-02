@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  server-tests:
+    name: CloudDockServer (Node 22 Check & Unit Tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Syntax check & unit tests
+        working-directory: CloudDockServer
+        run: |
+          npm run check
+          npm test
+
+      - name: Validate WebKit ContentBlocker & String Catalog JSON
+        run: |
+          node -e "const r = JSON.parse(require('fs').readFileSync('CloudDock/Resources/BuiltinTools/content-blocker-rules.json', 'utf8')); if (!Array.isArray(r) || r.length === 0) process.exit(1); const loc = JSON.parse(require('fs').readFileSync('CloudDock/Resources/Localizable.xcstrings', 'utf8')); if (!loc.strings) process.exit(1); console.log('Validated rules:', r.length, 'localized keys:', Object.keys(loc.strings).length);"
+
+  ios-build-and-test:
+    name: CloudDock iOS (XcodeGen + Simulator Unit Tests)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build and run unit tests on iOS Simulator
+        run: |
+          DEST=$(xcrun simctl list devices available | grep -m1 -E "iPhone 1[5678]" | sed -E 's/.*\(([A-F0-9-]+)\).*/\1/')
+          if [ -z "$DEST" ]; then
+            DEST=$(xcrun simctl list devices available | grep -m1 "iPhone" | sed -E 's/.*\(([A-F0-9-]+)\).*/\1/')
+          fi
+          echo "Using simulator ID: $DEST"
+          xcodebuild test \
+            -project CloudDock.xcodeproj \
+            -scheme CloudDock \
+            -only-testing:CloudDockTests \
+            -destination "id=$DEST" \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO

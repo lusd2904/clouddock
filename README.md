@@ -91,6 +91,8 @@ flowchart LR
 
 ### 6. 极客效率与隐私护航
 - **全局安全**：Face ID / Touch ID 全局锁与单应用锁、隐私隐藏空间、App 切换防窥遮罩、独立 `VAULT_MASTER_KEY` 加密自动登录凭据库；
+- **端内可观测与本地加密备份**：全模块统一 `os.Logger` 结构化日志 + 端内实时日志查看与自动脱敏导出；支持 PBKDF2-SHA256 + AES-256-GCM 本地加密备份（`.cdbackup`）一键导出与合并恢复；
+- **零额外 App ID 的系统整合**：内置 6 项 Siri / 快捷指令动作（含系统分享菜单接收网址、后台触发 CloudFlow 与 Webhook），不占用任何额外 Extension App ID，完美兼容免费个人签名与 SideStore；支持 iPad 宽屏自适应与外接键盘快捷键（`⌘K` / `⌘⇧H` / `⌘R` / `⌘[` / `⌘]` / `⌘1~4`），内置中英双语 String Catalog；
 - **浏览器增强**：Apple 原生 `WKContentRuleList` 广告/追踪拦截、智能深色/暖纸护眼滤镜、整页转 PDF、离线网页收藏、AI 划词/整页流式速读；
 - **内置本地工具箱**：Wi-Fi 局域网电脑传文件、离线 Markdown/JSON/代码/日志查看器、JSON/JWT/Regex/时间戳极客工具箱、6 套动态桌面图标与自定义壁纸。
 
@@ -275,11 +277,14 @@ print(resp.status_code, resp.json())
 │   ├── Theme/                      # 玻璃拟态视觉令牌与多主题背景
 │   └── Views/                      # 桌面、应用舞台、底栏导航与各类设置/工具面板
 ├── CloudDockServer/                # Node.js 22 + MySQL 8.0 私有控制面
-│   ├── src/                        # server.mjs / db.mjs / auth.mjs / flows.mjs / docs.mjs + Web UI
+│   ├── src/                        # server.mjs / security.mjs / auth.mjs / db.mjs / flows.mjs / docs.mjs + routes/ + Web UI
+│   ├── tests/                      # Node 原生单元测试（鉴权、AES-256-GCM、SSRF、Cron/Flow）
 │   ├── deploy/                     # Nginx HTTPS 反向代理示例
 │   ├── docker-compose.yml          # 生产一键编排（MySQL + Anisette v3 + Server）
 │   └── docker-compose.local.yml    # 本地开发联调编排
+├── CloudDockTests/                 # XCTest 核心单元测试（Zip 防护、加密备份、沙箱 UUID、脱敏日志等）
 ├── CloudDockUITests/               # XCUITest 自动化烟雾测试套件
+├── .github/workflows/ci.yml        # GitHub Actions 双端自动构建与测试流水线
 ├── docs/                           # 技术接入规范（免密直达与开放推送协议）
 ├── project.yml                     # XcodeGen 工程声明文件
 ├── LICENSE                         # MIT 开源协议

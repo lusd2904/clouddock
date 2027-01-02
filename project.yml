@@ -5,12 +5,16 @@ options:
     iOS: "17.0"
   xcodeVersion: "16.0"
   createIntermediateGroups: true
+  developmentLanguage: zh-Hans
+  knownRegions:
+    - zh-Hans
+    - en
 
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "3.0.0"
-    CURRENT_PROJECT_VERSION: "15"
+    MARKETING_VERSION: "3.1.0"
+    CURRENT_PROJECT_VERSION: "16"
     # 请填写你自己的 Apple Team ID，或在 Xcode -> Signing & Capabilities 中选择签名团队
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
@@ -75,6 +79,26 @@ targets:
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: NO
 
+  CloudDockTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: CloudDockTests
+    dependencies:
+      - target: CloudDock
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.clouddock.app.tests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/CloudDock.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CloudDock
+        BUNDLE_LOADER: $(TEST_HOST)
+        GENERATE_INFOPLIST_FILE: "YES"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+        CODE_SIGN_STYLE: Automatic
+        # 请填写你自己的 Apple Team ID，或在 Xcode -> Signing & Capabilities 中选择签名团队
+        DEVELOPMENT_TEAM: ""
+
   CloudDockUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -99,12 +123,14 @@ schemes:
     build:
       targets:
         CloudDock: all
+        CloudDockTests: [test]
         CloudDockUITests: [test]
     run:
       config: Debug
     test:
       config: Debug
       targets:
+        - CloudDockTests
         - CloudDockUITests
     profile:
       config: Release

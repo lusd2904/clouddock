@@ -129,6 +129,7 @@ final class WiFiDropServer: ObservableObject {
             listener = newListener
             newListener.start(queue: networkQueue)
         } catch {
+            AppLog.wifiDrop.logError(error, context: "WiFiDropServer 启动监听失败 port=\(port)")
             lastError = "无法启动本地监听：\(error.localizedDescription)"
             isRunning = false
             serverURL = ""
@@ -505,6 +506,7 @@ final class WiFiDropServer: ObservableObject {
                     cleanup: cleanup
                 )
             } catch {
+                AppLog.wifiDrop.logError(error, context: "WiFiDropServer 处理上传失败")
                 sendJSON(on: connection, status: 500, object: ["ok": false, "error": error.localizedDescription], cleanup: cleanup)
             }
             return
@@ -568,6 +570,7 @@ final class WiFiDropServer: ObservableObject {
                 appendLog(direction: "hotreload", summary: "小程序热重载：\(cleanName)", detail: msg)
                 sendJSON(on: connection, status: 200, object: ["ok": true, "name": cleanName, "message": msg], cleanup: cleanup)
             } catch {
+                AppLog.wifiDrop.logError(error, context: "WiFiDropServer 小程序热重载失败 name=\(cleanName)")
                 appendLog(direction: "hotreload", summary: "热重载失败：\(cleanName)", detail: error.localizedDescription)
                 sendJSON(on: connection, status: 400, object: ["ok": false, "error": error.localizedDescription], cleanup: cleanup)
             }

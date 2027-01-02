@@ -1007,6 +1007,7 @@ final class CloudShellBridge: NSObject, WKScriptMessageHandler {
                     detail: "向局域网/本地地址 \(host) 发起网络请求"
                 )
                 guard allowed else {
+                    AppLog.security.warning("JSBridge nativeFetch 已拦截私网请求 appId=\(self.appId, privacy: .public) host=\(host, privacy: .public)")
                     reject(callbackId: callbackId, error: "已拦截对非白名单内网/回环地址 (\(host)) 的请求")
                     return
                 }
@@ -1039,6 +1040,7 @@ final class CloudShellBridge: NSObject, WKScriptMessageHandler {
                 "body": bodyText
             ])
         } catch {
+            AppLog.bridge.logError(error, context: "JSBridge nativeFetch 失败 appId=\(appId)")
             reject(callbackId: callbackId, error: error.localizedDescription)
         }
     }
